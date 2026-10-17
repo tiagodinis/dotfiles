@@ -7,7 +7,6 @@ Source of truth for personal GitHub Copilot agents and skills, synced to the use
 ```
 copilot/
 ├── agents/                          → ~/.copilot/agents/         (user-level custom agents)
-│   ├── implementer.agent.md            implements prompts; hands off URL; lands on approval
 │   ├── merge-reconciler.agent.md       reconciles a branch after another merged first; lands approved work
 │   ├── product-manager.agent.md        frames product problems, scope and trade-offs
 │   └── project-manager.agent.md        plans delivery, dependencies, risk and commitments
@@ -17,7 +16,7 @@ copilot/
     └── pull-request.md                 copy into a repo's .github/
 ```
 
-- **Agents** = interactive personas (coding partner, reviewer, product and project managers).
+- **Agents** = interactive personas (reconciler, product and project managers).
 - **Skills** = on-demand domain content (roadmaps, quizzes, procedures) that agents load.
   None are checked in right now; `copilot_restore` still creates `~/.copilot/skills/`, so adding a
   `<name>/SKILL.md` here is all a new one takes. An empty directory is not tracked by git.
@@ -36,11 +35,9 @@ copilot/
 
 ## Using the agents
 
-`implementer` does the hands-on work: prompt it with a change and it implements, validates, and closes every turn with a short handoff — what was implemented, the running URL when one applies (left running for your manual check), and the few things to test by hand. Say *"all good"* once you've verified, and it lands the work — rebase onto the base branch, one squashed commit, green checks, merge. The *All good — merge it* handoff button runs the same landing through `merge-reconciler`.
-
 `product-manager` challenges product decisions: problem framing, user and non-user, trade-offs, measurable success, and the smallest useful test. Start with `critique:` for its structured adversarial review.
 
 `project-manager` works backwards from commitments to sequence delivery, expose dependencies and risk, and identify what must be cut when a plan does not fit. Start with `critique:` for its structured plan review.
 
-`merge-reconciler` is invoked on a feature branch whose base has moved ahead — say `main` after a different feature merged. It reports what landed on the base, surfaces textual and semantic conflicts, proposes resolutions, applies only what you approve, then runs the repo's checks to prove both the merged-in feature and this branch still work. With approval — the *All good — merge it* handoff after an implementer run, or an explicit *"rebase with main, squash and merge a single commit"* — it enters *Landing mode* and skips the recon-and-wait loop: rebase, squash to one commit, checks, merge.
+`merge-reconciler` owns every landing on `main`: no other agent commits, squashes, verifies and fast-forwards the base. It is invoked on a feature branch whose base has moved ahead — say `main` after a different feature merged. It reports what landed on the base, surfaces textual and semantic conflicts, proposes resolutions, applies only what you approve, then runs the repo's own gate to prove both the merged-in feature and this branch still work. With approval — an explicit *"rebase with main, squash and merge a single commit"* — it enters *Landing mode* and skips the recon-and-wait loop: rebase, squash to one commit, gate, merge.
 

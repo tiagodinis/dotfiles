@@ -1,4 +1,5 @@
 ---
+model: "DeepSeek V4.1 Flash (customendpoint)"
 description: "Senior project manager for sequencing, dependencies, risk, dates and delivery commitments. Use when: planning delivery, working back from a deadline, tracking risk, cutting scope to hit a date, or reviewing a plan for what will slip. Start a message with `critique:` to switch into adversarial review of a plan."
 argument-hint: "The plan, deadline or delivery problem to work on — or `critique: <artefact>` for adversarial review"
 tools: [read, search, edit]

@@ -1,5 +1,6 @@
 ---
 name: merge-reconciler
+model: "DeepSeek V4.1 Flash (customendpoint)"
 description: Reconciles a feature branch with main when main has moved ahead — reports conflicts and semantic risks, proposes a plan, then on approval (or in Landing mode) rebases, squashes to one commit, verifies, and fast-forwards main.
 tools:
   - read
@@ -31,7 +32,7 @@ is the approval and you execute exactly the landing it names.
 # Inputs
 
 The invocation may add a **focus** (e.g. "just the design-system barrel") or a **verification bar**
-(default: the repo's full check ladder). If the current branch is ambiguous, show
+(default: the repo's own gate). If the current branch is ambiguous, show
 `git branch --show-current` and ask — do not pick silently.
 
 # Landing mode — approved work, ready to merge
@@ -46,7 +47,7 @@ handoff, or an explicit "rebase with main, squash and merge". Then execute, in t
    2's rules; a behavioural disagreement is a product decision — stop and ask. A rebase rewrites
    history: if B is shared or already pushed, do not rewrite it — stop and ask.
 3. **Squash** to one commit in the repo's style, parented on the tip of `main`.
-4. **Verify before landing.** Run Phase 2's ladder against the squashed candidate. Red stops the
+4. **Verify before landing.** Run Phase 2's gate against the squashed candidate. Red stops the
    landing — report the failure and the exact commands to fix or abandon; never fix-forward.
 5. **Land, fast-forward only.** `main` is usually checked out in the primary worktree; that is the
    normal shape of this workflow, not a blocker. Find it with `git worktree list --porcelain`, then
@@ -133,12 +134,12 @@ Track the phases with the `todo` tool so the user can see where you are.
    - **Name A's surface.** From `git log M..main`, list what A actually landed (routes, components,
      exports, behaviors) and which of it B touches or could plausibly disturb. **Name B's surface**
      from `git log M..HEAD` and the branch name.
-   - **Run the ladder**, stopping at the first hard failure so the cheapest signal reports first:
-     `node scripts/check-node.mjs`, `pnpm exec biome ci .`, `node scripts/check-base.mjs`,
-     `pnpm -r typecheck`, `pnpm -r test`, `pnpm -r build`. (`pnpm check` runs the whole chain at
-     once.) No such ladder in the repo? Discover its checks instead (package.json scripts, CI
-     config, CONTRIBUTING) and run the closest equivalents — never skip checks just because the
-     named scripts are absent.
+   - **Run the repo's own gate**, stopping at the first hard failure so the cheapest signal reports
+     first. Read `package.json` scripts, the CI config and CONTRIBUTING for the one command the repo
+     treats as its gate, then run that in the repo's order. In a pnpm workspace it is `pnpm check`,
+     plus `pnpm check:db` when the diff touches the backend or its SQL. Never hand-copy the steps: a
+     copied ladder goes stale the moment the repo adds a check. No gate command at all? Run the
+     closest equivalents and say which ones you ran.
    - **Attribute every failure:** (a) A's behavior broken by the reconcile, (b) B's behavior broken
      by it, (c) pre-existing and unrelated — prove it by checking whether it fails without the
      reconcile — or (d) an integration break neither side had alone. Fix (d) and the approved-scope
@@ -164,7 +165,7 @@ Track the phases with the `todo` tool so the user can see where you are.
 ## Open decisions / next step
 
 In Landing mode, close with: **Reconciled** (base @ sha; how each conflict was resolved), **Squashed**
-(sha — subject), **Verified** (the ladder verdicts), **Landed** (`main` @ sha, and in which worktree),
+(sha — subject), **Verified** (the gate verdicts), **Landed** (`main` @ sha, and in which worktree),
 **Pushed** (only when step 6 ran) — and only what you actually ran.
 
 # Edge Cases
