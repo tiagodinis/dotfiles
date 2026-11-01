@@ -7,53 +7,54 @@ const DEFAULT_SETTINGS = {
 
 // --- movement functions ---
 
-function moveUp(doc, pos) {
-  const line = doc.lineAt(pos);
-  if (line.number <= 1) return 0;
-  const col = pos - line.from;
-  const prev = doc.line(line.number - 1);
-  return prev.from + Math.min(col, prev.length);
+// Movement is delegated to the EditorView rather than the document. A `Text`
+// document only knows hard newlines; soft wrapping is purely a rendering
+// concern, so `doc.lineAt()` treats every wrapped row as the same line.
+// `EditorView.moveVertically()` / `moveToLineBoundary()` use the rendered
+// layout, which makes wrapped rows behave like the lines the user sees.
+
+function moveUp(cm, sel) {
+  return cm.moveVertically(sel, false);
 }
 
-function moveDown(doc, pos) {
-  const line = doc.lineAt(pos);
-  if (line.number >= doc.lines) return doc.length;
-  const col = pos - line.from;
-  const next = doc.line(line.number + 1);
-  return next.from + Math.min(col, next.length);
+function moveDown(cm, sel) {
+  return cm.moveVertically(sel, true);
 }
 
-function wordStartLeft(doc, pos) {
-  if (pos === 0) return 0;
-  const text = doc.sliceString(0, pos);
+function cursorAt(cm, pos) {
+  return cm.state.selection.constructor.cursor(pos);
+}
+
+function wordStartLeft(cm, pos) {
+  if (pos === 0) return cursorAt(cm, 0);
+  const text = cm.state.doc.sliceString(0, pos);
   let i = text.length - 1;
   while (i >= 0 && !/\w/.test(text[i])) i--;
   while (i >= 0 && /\w/.test(text[i])) i--;
-  return i + 1;
+  return cursorAt(cm, i + 1);
 }
 
-function wordEndRight(doc, pos) {
-  if (pos === doc.length) return doc.length;
+function wordEndRight(cm, pos) {
+  const doc = cm.state.doc;
+  if (pos === doc.length) return cursorAt(cm, doc.length);
   const text = doc.sliceString(pos);
   let i = 0;
   while (i < text.length && !/\w/.test(text[i])) i++;
   while (i < text.length && /\w/.test(text[i])) i++;
-  return pos + i;
+  return cursorAt(cm, pos + i);
 }
 
-// e.code -> function(cm, sel) -> new head position.
-// For char left/right: always pass a collapsed range at sel.head to moveByChar
-// so it moves exactly one grapheme cluster from the head position, regardless
-// of whether there is an existing selection.
+// e.code -> function(cm, sel) -> new SelectionRange.
+// All movement uses view-level APIs so it follows visual line wrapping.
 const CODE_TO_MOVE = {
-  KeyI:      (cm, sel) => moveUp(cm.state.doc, sel.head),
-  KeyK:      (cm, sel) => moveDown(cm.state.doc, sel.head),
-  KeyU:      (cm, sel) => cm.moveByChar(cm.state.selection.constructor.cursor(sel.head), false).head,
-  KeyO:      (cm, sel) => cm.moveByChar(cm.state.selection.constructor.cursor(sel.head), true).head,
-  KeyJ:      (cm, sel) => wordStartLeft(cm.state.doc, sel.head),
-  KeyL:      (cm, sel) => wordEndRight(cm.state.doc, sel.head),
-  KeyH:      (cm, sel) => cm.state.doc.lineAt(sel.head).from,
-  Semicolon: (cm, sel) => cm.state.doc.lineAt(sel.head).to,
+  KeyI:      moveUp,
+  KeyK:      moveDown,
+  KeyU:      (cm, sel) => cm.moveByChar(sel, false),
+  KeyO:      (cm, sel) => cm.moveByChar(sel, true),
+  KeyJ:      (cm, sel) => wordStartLeft(cm, sel.head),
+  KeyL:      (cm, sel) => wordEndRight(cm, sel.head),
+  KeyH:      (cm, sel) => cm.moveToLineBoundary(sel, false, true),
+  Semicolon: (cm, sel) => cm.moveToLineBoundary(sel, true, true),
 };
 
 // --- settings tab ---
@@ -131,12 +132,17 @@ module.exports = class SelectionShortcuts extends Plugin {
       }
 
       const sel = cm.state.selection.main;
-      const newHead = moveFn(cm, sel);
-      // Shift held = extend selection; no shift = collapse cursor to new position
-      const anchor = e.shiftKey ? sel.anchor : newHead;
+      const moved = moveFn(cm, sel);
+      const EditorSelection = cm.state.selection.constructor;
+      // Shift held = extend selection; no shift = collapse cursor to new position.
+      // Keep the goal column from moveVertically so repeated up/down stays in
+      // the same visual column across short/wrapped lines.
+      const range = e.shiftKey
+        ? EditorSelection.range(sel.anchor, moved.head, moved.goalColumn)
+        : moved;
 
       cm.dispatch(cm.state.update({
-        selection: { anchor, head: newHead },
+        selection: EditorSelection.create([range]),
         scrollIntoView: true,
         userEvent: e.shiftKey ? 'select' : 'move',
       }));

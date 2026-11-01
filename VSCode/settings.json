@@ -153,5 +153,18 @@
 		"https://biomejs.dev": true
 	},
 	"scm.repositories.selectionMode": "single",
-	"terminal.integrated.enableMultiLinePasteWarning": "never"
+	"terminal.integrated.enableMultiLinePasteWarning": "never",
+	"chat.plugins.enabled": true,
+	"chat.plugins.marketplaces": ["hackernotfound/pstack-vscode"],
+	"sessions.showChatTabs": "multiple",
+	"chat.subagents.showCreditUsage": true,
+	"chat.subagents.allowInvocationsFromSubagents": true,
+	"chat.agentSessions.showExternal": "none",
+	"github.copilot.chat.cli.autoModel.enabled": false,
+	"github.copilot.chat.exploreAgent.model": "DeepSeek V4.1 Flash (customendpoint)",
+	"github.copilot.chat.askAgent.model": "DeepSeek V4.1 Flash (customendpoint)",
+	"github.copilot.chat.implementAgent.model": "DeepSeek V4.1 Flash (customendpoint)",
+	"github.copilot.chat.searchSubagent.model": "DeepSeek V4.1 Flash (customendpoint)",
+	"github.copilot.chat.executionSubagent.model": "DeepSeek V4.1 Flash (customendpoint)",
+	"chat.agent.maxRequests": 500
 }

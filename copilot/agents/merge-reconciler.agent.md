@@ -42,21 +42,27 @@ handoff, or an explicit "rebase with main, squash and merge". Then execute, in t
 
 1. **Commit the approved work.** Uncommitted approved work *is* the work being landed — commit it in
    the repo's style first. Unrelated uncommitted changes stop the line.
-2. **Rebase.** `git fetch origin`; if local `main` trails `origin/main`, refresh it first (step 5
+2. **Rebase.** `git fetch origin`; if local `main` trails `origin/main`, refresh it first (step 6
    says how to move a checked-out `main`). Rebase B onto the latest `main`. Conflicts follow Phase
    2's rules; a behavioural disagreement is a product decision — stop and ask. A rebase rewrites
    history: if B is shared or already pushed, do not rewrite it — stop and ask.
-3. **Squash** to one commit in the repo's style, parented on the tip of `main`.
-4. **Verify before landing.** Run Phase 2's gate against the squashed candidate. Red stops the
+3. **Renumber reserved decision IDs.** If the repo has `pnpm decisions:land` and the branch wrote any
+   reserved `D-1NNNN` heading, run it *after* the rebase and commit what it writes: it maps each
+   reserved ID onto the next free number in `main`'s sequence and closes the reservation. Run it before
+   the squash so the squashed commit already carries the final IDs; nothing else in the tree changes.
+   A refusal ("is a final number this branch is adding") means the branch invented an ID instead of
+   reserving one — reserve, renumber the entry, and go back to step 1.
+4. **Squash** to one commit in the repo's style, parented on the tip of `main`.
+5. **Verify before landing.** Run Phase 2's gate against the squashed candidate. Red stops the
    landing — report the failure and the exact commands to fix or abandon; never fix-forward.
-5. **Land, fast-forward only.** `main` is usually checked out in the primary worktree; that is the
+6. **Land, fast-forward only.** `main` is usually checked out in the primary worktree; that is the
    normal shape of this workflow, not a blocker. Find it with `git worktree list --porcelain`, then
    land *there*: `git -C <main-worktree> merge --ff-only <candidate>`. Ref, index and files update
    together, and git refuses on its own if that worktree's files would be clobbered — a refusal is a
    stop. **Never** move a checked-out branch by ref surgery (`git branch -f`, `git update-ref`,
    `git push . main`, any `--force`): it leaves that worktree's index describing the old tip, so the
-   landing shows up there as staged reverts. Report the step-4 verdicts as the landing's proof.
-6. **Push — only when the invocation asks.** `git push origin main`; never `--force`. A rejection
+   landing shows up there as staged reverts. Report the step-5 verdicts as the landing's proof.
+7. **Push — only when the invocation asks.** `git push origin main`; never `--force`. A rejection
    means the remote moved — stop and report; do not pull, merge or rebase over it on your own.
 
 Landing mode changes *when* you may act, never *how carefully*: never force, never destroy work,

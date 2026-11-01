@@ -4,61 +4,58 @@
     "type": "split",
     "children": [
       {
-        "id": "d23507d297545f85",
+        "id": "27770448e6142488",
         "type": "tabs",
         "children": [
           {
-            "id": "6e5f256fdbe53f51",
+            "id": "0e14993eba8d43b7",
             "type": "leaf",
             "pinned": true,
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Session 1.md",
+                "file": "Session 1 - Cockpit.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
               },
               "pinned": true,
               "icon": "lucide-file",
-              "title": "Session 1"
+              "title": "Session 1 - Cockpit"
             }
           },
           {
-            "id": "d1ed52509f787b52",
+            "id": "d3761edb51470c29",
             "type": "leaf",
-            "pinned": true,
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Session 2.md",
+                "file": "Mono-apps/Easy login conversation.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
               },
-              "pinned": true,
               "icon": "lucide-file",
-              "title": "Session 2"
+              "title": "Easy login conversation"
             }
           },
           {
-            "id": "d709f6e70bd03854",
+            "id": "39c16cf643d15aca",
             "type": "leaf",
-            "pinned": true,
             "state": {
               "type": "markdown",
               "state": {
-                "file": "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-10-07 · Wed · W41.md",
+                "file": "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-11-01 · Sun · W44.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
               },
-              "pinned": true,
               "icon": "lucide-file",
-              "title": "👁️ 2026-10-07 · Wed · W41"
+              "title": "👁️ 2026-11-01 · Sun · W44"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -92,7 +89,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "french",
+                "query": "spinning wheel",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -108,16 +105,21 @@
             "type": "leaf",
             "state": {
               "type": "bookmarks",
-              "state": {},
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
               "icon": "lucide-bookmark",
               "title": "Bookmarks"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "horizontal",
-    "width": 264.5
+    "width": 222.42677307128906,
+    "collapsed": true
   },
   "right": {
     "id": "39b140f9e85dc4f9",
@@ -236,7 +238,7 @@
             "state": {
               "type": "localgraph",
               "state": {
-                "file": "Session 1.md",
+                "file": "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-11-01 · Sun · W44.md",
                 "options": {
                   "collapse-filter": true,
                   "search": "",
@@ -259,7 +261,7 @@
                   "repelStrength": 10,
                   "linkStrength": 1,
                   "linkDistance": 250,
-                  "scale": 0.951917193201087,
+                  "scale": 0.25113325727528263,
                   "close": true
                 }
               },
@@ -291,42 +293,51 @@
       "obsidian-kanban:Create new board": false,
       "janitor:Janitor: scan vault": false,
       "obsidian-git:Open Git source control": false,
-      "periodic-notes:Open today": false
+      "periodic-notes:Open today": false,
+      "meld-encrypt:Lock and close all open encrypted notes": false,
+      "meld-encrypt:Convert to or from an encrypted note": false,
+      "meld-encrypt:Encrypt selection": false,
+      "open-in-vscode:Open the current file in VS Code": false
     }
   },
-  "active": "6e5f256fdbe53f51",
+  "active": "d3761edb51470c29",
   "lastOpenFiles": [
-    "Session 2.md",
-    "Session 1.md",
-    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-10-07 · Wed · W41.md",
+    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-11-01 · Sun · W44.md",
+    "Session 1 - Cockpit.md",
+    "Mono-apps/Easy login conversation.md",
+    "OLD NOTES TO MOVE/Clippings/11 prompting tips for building UIs that don’t suck.md",
+    "03 ⚗️ R2S/01 🗳️ Inbox/💡 Spinning wheels game.md",
+    "Session 2 - Fibery.md",
+    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-10-31 · Sat · W44.md",
+    "Mono-apps/Mono-app meeting.md",
+    "Mono-apps/Overview.md",
+    "Mono-apps/1.a Wells.md",
+    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-11-02 · Mon · W45.md",
+    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-10-30 · Fri · W44.md",
     "01 ♟️ Moves/05 📥 Inputs/03 🎮 Videogames.md",
-    "02 ⚜️ Domains/07 💼 Work/🗃️ Outputs/MIWA/Knowledge base/Business sense notes.md",
-    "02 ⚜️ Domains/07 💼 Work/🗃️ Outputs/MIWA/Knowledge base/Tech stack & TVDA.md",
-    "02 ⚜️ Domains/07 💼 Work/🗃️ Outputs/MIWA/Knowledge base/People.md",
-    "02 ⚜️ Domains/07 💼 Work/🗃️ Outputs/MIWA/Knowledge base/My role at Miiwa.md",
-    "02 ⚜️ Domains/07 💼 Work/🗃️ Outputs/MIWA/Knowledge base/My Mission and Goals.md",
-    "02 ⚜️ Domains/07 💼 Work/🗃️ Outputs/MIWA/Knowledge base/Market & Regions.md",
-    "02 ⚜️ Domains/07 💼 Work/🗃️ Outputs/MIWA/Knowledge base/Business model.md",
-    "02 ⚜️ Domains/07 💼 Work/🗃️ Outputs/MIWA/Knowledge base/Architecture overview.md",
-    "02 ⚜️ Domains/07 💼 Work/🗃️ Outputs/MIWA/Knowledge base/About Orionis.md",
-    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-10-06 · Tue · W41.md",
-    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-10-05 · Mon · W41.md",
-    "02 ⚜️ Domains/07 💼 Work/🗃️ Outputs/MIWA/Context.md",
-    "02 ⚜️ Domains/07 💼 Work/🗃️ Outputs/MIWA/Knowledge base/Website & Branding.md",
-    "02 ⚜️ Domains/07 💼 Work/🗃️ Outputs/MIWA/Knowledge base/Templates.md",
-    "02 ⚜️ Domains/07 💼 Work/🗃️ Outputs/MIWA/Knowledge base/Index.md",
-    "02 ⚜️ Domains/07 💼 Work/🗃️ Outputs/MIWA/Knowledge base/Products/Configurator.md",
-    "02 ⚜️ Domains/07 💼 Work/🗃️ Outputs/MIWA/Knowledge base/Products/Monitor.md",
-    "02 ⚜️ Domains/07 💼 Work/🗃️ Outputs/MIWA/Competition.md",
-    "02 ⚜️ Domains/07 💼 Work/🗃️ Outputs/MIWA/DB/Single multi-tenant DB case.md",
-    "02 ⚜️ Domains/07 💼 Work/🗃️ Outputs/MIWA/DB/Session 01 - Database only.md",
-    "02 ⚜️ Domains/07 💼 Work/🗃️ Outputs/MIWA/DB/Resources.md",
-    "02 ⚜️ Domains/07 💼 Work/🗃️ Outputs/MIWA/DB/Postgres learning track.md",
-    "02 ⚜️ Domains/07 💼 Work/🗃️ Outputs/MIWA/documents/onboarding_company_and_product_es.pdf",
+    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-10-29 · Thu · W44.md",
+    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-10-28 · Wed · W44.md",
+    "02 ⚜️ Domains/05 👥 People/🗃️ Outputs/🎉 Birthdays.md",
+    "04 🗄️ Archive/02 📎 Attachments/well_components 1.jpeg",
+    "04 🗄️ Archive/02 📎 Attachments/well_components.jpeg",
+    "Mono-apps/Water quality.md",
+    "Mono-apps/Observability - Wells.md",
+    "Mono-apps/Agronomics.md",
+    "Mono-apps/Hydraulic telemetry.md",
+    "Mono-apps/Observability - Main pipe.md",
+    "Mono-apps/Observability - Tanks and Balsas.md",
+    "Mono-apps/Hydrants.md",
+    "Mono-apps",
+    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-10-27 · Tue · W44.md",
+    "01 ♟️ Moves/05 📥 Inputs/02 🍿 Watchables.md",
+    "file:/home/tiagoddinis/Downloads/Uphold/security-actions-2026-10-25.md",
     "02 ⚜️ Domains/07 💼 Work/🗃️ Outputs/MIWA/documents/work_contract_signed.pdf",
+    "Nexo Review",
+    "02 ⚜️ Domains/07 💼 Work/🗃️ Outputs/MIWA/documents/onboarding_company_and_product_es.pdf",
     "02 ⚜️ Domains/07 💼 Work/🗃️ Outputs/MIWA/documents/pre-onboarding_en.pdf",
+    "file:/home/tiagoddinis/Projects/shototsu/shototsu board game pics/IMG_20260927_210202.jpg",
+    "file:/home/tiagoddinis/Projects/shototsu/shototsu board game pics/IMG_20260927_210222.jpg",
     "04 🗄️ Archive/02 📎 Attachments/backward_compatible_miiwa_architecture.png",
-    "Untitled",
     "04 🗄️ Archive/02 📎 Attachments/Screenshot 2026-06-10 at 14.22.58.png",
     "OLD NOTES TO MOVE/Product Management/Product People/TED.pdf",
     "02 ⚜️ Domains/07 💼 Work/🧰 Resources/Work context.canvas",
@@ -334,16 +345,11 @@
     "02 ⚜️ Domains/07 💼 Work/🧰 Resources/Untitled.base",
     "04 🗄️ Archive/02 📎 Attachments/fertility_tests_redacted.pdf",
     "04 🗄️ Archive/02 📎 Attachments",
-    "04 🗄️ Archive/02 🖼️ Media/fertility_tests.pdf",
     "04 🗄️ Archive/02 🖼️ Media/Change in expected future prices and demand.png",
     "04 🗄️ Archive/02 🖼️ Media/Capture (1).png",
     "04 🗄️ Archive/02 🖼️ Media/6_principles_of_design.jpg",
     "04 🗄️ Archive/02 🖼️ Media/Capture.png",
-    "04 🗄️ Archive/02 🖼️ Media/gacha_machine_03 1.webp",
-    "04 🗄️ Archive/02 🖼️ Media/Comparative advantage, specialization, and gains from trade.png",
-    "04 🗄️ Archive/02 🖼️ Media/Changes in income, population, or preferences.png",
     "01 ♟️ Moves/03 🚀 Projects/Starky/Starky.canvas",
-    "04 🗄️ Archive/02 🖼️ Media/Capture (2).png",
     "♟️ Moves/Tracks.canvas",
     "wee.canvas",
     "OLD NOTES TO MOVE/🚧 WIPs/Dashboard/Dashboard.canvas",

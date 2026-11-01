@@ -5,7 +5,10 @@
     },
     "insert-yaml-attributes": {
       "enabled": false,
-      "text-to-insert": "aliases: \ntags: "
+      "text-to-insert": [
+        "aliases: ",
+        "tags: "
+      ]
     },
     "yaml-timestamp": {
       "enabled": false,
@@ -23,8 +26,48 @@
       "enabled": false,
       "style": "First Letter",
       "ignore-case-words": true,
-      "ignore-words": "macOS, iOS, iPhone, iPad, JavaScript, TypeScript, AppleScript",
-      "lowercase-words": "via, a, an, the, and, or, but, for, nor, so, yet, at, by, in, of, on, to, up, as, is, if, it, for, to, with, without, into, onto, per"
+      "ignore-words": [
+        "macOS",
+        "iOS",
+        "iPhone",
+        "iPad",
+        "JavaScript",
+        "TypeScript",
+        "AppleScript"
+      ],
+      "lowercase-words": [
+        "via",
+        "a",
+        "an",
+        "the",
+        "and",
+        "or",
+        "but",
+        "for",
+        "nor",
+        "so",
+        "yet",
+        "at",
+        "by",
+        "in",
+        "of",
+        "on",
+        "to",
+        "up",
+        "as",
+        "is",
+        "if",
+        "it",
+        "for",
+        "to",
+        "with",
+        "without",
+        "into",
+        "onto",
+        "per"
+      ],
+      "starting-word-ignore-characters": "'\"(‘“-",
+      "ending-word-ignore-characters": ".?!,:;'\")”’0123456789-"
     },
     "file-name-heading": {
       "enabled": false
@@ -95,7 +138,7 @@
       "dedupe-alias-key": true,
       "dedupe-tag-key": true,
       "dedupe-array-keys": true,
-      "ignore-keys": ""
+      "ignore-keys": []
     },
     "escape-yaml-special-characters": {
       "enabled": false,
@@ -103,37 +146,36 @@
     },
     "force-yaml-escape": {
       "enabled": false,
-      "force-yaml-escape-keys": ""
+      "force-yaml-escape-keys": []
     },
     "format-yaml-array": {
       "enabled": false,
       "alias-key": true,
       "tag-key": true,
-      "default-array-style": "single-line",
       "default-array-keys": true,
-      "force-single-line-array-style": "",
-      "force-multi-line-array-style": ""
+      "force-single-line-array-style": [],
+      "force-multi-line-array-style": []
     },
     "move-tags-to-yaml": {
       "enabled": false,
       "how-to-handle-existing-tags": "Nothing",
-      "tags-to-ignore": ""
+      "tags-to-ignore": []
     },
     "remove-yaml-keys": {
       "enabled": false,
-      "yaml-keys-to-remove": ""
+      "yaml-keys-to-remove": []
     },
     "sort-yaml-array-values": {
       "enabled": false,
       "sort-alias-key": true,
       "sort-tag-key": true,
       "sort-array-keys": true,
-      "ignore-keys": "",
+      "ignore-keys": [],
       "sort-order": "Ascending Alphabetical"
     },
     "yaml-key-sort": {
       "enabled": false,
-      "yaml-key-priority-sort-order": "",
+      "yaml-key-priority-sort-order": [],
       "priority-keys-at-start-of-yaml": true,
       "yaml-sort-order-for-other-keys": "None"
     },
@@ -147,7 +189,8 @@
       "preserve-existing-alias-section-style": true,
       "keep-alias-that-matches-the-filename": false,
       "use-yaml-key-to-keep-track-of-old-filename-or-heading": true,
-      "alias-helper-key": "linter-yaml-title-alias"
+      "alias-helper-key": "linter-yaml-title-alias",
+      "remove-alias-if-empty": true
     },
     "headings-start-line": {
       "enabled": false
@@ -158,7 +201,7 @@
     },
     "auto-correct-common-misspellings": {
       "enabled": false,
-      "ignore-words": "",
+      "ignore-words": [],
       "skip-words-with-multiple-capitals": false,
       "extra-auto-correct-files": []
     },
@@ -269,15 +312,31 @@
     },
     "remove-multiple-blank-lines-on-paste": {
       "enabled": false
+    },
+    "move-inline-fields-to-yaml": {
+      "enabled": false,
+      "how-to-handle-full-line-fields": "Move and remove",
+      "how-to-handle-bracketed-fields": "Leave in place",
+      "how-to-handle-existing-keys": "Skip",
+      "inline-keys-to-ignore": null
+    },
+    "align-table-columns": {
+      "enabled": false
     }
   },
   "lintOnSave": true,
   "recordLintOnSaveLogs": false,
   "displayChanged": true,
   "suppressMessageWhenNoChange": false,
+  "enableDiffPreviewView": true,
+  "suppressLintAllFilesConfirmationModal": false,
+  "suppressLintAllFilesInFolderConfirmationModal": false,
   "lintOnFileChange": false,
+  "ignoreFilesOutsideVault": false,
   "displayLintOnFileChangeNotice": false,
   "settingsConvertedToConfigKeyValues": true,
+  "textAreaSettingsConvertedToListItemSettings": true,
+  "defaultArrayStyleMovedToCommonStyles": true,
   "additionalFileExtensions": [],
   "foldersToIgnore": [],
   "filesToIgnore": [],
@@ -289,6 +348,7 @@
     "aliasArrayStyle": "single-line",
     "tagArrayStyle": "single-line",
     "minimumNumberOfDollarSignsToBeAMathBlock": 2,
-    "escapeCharacter": "\""
+    "escapeCharacter": "\"",
+    "defaultArrayStyle": "single-line"
   }
 }

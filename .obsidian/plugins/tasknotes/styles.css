@@ -3145,6 +3145,7 @@ body.is-mobile .tasknotes-plugin {
 /* Drag handle indicator */
 .tasknotes-plugin .task-card__drag-handle {
     position: absolute;
+    z-index: 1;
     left: 2px;
     top: 50%;
     transform: translateY(-50%);
@@ -3176,6 +3177,10 @@ body.is-mobile .tasknotes-plugin {
     opacity: 0.5;
 }
 
+.tasknotes-plugin .task-card__drag-handle:focus-visible {
+    opacity: 1;
+}
+
 .tasknotes-plugin .task-card[draggable="true"]:active .task-card__drag-handle,
 .tasknotes-plugin .task-card__drag-handle:active {
     opacity: 0.8;
@@ -3196,15 +3201,19 @@ body.is-mobile .tasknotes-plugin {
     cursor: var(--cursor-link, pointer);
 }
 
+body.is-mobile .tasknotes-plugin .task-card.task-card--drag-handle-only {
+    min-height: 44px;
+}
+
 body.is-mobile .tasknotes-plugin .task-card.task-card--drag-handle-only .task-card__main-row {
-    padding-left: 28px;
+    padding-left: 40px;
 }
 
 body.is-mobile .tasknotes-plugin .task-card.task-card--drag-handle-only .task-card__drag-handle {
-    top: var(--tn-spacing-sm);
+    top: 0;
     transform: none;
-    width: 32px;
-    height: 32px;
+    width: 44px;
+    height: 44px;
     opacity: 0.85;
     color: var(--tn-text-muted);
     -webkit-touch-callout: none;
@@ -3951,6 +3960,16 @@ body.is-mobile .tasknotes-plugin .task-card__context-menu svg {
 
 /* Mobile & Touch Devices - Use theme colors */
 @media (pointer: coarse) {
+    .tasknotes-plugin .task-card__drag-handle {
+        width: 44px;
+        height: 44px;
+        opacity: 0.85;
+    }
+
+    .tasknotes-plugin .task-card--reorderable .task-card__main-row {
+        padding-left: 40px;
+    }
+
     body:not(.is-mobile) .tasknotes-plugin .task-card {
         padding: 12px 16px;
         min-height: 44px;
@@ -3973,13 +3992,6 @@ body.is-mobile .tasknotes-plugin .task-card__context-menu svg {
         height: 16px;
     }
 
-    /* Larger status dots for touch */
-    body:not(.is-mobile) .tasknotes-plugin .task-card__status-dot {
-        width: 36px;
-        height: 36px;
-    }
-
-    body:not(.is-mobile) .tasknotes-plugin .task-card__priority-dot,
     body:not(.is-mobile) .tasknotes-plugin .task-card__recurring-indicator,
     body:not(.is-mobile) .tasknotes-plugin .task-card__reminder-indicator,
     body:not(.is-mobile) .tasknotes-plugin .task-card__details-indicator,
@@ -4486,34 +4498,28 @@ body.is-mobile .tasknotes-plugin .task-card:not(.task-card--layout-inline):not(.
 }
 
 /* Compact context menu in inline mode */
-.tasknotes-plugin .task-card--layout-inline .task-card__context-menu {
-    display: inline-block;
-    width: 0.9em;
-    height: 0.9em;
-    padding: 0;
-    vertical-align: baseline;
-}
 
 body.is-mobile .tasknotes-plugin .task-card--layout-inline {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25em;
+    /* Percentages use the containing line's width, including its indentation.
+       Reserve indicators, menu and their margins so titles cannot orphan and
+       property-free cards still fit on one line. */
+    --tn-mobile-inline-title-reserve: calc(2 * var(--tn-mobile-inline-indicator-size) + var(--tn-mobile-inline-menu-size) + 0.85em);
+
+    display: inline;
     max-width: 100%;
     white-space: normal;
-    vertical-align: middle;
+    vertical-align: baseline;
 }
 
 body.is-mobile .tasknotes-plugin .task-card--layout-inline .task-card__main-row,
 body.is-mobile .tasknotes-plugin .task-card--layout-inline .task-card__content {
-    display: inline-flex;
-    align-items: center;
+    display: inline;
     min-width: 0;
-    vertical-align: middle;
+    vertical-align: baseline;
 }
 
 body.is-mobile .tasknotes-plugin .task-card--layout-inline .task-card__content {
-    flex-direction: row;
-    gap: 0.25em;
+    white-space: normal;
 }
 
 body.is-mobile .tasknotes-plugin .task-card--layout-inline .task-card__title,
@@ -4524,7 +4530,10 @@ body.is-mobile .tasknotes-plugin .task-card--layout-inline .task-card__title-tex
 }
 
 body.is-mobile .tasknotes-plugin .task-card--layout-inline .task-card__title-text {
-    max-width: min(42vw, 18em);
+    display: inline-block;
+    max-width: max(0px, calc(100% - var(--tn-mobile-inline-title-reserve)));
+    vertical-align: baseline;
+    white-space: nowrap;
 }
 
 body.is-mobile .tasknotes-plugin .task-card--layout-inline .task-card__metadata {
@@ -4533,7 +4542,7 @@ body.is-mobile .tasknotes-plugin .task-card--layout-inline .task-card__metadata 
     gap: 0.35em;
     flex: 1 1 auto;
     min-width: 0;
-    max-width: min(52vw, 24em);
+    max-width: calc(100% - 0.25em);
     margin-left: 0.25em;
     overflow-x: auto;
     overflow-y: hidden;
@@ -4550,7 +4559,7 @@ body.is-mobile .tasknotes-plugin .task-card--layout-inline .task-card__status-do
     justify-content: center;
     width: var(--tn-mobile-inline-indicator-size);
     height: var(--tn-mobile-inline-indicator-size);
-    margin-right: 0;
+    margin-right: 0.25em;
     transform: none;
     flex: 0 0 var(--tn-mobile-inline-indicator-size);
 }
@@ -4563,7 +4572,7 @@ body.is-mobile .tasknotes-plugin .task-card--layout-inline .task-card__priority-
     height: var(--tn-mobile-inline-indicator-size);
     min-width: var(--tn-mobile-inline-indicator-size);
     min-height: var(--tn-mobile-inline-indicator-size);
-    margin: 0;
+    margin: 0 0.25em 0 0;
     padding: 5px;
     box-sizing: border-box;
     background-clip: content-box;
@@ -5406,6 +5415,28 @@ body.is-mobile .tasknotes-plugin .task-card--layout-inline .task-card__context-m
 
 .tasknotes-plugin .task-inline-preview[draggable="true"]:active {
     cursor: grabbing;
+}
+
+/* =================================================================
+   INLINE LAYOUT: NO TRAILING CONTEXT-MENU BOX
+   ================================================================= */
+
+/*
+ * The context-menu affordance is `opacity: 0` until its card is hovered. That hides
+ * it but keeps its 14px box in layout. In the card layouts it costs nothing, because
+ * it sits at the end of a row of its own and `margin-left: auto` parks it against the
+ * edge. Inline, it leaves 14px of dead space plus the row's gap after every task
+ * link, in the middle of running prose - and `margin-left: auto` does nothing there.
+ *
+ * Removed rather than hidden-on-hover: an invisible target inside a sentence cannot
+ * be aimed for, and the link still has its right-click menu.
+ */
+.tasknotes-plugin .task-card--layout-inline .task-card__context-menu {
+    width: 0.9em;
+    height: 0.9em;
+    padding: 0;
+    vertical-align: baseline;
+    display: none;
 }
 
 
@@ -7176,21 +7207,6 @@ body.is-mobile .tasknotes-plugin .task-card--layout-inline .task-card__context-m
     margin-bottom: var(--size-4-3);
 }
 
-.tasknotes-plugin .nl-input {
-    background: var(--background-secondary);
-    border: 1px solid var(--background-modifier-border);
-    border-radius: var(--radius-s);
-    font-size: var(--tn-font-size-lg);
-    line-height: 1.5;
-    transition: border-color 0.2s ease;
-}
-
-.tasknotes-plugin .nl-input:focus {
-    outline: none;
-    border-color: var(--interactive-accent);
-    box-shadow: none;
-}
-
 .tasknotes-plugin .nl-button-container {
     display: flex;
     gap: 6px;
@@ -7250,22 +7266,6 @@ body.is-mobile .tasknotes-plugin .task-card--layout-inline .task-card__context-m
     background: var(--background-modifier-hover);
     color: var(--tn-text-normal);
     border-color: var(--interactive-accent);
-}
-
-.tasknotes-plugin .nl-preview-container {
-    margin-top: var(--size-4-1);
-    padding: var(--size-4-1);
-    background: var(--background-primary-alt);
-    border-radius: var(--radius-s);
-    border: 1px solid var(--background-modifier-border);
-}
-
-.tasknotes-plugin .nl-preview-item {
-    display: flex;
-    align-items: center;
-    margin-bottom: 2px;
-    font-size: var(--tn-font-size-md);
-    color: var(--tn-text-muted);
 }
 
 .tasknotes-plugin .nl-preview-icon {
@@ -9462,6 +9462,7 @@ body.is-mobile .tasknotes-plugin .task-project-item--task-card .task-project-rem
    ===================================================================== */
 
 .tasknotes-plugin .nl-input {
+    font-size: var(--tn-font-size-lg);
     width: 100%;
     padding: var(--size-4-3) var(--size-4-2);
     font-weight: 400;
@@ -9644,6 +9645,7 @@ body.is-mobile .tasknotes-plugin .task-project-item--task-card .task-project-rem
 }
 
 .tasknotes-plugin .nl-preview-item {
+    color: var(--tn-text-muted);
     display: flex;
     align-items: center;
 	word-break: break-all;
@@ -9928,6 +9930,35 @@ body.is-mobile .tasknotes-plugin .task-project-item--task-card .task-project-rem
     font-size: var(--font-ui-smaller);
     color: var(--text-muted);
     margin-top: 2px;
+}
+
+/* Parts of the NLP input the parser recognised */
+.tn-task-modal__markdown-editor--nlp .tn-nlp-highlight {
+    --tn-nlp-highlight-color: var(--interactive-accent);
+    background-color: color-mix(in srgb, var(--tn-nlp-highlight-color) 18%, transparent);
+    border-radius: var(--radius-s);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--tn-nlp-highlight-color) 18%, transparent);
+}
+
+.tn-task-modal__markdown-editor--nlp .tn-nlp-highlight--scheduled,
+.tn-task-modal__markdown-editor--nlp .tn-nlp-highlight--due {
+    --tn-nlp-highlight-color: var(--color-blue);
+}
+
+.tn-task-modal__markdown-editor--nlp .tn-nlp-highlight--recurrence {
+    --tn-nlp-highlight-color: var(--color-purple);
+}
+
+.tn-task-modal__markdown-editor--nlp .tn-nlp-highlight--estimate {
+    --tn-nlp-highlight-color: var(--color-orange);
+}
+
+.tn-task-modal__markdown-editor--nlp .tn-nlp-highlight--priority {
+    --tn-nlp-highlight-color: var(--color-red);
+}
+
+.tn-task-modal__markdown-editor--nlp .tn-nlp-highlight--status {
+    --tn-nlp-highlight-color: var(--color-green);
 }
 
 
@@ -10255,7 +10286,8 @@ body.is-mobile .tasknotes-plugin .reminder-modal__action-btn svg {
     margin-top: var(--size-4-2);
 }
 
-.tasknotes-plugin .absolute-fields {
+.tasknotes-plugin .relative-fields.reminder-modal__fields--hidden,
+.tasknotes-plugin .absolute-fields.reminder-modal__fields--hidden {
     display: none;
 }
 
@@ -10781,6 +10813,208 @@ body.is-mobile .tasknotes-plugin .reminder-modal__action-btn svg {
     font-weight: 500;
 }
 
+/* Missed reminders summary notice (rendered outside the plugin container) */
+.tasknotes-missed-reminders__title {
+	font-weight: var(--font-semibold);
+	margin-bottom: var(--size-4-1);
+}
+
+.tasknotes-missed-reminders__task {
+	cursor: pointer;
+	text-decoration: underline;
+}
+
+
+/* ===== DEVICE-CODE-MODAL.CSS ===== */
+.tasknotes-device-code-modal {
+	padding: 20px;
+}
+
+.tasknotes-device-code-header {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 20px;
+	padding-bottom: 16px;
+	border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.tasknotes-device-code-icon {
+	width: 24px;
+	height: 24px;
+	color: var(--interactive-accent);
+}
+
+.tasknotes-device-code-title {
+	margin: 0;
+	font-size: 1.25em;
+	font-weight: 600;
+}
+
+.tasknotes-device-code-instructions {
+	margin-bottom: 20px;
+}
+
+.tasknotes-device-code-steps {
+	margin: 12px 0;
+	padding-left: 20px;
+}
+
+.tasknotes-device-code-steps li {
+	margin: 8px 0;
+	line-height: 1.6;
+}
+
+.tasknotes-device-code-link {
+	color: var(--interactive-accent);
+	text-decoration: none;
+	font-weight: 500;
+}
+
+.tasknotes-device-code-link:hover {
+	text-decoration: underline;
+}
+
+.tasknotes-device-code-container {
+	margin: 20px 0;
+	padding: 16px;
+	background: var(--background-secondary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 8px;
+}
+
+.tasknotes-device-code-label {
+	margin-bottom: 8px;
+	color: var(--text-muted);
+	font-size: 0.9em;
+	font-weight: 500;
+}
+
+.tasknotes-device-code-box {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 12px;
+	background: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+}
+
+.tasknotes-device-code-text {
+	flex: 1;
+	color: var(--text-normal);
+	font-family: var(--font-monospace);
+	font-size: 1.5em;
+	font-weight: 600;
+	letter-spacing: 0.1em;
+	text-align: center;
+}
+
+.tasknotes-device-code-copy {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 8px;
+	color: var(--text-on-accent);
+	cursor: pointer;
+	background: var(--interactive-accent);
+	border: none;
+	border-radius: 4px;
+}
+
+.tasknotes-device-code-copy:hover {
+	background: var(--interactive-accent-hover);
+}
+
+.tasknotes-device-code-timer {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 16px 0;
+	padding: 12px;
+	background: var(--background-secondary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+}
+
+.tasknotes-device-code-timer-icon {
+	width: 16px;
+	height: 16px;
+	color: var(--text-muted);
+}
+
+.tasknotes-device-code-timer-text {
+	color: var(--text-muted);
+	font-size: 0.9em;
+}
+
+.tasknotes-device-code-status {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 16px 0;
+	padding: 12px;
+	background: var(--background-primary-alt);
+	border: 1px solid var(--interactive-accent);
+	border-radius: 6px;
+}
+
+.tasknotes-device-code-status-icon {
+	width: 20px;
+	height: 20px;
+	color: var(--interactive-accent);
+}
+
+.tasknotes-device-code-spinner {
+	animation: tasknotes-device-code-spin 1s linear infinite;
+}
+
+@keyframes tasknotes-device-code-spin {
+	from {
+		transform: rotate(0deg);
+	}
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.tasknotes-device-code-status-text {
+	color: var(--text-muted);
+	font-weight: 500;
+}
+
+.tasknotes-device-code-buttons {
+	display: flex;
+	justify-content: flex-end;
+	gap: 12px;
+	margin-top: 20px;
+}
+
+.tasknotes-device-code-buttons button {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 8px 16px;
+	font-weight: 500;
+	cursor: pointer;
+	border-radius: 4px;
+}
+
+.tasknotes-device-code-cancel {
+	color: var(--text-normal);
+	background: var(--background-modifier-border);
+	border: 1px solid var(--background-modifier-border);
+}
+
+.tasknotes-device-code-cancel:hover {
+	background: var(--background-modifier-border-hover);
+}
+
+.tasknotes-device-code-button-icon {
+	width: 16px;
+	height: 16px;
+}
+
 
 /* ===== DATE-PICKER.CSS ===== */
 /* =====================================================================
@@ -11188,6 +11422,20 @@ body.is-mobile .tasknotes-plugin .reminder-modal__action-btn svg {
 .task-selector-with-create-modal .prompt {
     display: flex;
     flex-direction: column;
+    width: min(720px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
+}
+
+.task-selector-with-create-modal .suggestion-container {
+    width: 100%;
+    max-width: 100%;
+}
+
+.task-selector-with-create-modal .suggestion-item {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow: hidden;
 }
 
 /* ================================================
@@ -11200,10 +11448,27 @@ body.is-mobile .tasknotes-plugin .reminder-modal__action-btn svg {
     box-shadow: none;
     padding: var(--tn-spacing-sm) 0;
     margin: 0;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
 }
 
 .task-selector-with-create-modal .task-card:hover {
     background: transparent;
+}
+
+.task-selector-with-create-modal .task-card__main-row,
+.task-selector-with-create-modal .task-card__content,
+.task-selector-with-create-modal .task-card__title,
+.task-selector-with-create-modal .task-card__title-text {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.task-selector-with-create-modal .task-card__title-text {
+    word-break: normal;
+    overflow-wrap: anywhere;
 }
 
 /* Hide context menu icon in modal suggestions */
@@ -12256,6 +12521,22 @@ body.is-mobile .tasknotes-plugin .reminder-modal__action-btn svg {
     overflow: visible;
 }
 
+.markdown-source-view .cm-sizer > .tasknotes-relationships-widget {
+    /*
+     * CodeMirror editor selection autoscroll can stop when drag selection reaches
+     * the non-editable widget after the editable document content.
+     */
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.markdown-source-view .cm-sizer > .tasknotes-relationships-widget input,
+.markdown-source-view .cm-sizer > .tasknotes-relationships-widget textarea,
+.markdown-source-view .cm-sizer > .tasknotes-relationships-widget [contenteditable="true"] {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
 .is-readable-line-width .tasknotes-relationships-widget {
     width: min(100%, var(--file-line-width, 100%));
     max-width: var(--file-line-width, 100%);
@@ -12312,6 +12593,21 @@ body.is-mobile .tasknotes-plugin .reminder-modal__action-btn svg {
     width: min(100%, var(--file-line-width, 100%));
     max-width: var(--file-line-width, 100%);
     margin-inline: auto;
+}
+
+/*
+ * Reading mode nests the widget inside `.mod-header.mod-ui`, after the properties
+ * block, so that Obsidian's virtualisation cannot delete it (see
+ * MarkdownWidgetInsertion and #2255). That host spaces differently from sitting
+ * between sections. Keep the native properties spacing and add a paragraph-sized
+ * gap between the widget and the note body, without broad :has invalidation.
+ */
+
+.markdown-preview-view .mod-header .task-card-note-widget {
+    margin-block-start: 0;
+    /* The note's own gap between blocks, so the widget sits in the same vertical
+       rhythm as a paragraph rather than on a value of our choosing. */
+    margin-block-end: var(--p-spacing);
 }
 
 .task-card-note-widget__card {
@@ -12709,25 +13005,161 @@ body.is-mobile .tasknotes-plugin .reminder-modal__action-btn svg {
     }
 }
 
-/* Gap/slot drag-to-reorder: open real layout space at the insertion boundary */
+/* Reordering is a line, movement is a destination. Neither shifts live rows. */
 .tasknotes-plugin .task-list-view__drop-slot-before,
 .tasknotes-plugin .task-list-view__drop-slot-after {
-    transition: margin 200ms cubic-bezier(0.2, 0, 0, 1);
+    position: relative;
 }
 
-.tasknotes-plugin .task-list-view__drop-slot-before {
-    margin-top: var(--tn-drag-gap, 60px);
+.tasknotes-plugin .task-list-view__drop-slot-before::after,
+.tasknotes-plugin .task-list-view__drop-slot-after::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    height: 2px;
+    background: var(--tn-interactive-accent);
+    pointer-events: none;
 }
 
-.tasknotes-plugin .task-list-view__drop-slot-after {
-    margin-bottom: var(--tn-drag-gap, 60px);
+.tasknotes-plugin .task-list-view__drop-slot-before::after { top: -3px; }
+.tasknotes-plugin .task-list-view__drop-slot-after::after { bottom: -3px; }
+.tasknotes-plugin .task-list-view__drag-source { opacity: 0.35; }
+
+.tasknotes-plugin .task-list-view__move-target {
+    background: color-mix(in oklch, var(--tn-interactive-accent) 12%, var(--tn-bg-primary));
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .tasknotes-plugin .task-list-view__drop-slot-before,
-    .tasknotes-plugin .task-list-view__drop-slot-after {
-        transition: none;
-    }
+.tasknotes-plugin .task-group.task-list-view__move-target,
+.tasknotes-plugin .task-list-view__destination.task-list-view__move-target {
+    outline: 1px solid var(--tn-interactive-accent);
+    outline-offset: -1px;
+}
+
+.tasknotes-plugin .task-list-view__move-target--blocked {
+    outline: 1px dashed var(--tn-text-muted);
+    outline-offset: -1px;
+}
+
+.tasknotes-plugin.task-list-view__movement-root { position: relative; }
+
+.tasknotes-plugin.task-list-view__movement-root .task-card[draggable="true"]:active,
+.tasknotes-plugin.task-list-view__movement-root .task-card--dragging {
+    transform: none;
+    box-shadow: none;
+    z-index: auto;
+}
+
+.tasknotes-plugin .task-list-view__touch-ghost {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translate3d(var(--tn-movement-x, 0), var(--tn-movement-y, 0), 0);
+    max-width: min(280px, calc(100% - 16px));
+    padding: var(--tn-spacing-sm) var(--tn-spacing-md);
+    background: var(--tn-bg-secondary);
+    color: var(--tn-text-normal);
+    border: 1px solid var(--tn-interactive-accent);
+    border-radius: var(--tn-radius-sm);
+    box-shadow: var(--tn-shadow-medium);
+    font-size: var(--tn-font-size-sm);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.tasknotes-plugin .task-list-view__movement-feedback {
+    position: sticky;
+    flex-shrink: 0;
+    margin-inline: var(--tn-spacing-sm);
+    bottom: var(--tn-spacing-sm);
+    padding: var(--tn-spacing-sm) var(--tn-spacing-md);
+    background: var(--tn-bg-secondary);
+    color: var(--tn-text-normal);
+    border: 1px solid var(--tn-interactive-accent);
+    border-radius: var(--tn-radius-sm);
+    font-size: var(--tn-font-size-sm);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.tasknotes-plugin .task-list-view__empty-destinations {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--tn-spacing-sm);
+    padding: var(--tn-spacing-md);
+    border: 1px dashed var(--tn-border-color);
+    border-radius: var(--tn-radius-sm);
+    margin-block: var(--tn-spacing-sm) var(--tn-spacing-xl);
+}
+
+.tasknotes-plugin .task-list-view__empty-destinations--virtual {
+    position: absolute;
+    inset-inline: 0;
+    top: var(--tn-shelf-top, 0);
+}
+
+.tasknotes-plugin.task-list-view--moving .task-card__main-row {
+    position: relative;
+}
+
+.tasknotes-plugin .task-list-view__parent-target {
+    display: none;
+    position: absolute;
+    inset-inline-end: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    align-items: center;
+    gap: var(--tn-spacing-sm);
+    min-height: 28px;
+    max-width: calc(100% - 80px);
+    padding: var(--tn-spacing-sm) var(--tn-spacing-md);
+    border: 1px solid var(--tn-border-color);
+    border-radius: var(--tn-radius-sm);
+    background: var(--tn-bg-primary);
+    color: var(--tn-text-normal);
+    font-size: var(--tn-font-size-sm);
+    line-height: 1.2;
+    z-index: 1;
+}
+
+.tasknotes-plugin.task-list-view--moving .task-list-view__parent-target {
+    display: flex;
+}
+
+.tasknotes-plugin .task-list-view__parent-target svg {
+    width: 14px;
+    height: 14px;
+}
+
+.tasknotes-plugin .task-list-view__parent-target--active {
+    border-color: var(--tn-interactive-accent);
+    background: color-mix(in oklch, var(--tn-interactive-accent) 12%, var(--tn-bg-primary));
+}
+
+body.is-mobile .tasknotes-plugin .task-list-view__parent-target {
+    min-height: 44px;
+}
+
+@media (pointer: coarse) {
+    .tasknotes-plugin .task-list-view__parent-target { min-height: 44px; }
+}
+
+.tasknotes-plugin .task-list-view__destination-label {
+    flex-basis: 100%;
+    color: var(--tn-text-muted);
+    font-size: var(--tn-font-size-sm);
+}
+
+.tasknotes-plugin .task-list-view__destination {
+    padding: var(--tn-spacing-sm);
+    border: 1px solid var(--tn-border-color);
+    border-radius: var(--tn-radius-sm);
+    font-size: var(--tn-font-size-sm);
+    overflow-wrap: anywhere;
 }
 
 
@@ -13862,6 +14294,1404 @@ body.is-mobile .tasknotes-plugin .reminder-modal__action-btn svg {
 }
 
 
+/* ===== CALENDAR.CSS ===== */
+/*
+ * Pinned host copy of @tasknotes/calendar 0.1.0 dist/calendar.css (MIT, see
+ * LICENSE beside this file; upstream sha256 43932615da8bfe1b2398ac8368413e9a
+ * eb28e9a4d28cf6ed4459c56a403f0e15). build-css.mjs bundles this file in place
+ * of the package stylesheet so styles.css passes the plugin's stylelint rules.
+ * Changes from upstream are marked "Host:" and keep the upstream behaviour:
+ * short hex colours expanded; !important replaced by specificity, source order
+ * or (for z-index over the engine's inline style) a paused animation; :has()
+ * replaced by a margin and a host class; display: contents replaced by an
+ * equivalent grid/block box. Re-copy and re-apply when the package changes.
+ *
+ * @tasknotes/calendar. Every colour and size is a custom property on `.tnc`,
+ * so hosts theme it by setting variables (Obsidian: map to --background-primary
+ * etc.). Nothing here targets elements outside `.tnc`.
+ */
+.tnc {
+	--tnc-bg: initial;
+	--tnc-surface: var(--tnc-theme-bg, #ffffff);
+	--tnc-surface-2: var(--tnc-theme-bg-2, #f8f7f5);
+	--tnc-surface-3: var(--tnc-theme-bg-3, #efede9);
+	--tnc-line: var(--tnc-theme-line, #e7e4df);
+	--tnc-line-strong: var(--tnc-theme-line-strong, #d6d1ca);
+	--tnc-text: var(--tnc-theme-text, #1b1815);
+	--tnc-muted: var(--tnc-theme-muted, #6b645c);
+	--tnc-faint: var(--tnc-theme-faint, #9b948b);
+	--tnc-accent: var(--tnc-theme-accent, #7c5cf0);
+	--tnc-accent-text: var(--tnc-theme-accent-text, #ffffff);
+	--tnc-accent-soft: color-mix(in srgb, var(--tnc-accent) 13%, transparent);
+	--tnc-now: var(--tnc-theme-now, #e5484d);
+	--tnc-warn: var(--tnc-theme-warn, #d92a85);
+	--tnc-ok: var(--tnc-theme-ok, #16a34a);
+	--tnc-amber: var(--tnc-theme-amber, #d97706);
+	--tnc-off: color-mix(in srgb, var(--tnc-text) 3.5%, transparent);
+	--tnc-shadow: 0 8px 24px rgb(0 0 0 / 0.16);
+	--tnc-radius: 6px;
+	--tnc-font-size: 12px;
+	--tnc-small: 11px;
+	--tnc-bar-h: 20px;
+	/* "+N more" link height; rows make room for it. Hosts with taller (touch) links set this. */
+	--tnc-more-h: var(--tnc-bar-h);
+	/* Month dots (monthDisplay: "dots"). */
+	--tnc-dot-size: 8px;
+	--tnc-dot-gap: 3px;
+	--tnc-gutter-w: 52px;
+	--tnc-weeknum-w: 32px;
+	--tnc-dg-top-h: 24px;
+	--tnc-day-min-h: 92px;
+	--tnc-item-c: var(--tnc-accent);
+
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	color: var(--tnc-text);
+	background: var(--tnc-surface);
+	font-size: var(--tnc-font-size);
+	line-height: 1.35;
+	-webkit-tap-highlight-color: transparent;
+}
+.tnc *,
+.tnc *::before,
+.tnc *::after {
+	box-sizing: border-box;
+}
+/* Host: (0,2,0) already beats every engine display rule on hidden elements. */
+.tnc [hidden] {
+	display: none;
+}
+.tnc--height-fill {
+	height: 100%;
+}
+.tnc button {
+	font: inherit;
+	color: inherit;
+}
+/* Host: drag cursors and user-select live at the end of this file. */
+
+/* ------------------------------------------------------------- toolbar */
+.tnc-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 12px;
+	align-items: center;
+	justify-content: space-between;
+	padding: 6px 8px;
+	border-bottom: 1px solid var(--tnc-line);
+}
+.tnc-toolbar-start,
+.tnc-toolbar-end,
+.tnc-toolbar-group {
+	display: flex;
+	gap: 4px;
+	align-items: center;
+	flex-wrap: wrap;
+}
+.tnc-toolbar-start {
+	gap: 10px;
+}
+.tnc-title {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 650;
+	white-space: nowrap;
+}
+.tnc-btn {
+	min-height: 26px;
+	padding: 3px 10px;
+	border: 1px solid var(--tnc-line-strong);
+	border-radius: var(--tnc-radius);
+	background: var(--tnc-surface);
+	cursor: pointer;
+	font-size: var(--tnc-font-size);
+	line-height: 1.2;
+}
+.tnc-btn:hover {
+	background: var(--tnc-surface-3);
+}
+.tnc-btn[aria-pressed="true"] {
+	background: var(--tnc-accent-soft);
+	border-color: var(--tnc-accent);
+	color: var(--tnc-accent);
+}
+.tnc-btn-prev,
+.tnc-btn-next {
+	min-width: 28px;
+	padding: 3px 6px;
+	font-size: 15px;
+}
+.tnc-btn:focus-visible,
+.tnc-navlink:focus-visible,
+.tnc-item:focus-visible,
+.tnc-more:focus-visible,
+.tnc-ym-day:focus-visible,
+.tnc-dg-day[tabindex]:focus-visible {
+	outline: 2px solid var(--tnc-accent);
+	outline-offset: 1px;
+}
+
+.tnc-view {
+	position: relative;
+	flex: 1 1 auto;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+}
+.tnc-view > * {
+	flex: 1 1 auto;
+	min-height: 0;
+}
+.tnc-navlink {
+	border: 0;
+	background: none;
+	padding: 0;
+	cursor: pointer;
+	text-align: inherit;
+}
+.tnc-navlink:hover {
+	text-decoration: underline;
+}
+
+/* ---------------------------------------------------------------- items */
+.tnc-item {
+	--c: var(--tnc-c, var(--tnc-item-c));
+	position: absolute;
+	overflow: hidden;
+	border-radius: var(--tnc-radius);
+	color: var(--tnc-fg, var(--tnc-text));
+	font-size: var(--tnc-small);
+	line-height: 1.25;
+	cursor: pointer;
+	user-select: none;
+	-webkit-user-select: none;
+	-webkit-touch-callout: none;
+}
+.tnc-item-main {
+	display: flex;
+	min-width: 0;
+	overflow: hidden;
+}
+.tnc-item-title {
+	font-weight: 600;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	min-width: 0;
+}
+.tnc-item-time {
+	color: color-mix(in srgb, var(--tnc-fg, var(--tnc-text)) 70%, transparent);
+	white-space: nowrap;
+	flex: none;
+	font-variant-numeric: tabular-nums;
+}
+.tnc-item-time:empty {
+	display: none;
+}
+.tnc-item.is-draggable {
+	/* Long-press drags need the browser not to claim the touch for panning; the calendar pans by hand. */
+	touch-action: none;
+}
+.tnc-item.is-completed {
+	opacity: 0.55;
+}
+.tnc-item.is-completed .tnc-item-title {
+	text-decoration: line-through;
+}
+.tnc-item.is-conflict {
+	box-shadow: 0 0 0 1.5px var(--tnc-warn);
+}
+/*
+ * Host: timed items carry an inline z-index (their overlap column), which only
+ * !important or an animation can override. A paused animation holds the raised
+ * z-index for exactly as long as the class is present.
+ */
+.tnc-item.is-hover {
+	filter: brightness(0.97);
+	animation: tnc-host-raise-hover 1s linear both paused;
+}
+.tnc-item.is-dragging {
+	animation: tnc-host-raise-dragging 1s linear both paused;
+	box-shadow: var(--tnc-shadow);
+	opacity: 0.92;
+}
+@keyframes tnc-host-raise-hover {
+	from,
+	to {
+		z-index: 20;
+	}
+}
+@keyframes tnc-host-raise-dragging {
+	from,
+	to {
+		z-index: 40;
+	}
+}
+/* Host: (0,2,0) beats the (0,1,0) item border rules. */
+.tnc-item.is-mirror {
+	opacity: 0.8;
+	border-style: dashed;
+	pointer-events: none;
+}
+
+/* timed (time grid) */
+.tnc-item--timed {
+	padding: 2px 5px 2px 6px;
+	background: var(--tnc-bg, color-mix(in srgb, var(--c) 14%, var(--tnc-surface)));
+	border: 1px solid var(--tnc-border, color-mix(in srgb, var(--c) 34%, transparent));
+	border-left: 3px solid var(--tnc-border, var(--c));
+}
+.tnc-item--timed .tnc-item-main {
+	flex-direction: column;
+	gap: 1px;
+	height: 100%;
+}
+.tnc-item--timed .tnc-item-title {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 6;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+.tnc-item--timed.is-short {
+	padding-top: 0;
+	padding-bottom: 0;
+}
+.tnc-item--timed.is-short .tnc-item-main {
+	flex-direction: row;
+	align-items: center;
+	gap: 5px;
+	white-space: nowrap;
+}
+.tnc-item--timed.is-short .tnc-item-title {
+	-webkit-line-clamp: 1;
+	white-space: nowrap;
+	display: block;
+}
+.tnc-item--timed.is-short .tnc-item-time {
+	flex: none;
+}
+.tnc-item--timed.is-short .tnc-item-time-end {
+	display: none;
+}
+.tnc-item--timed.is-cont-start {
+	border-top-left-radius: 0;
+	border-top-right-radius: 0;
+	border-top-style: dashed;
+}
+.tnc-item--timed.is-cont-end {
+	border-bottom-left-radius: 0;
+	border-bottom-right-radius: 0;
+	border-bottom-style: dashed;
+}
+.tnc-item--timed.is-actual {
+	padding: 1px 3px;
+	border-left-width: 1px;
+	background: repeating-linear-gradient(
+		45deg,
+		color-mix(in srgb, var(--c) 30%, var(--tnc-surface)) 0 4px,
+		color-mix(in srgb, var(--c) 14%, var(--tnc-surface)) 4px 8px
+	);
+}
+.tnc-item.is-background {
+	left: 0;
+	right: 0;
+	border-radius: 0;
+	background: var(--tnc-bg, color-mix(in srgb, var(--c) 12%, transparent));
+	pointer-events: none;
+}
+
+/* bars (all-day row, month spans, popover) */
+.tnc-item--bar {
+	height: var(--tnc-bar-h);
+	padding: 0 6px;
+	display: flex;
+	align-items: center;
+	background: var(--tnc-bg, color-mix(in srgb, var(--c) 16%, var(--tnc-surface)));
+	border: 1px solid var(--tnc-border, color-mix(in srgb, var(--c) 42%, transparent));
+	white-space: nowrap;
+}
+.tnc-item--bar .tnc-item-main {
+	gap: 5px;
+	align-items: center;
+	width: 100%;
+}
+.tnc-item--bar.is-cont-start {
+	border-top-left-radius: 0;
+	border-bottom-left-radius: 0;
+	border-left-style: dashed;
+}
+.tnc-item--bar.is-cont-end {
+	border-top-right-radius: 0;
+	border-bottom-right-radius: 0;
+	border-right-style: dashed;
+}
+
+/* dots (timed items in day cells); dots have no border, even when a host sets a border style */
+.tnc-item.tnc-item--dot {
+	border-width: 0;
+}
+.tnc-item--dot {
+	height: var(--tnc-bar-h);
+	padding: 0 4px;
+	display: flex;
+	align-items: center;
+	white-space: nowrap;
+}
+.tnc-item--dot:hover,
+.tnc-item--dot.is-hover {
+	background: var(--tnc-surface-3);
+}
+.tnc-item--dot .tnc-item-main {
+	gap: 4px;
+	align-items: center;
+	width: 100%;
+}
+.tnc-item--dot .tnc-item-title {
+	font-weight: 500;
+}
+.tnc-item-dot {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	flex: none;
+	background: var(--tnc-border, var(--c));
+}
+
+/* resize handles */
+.tnc-resize {
+	position: absolute;
+	z-index: 2;
+}
+.tnc-resize.is-v {
+	left: 0;
+	right: 0;
+	height: 8px;
+	cursor: ns-resize;
+}
+.tnc-resize-end.is-v {
+	bottom: -1px;
+}
+.tnc-resize-start.is-v {
+	top: -1px;
+}
+.tnc-resize.is-h {
+	top: 0;
+	bottom: 0;
+	width: 8px;
+	cursor: ew-resize;
+}
+.tnc-resize-end.is-h {
+	right: -1px;
+}
+.tnc-resize-start.is-h {
+	left: -1px;
+}
+
+/* selection */
+.tnc-sel-layer,
+.tnc-more-layer {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+.tnc-more-layer > * {
+	pointer-events: auto;
+}
+.tnc-sel {
+	position: absolute;
+	left: 0;
+	right: 0;
+	background: var(--tnc-accent-soft);
+	border-radius: 4px;
+}
+.tnc-sel--mirror {
+	border: 1.5px dashed var(--tnc-accent);
+	color: var(--tnc-accent);
+	font-weight: 600;
+	font-size: var(--tnc-small);
+	padding: 2px 6px;
+	left: 2px;
+	right: 2px;
+	overflow: hidden;
+}
+
+.tnc-more {
+	position: absolute;
+	height: var(--tnc-more-h);
+	border: 0;
+	border-radius: 4px;
+	background: none;
+	padding: 0 4px;
+	text-align: left;
+	color: var(--tnc-muted);
+	font-size: var(--tnc-small);
+	font-weight: 600;
+	cursor: pointer;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.tnc-more:hover {
+	background: var(--tnc-surface-3);
+	color: var(--tnc-text);
+}
+.tnc-more--stack {
+	height: auto;
+	min-height: 20px;
+	text-align: center;
+	background: var(--tnc-surface-3);
+	z-index: 30;
+}
+
+/* ------------------------------------------------------------ time grid */
+.tnc-tg {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+}
+.tnc-tg-scroll {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow: auto;
+	overscroll-behavior: contain;
+}
+.tnc--height-auto .tnc-tg-scroll {
+	overflow: visible;
+}
+.tnc-tg-top {
+	position: sticky;
+	top: 0;
+	z-index: 50;
+	background: var(--tnc-surface);
+	box-shadow: 0 1px 0 var(--tnc-line-strong);
+}
+.tnc-tg-cols {
+	display: grid;
+	grid-template-columns: var(--tnc-cols);
+}
+.tnc-gutter-head {
+	display: flex;
+	align-items: flex-end;
+	justify-content: flex-end;
+	padding: 4px 6px;
+	color: var(--tnc-faint);
+	font-size: 10px;
+}
+.tnc-dh {
+	min-width: 0;
+	padding: 5px 6px 5px 7px;
+	border-left: 1px solid var(--tnc-line);
+	overflow: hidden;
+}
+.tnc-dh-label {
+	display: inline-flex;
+	gap: 5px;
+	align-items: baseline;
+	white-space: nowrap;
+}
+.tnc-dh-dow {
+	color: var(--tnc-muted);
+	font-size: var(--tnc-small);
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+}
+.tnc-dh-num {
+	font-size: 15px;
+	font-weight: 650;
+	line-height: 1.25;
+}
+.tnc-dh.is-today .tnc-dh-num {
+	background: var(--tnc-accent);
+	color: var(--tnc-accent-text);
+	border-radius: 999px;
+	padding: 0 7px;
+}
+.tnc-cap {
+	position: relative;
+	margin-top: 5px;
+	height: 4px;
+	border-radius: 2px;
+	background: var(--tnc-surface-3);
+}
+.tnc-cap i {
+	display: block;
+	height: 100%;
+	border-radius: 2px;
+	background: var(--tnc-ok);
+	transition: width 0.2s;
+}
+.tnc-cap.is-warn i {
+	background: var(--tnc-amber);
+}
+.tnc-cap.is-over i {
+	background: var(--tnc-warn);
+}
+.tnc-cap-txt {
+	position: absolute;
+	top: 5px;
+	left: 0;
+	font-size: 10px;
+	color: var(--tnc-faint);
+	white-space: nowrap;
+}
+.tnc-cap.is-over .tnc-cap-txt {
+	color: var(--tnc-warn);
+	font-weight: 600;
+}
+/* Host: the cap is the header's last child; its margin adds the 18 - 5px of extra padding upstream gets from :has(). */
+.tnc-dh > .tnc-cap {
+	margin-bottom: 13px;
+}
+.tnc-tg-allday {
+	border-top: 1px solid var(--tnc-line);
+}
+.tnc-gutter-label {
+	padding: 4px 6px;
+	font-size: 10px;
+	color: var(--tnc-faint);
+	text-align: right;
+	line-height: 1.2;
+}
+.tnc-allday-layer {
+	position: relative;
+	grid-column: 2 / -1;
+	min-height: calc(var(--tnc-bar-h) + 8px);
+	border-left: 1px solid var(--tnc-line);
+}
+.tnc-tg--no-grid .tnc-allday-layer {
+	min-height: 160px;
+}
+.tnc-tg-body {
+	position: relative;
+}
+.tnc-gutter {
+	position: relative;
+	border-right: 1px solid var(--tnc-line);
+}
+.tnc-slot-label {
+	position: absolute;
+	right: 6px;
+	transform: translateY(-50%);
+	font-size: 10.5px;
+	color: var(--tnc-faint);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+.tnc-now-label {
+	position: absolute;
+	right: 0;
+	width: 6px;
+	height: 2px;
+	background: var(--tnc-now);
+	transform: translateY(-1px);
+}
+.tnc-col {
+	position: relative;
+	min-width: 0;
+	border-left: 1px solid var(--tnc-line);
+	background-image:
+		repeating-linear-gradient(to bottom, var(--tnc-line) 0 1px, transparent 1px var(--tnc-hour-px)),
+		repeating-linear-gradient(
+			to bottom,
+			color-mix(in srgb, var(--tnc-line) 55%, transparent) 0 1px,
+			transparent 1px var(--tnc-slot-px)
+		);
+	background-position: 0 var(--tnc-grid-offset, 0);
+}
+.tnc-col.is-weekend {
+	background-color: var(--tnc-off);
+}
+.tnc-col.is-today {
+	background-color: color-mix(in srgb, var(--tnc-accent) 5%, transparent);
+}
+.tnc-col-plan,
+.tnc-col-bg,
+.tnc-col-actual {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+}
+.tnc-col-bg {
+	left: 0;
+	right: 0;
+}
+.tnc-col-plan {
+	left: 1px;
+	right: 8px;
+}
+.tnc-col-actual {
+	display: none;
+	right: 2px;
+	width: 22%;
+}
+.tnc-col.has-actual .tnc-col-plan {
+	right: calc(22% + 4px);
+}
+.tnc-col.has-actual .tnc-col-actual {
+	display: block;
+}
+.tnc-now {
+	position: absolute;
+	left: 0;
+	right: 0;
+	height: 2px;
+	background: var(--tnc-now);
+	z-index: 45;
+	pointer-events: none;
+	transform: translateY(-1px);
+}
+.tnc-now::before {
+	content: "";
+	position: absolute;
+	left: -5px;
+	top: -4px;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: var(--tnc-now);
+}
+
+/* ----------------------------------------------------------------- month */
+.tnc-dg {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+}
+.tnc-dg-scroll {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow: auto;
+}
+.tnc-dg-grid {
+	display: flex;
+	flex-direction: column;
+	min-height: 100%;
+}
+.tnc-dg--auto .tnc-dg-grid {
+	min-height: 0;
+}
+.tnc-dg-head,
+.tnc-dg-week {
+	display: grid;
+	grid-template-columns: var(--tnc-cols);
+}
+.tnc-dg-head {
+	position: sticky;
+	top: 0;
+	z-index: 5;
+	background: var(--tnc-surface);
+	border-bottom: 1px solid var(--tnc-line-strong);
+}
+.tnc-dg-dow {
+	padding: 5px 7px;
+	color: var(--tnc-muted);
+	font-size: var(--tnc-small);
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+	overflow: hidden;
+	white-space: nowrap;
+}
+.tnc-dg-week {
+	position: relative;
+	flex: 1 1 0;
+	/* --tnc-dg-need is the tallest cell's content, measured by the view (bars and the real "+N more" height). */
+	min-height: max(var(--tnc-day-min-h), var(--tnc-dg-need, 0px));
+	border-bottom: 1px solid var(--tnc-line);
+}
+.tnc-dg--auto .tnc-dg-week {
+	flex: none;
+}
+.tnc-weeknum,
+.tnc-weeknum-head {
+	padding: 4px;
+	font-size: 10px;
+	color: var(--tnc-faint);
+	text-align: center;
+	border-right: 1px solid var(--tnc-line);
+}
+.tnc-dg-day {
+	min-width: 0;
+	border-left: 1px solid var(--tnc-line);
+}
+.tnc-dg-day:first-of-type {
+	border-left: 0;
+}
+.tnc-dg-day.is-weekend {
+	background: var(--tnc-off);
+}
+.tnc-dg-day.is-other-month .tnc-dg-num {
+	color: var(--tnc-faint);
+}
+.tnc-dg-day.is-today {
+	background: color-mix(in srgb, var(--tnc-accent) 6%, transparent);
+}
+.tnc-dg-top {
+	height: var(--tnc-dg-top-h);
+	padding: 3px 6px 0;
+	display: flex;
+	justify-content: flex-end;
+}
+.tnc-dg-num {
+	font-size: var(--tnc-small);
+	font-weight: 600;
+	line-height: 18px;
+	min-width: 18px;
+	text-align: center;
+	white-space: nowrap;
+}
+.tnc-dg-day.is-today .tnc-dg-num {
+	background: var(--tnc-accent);
+	color: var(--tnc-accent-text);
+	border-radius: 999px;
+	padding: 0 5px;
+}
+.tnc-dg-layer {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+/* Host: TaskNotes adds .advanced-calendar-view__calendar--week-numbers (bases-calendar.css) instead of :has(.tnc-weeknum). */
+.tnc-weeknum ~ .tnc-dg-layer {
+	left: var(--tnc-weeknum-w);
+}
+/*
+ * Host: instead of display: contents, the dates row is its own grid with the
+ * week's columns spanning the week's single row, and the content cell is a
+ * static block, so its absolutely positioned children still lay out against
+ * .tnc-dg-layer. Both keep their ARIA roles.
+ */
+.tnc-dg-dates {
+	display: grid;
+	grid-template-columns: var(--tnc-cols);
+	grid-column: 1 / -1;
+}
+.tnc-dg-content {
+	display: block;
+}
+.tnc-dg-layer .tnc-item {
+	pointer-events: auto;
+}
+.tnc-dg-layer .tnc-sel {
+	top: 0;
+	bottom: 0;
+}
+
+/* month dots: the day cell is the target; dots wrap and only indicate */
+.tnc-dg--dots .tnc-dg-day {
+	position: relative;
+	cursor: pointer;
+}
+.tnc-dg-dots {
+	position: absolute;
+	top: var(--tnc-dg-top-h);
+	left: 6px;
+	right: 6px;
+	bottom: 4px;
+	display: flex;
+	flex-wrap: wrap;
+	align-content: flex-start;
+	align-items: center;
+	gap: var(--tnc-dot-gap);
+	overflow: hidden;
+	pointer-events: none;
+}
+.tnc-dg-dots.is-unlimited {
+	position: static;
+	padding: 0 6px 4px;
+}
+.tnc-dg-dots > .tnc-item--indicator {
+	position: static;
+	flex: none;
+	width: var(--tnc-dot-size);
+	height: var(--tnc-dot-size);
+	border-radius: 50%;
+	background: var(--tnc-border, var(--c));
+	pointer-events: none;
+}
+.tnc-dg-dots > .tnc-item--indicator.is-completed {
+	opacity: 0.4;
+}
+.tnc-dg-dots-more {
+	flex: none;
+	font-size: 10px;
+	line-height: var(--tnc-dot-size);
+	color: var(--tnc-muted);
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------------ list */
+.tnc-list {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+}
+.tnc-list-scroll {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow: auto;
+}
+.tnc--height-auto .tnc-list-scroll {
+	overflow: visible;
+}
+.tnc-list-day {
+	position: sticky;
+	top: 0;
+	z-index: 2;
+	padding: 6px 10px;
+	background: var(--tnc-surface-2);
+	border-bottom: 1px solid var(--tnc-line);
+	font-weight: 650;
+}
+.tnc-list-day.is-today {
+	color: var(--tnc-accent);
+}
+.tnc-list-rows {
+	display: flex;
+	flex-direction: column;
+}
+.tnc-item--list {
+	position: relative;
+	padding: 7px 10px;
+	border-bottom: 1px solid var(--tnc-line);
+	border-radius: 0;
+	font-size: var(--tnc-font-size);
+}
+.tnc-item--list:hover {
+	background: var(--tnc-surface-2);
+}
+.tnc-item--list .tnc-item-main {
+	gap: 10px;
+	align-items: center;
+}
+.tnc-item--list .tnc-item-time {
+	width: 9.5em;
+	color: var(--tnc-muted);
+}
+.tnc-item--list .tnc-item-title {
+	font-weight: 500;
+	white-space: normal;
+}
+.tnc-list-empty {
+	padding: 40px 16px;
+	text-align: center;
+	color: var(--tnc-faint);
+}
+
+/* ------------------------------------------------------------------ year */
+.tnc-year {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+}
+.tnc-year-scroll {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow: auto;
+	padding: 12px;
+}
+.tnc-year-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+	gap: 18px 16px;
+}
+.tnc-ym-title {
+	display: block;
+	border: 0;
+	background: none;
+	padding: 0 0 6px;
+	font-weight: 650;
+	font-size: 13px;
+	cursor: pointer;
+}
+.tnc-ym-days {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	gap: 2px;
+}
+.tnc-ym-dow {
+	font-size: 10px;
+	color: var(--tnc-faint);
+	text-align: center;
+}
+.tnc-ym-day {
+	position: relative;
+	aspect-ratio: 1;
+	border: 0;
+	border-radius: 5px;
+	padding: 0;
+	cursor: pointer;
+	font-size: 11px;
+	background: color-mix(in srgb, var(--tnc-accent) calc(var(--tnc-heat, 0) * 38%), transparent);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 1px;
+}
+.tnc-ym-day:hover {
+	outline: 1px solid var(--tnc-line-strong);
+}
+.tnc-ym-day.is-weekend .tnc-ym-num {
+	color: var(--tnc-muted);
+}
+.tnc-ym-day.is-today .tnc-ym-num {
+	background: var(--tnc-accent);
+	color: var(--tnc-accent-text);
+	border-radius: 999px;
+	padding: 0 4px;
+}
+.tnc-ym-dots {
+	display: flex;
+	gap: 2px;
+	height: 4px;
+}
+.tnc-ym-dots i {
+	width: 4px;
+	height: 4px;
+	border-radius: 50%;
+	background: var(--tnc-c, var(--tnc-accent));
+}
+
+/* -------------------------------------------------------------- timeline */
+.tnc-tl {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+}
+.tnc-tl-scroll {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow: auto;
+	overscroll-behavior: contain;
+}
+.tnc-tl-canvas {
+	position: relative;
+	min-width: 100%;
+}
+.tnc-tl-head {
+	position: sticky;
+	top: 0;
+	z-index: 30;
+	display: flex;
+	height: 46px;
+	background: var(--tnc-surface);
+	border-bottom: 1px solid var(--tnc-line-strong);
+}
+.tnc-tl-corner {
+	position: sticky;
+	left: 0;
+	z-index: 2;
+	flex: none;
+	width: var(--tnc-tl-label-w);
+	background: var(--tnc-surface);
+	border-right: 1px solid var(--tnc-line);
+}
+.tnc-tl-ticks {
+	position: relative;
+	flex: 1 1 auto;
+}
+.tnc-tl-tier {
+	position: absolute;
+	left: 0;
+	right: 0;
+	height: 23px;
+}
+.tnc-tl-tier--major {
+	top: 0;
+}
+.tnc-tl-tier--minor {
+	top: 23px;
+}
+.tnc-tl-tick {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	border-left: 1px solid var(--tnc-line);
+	overflow: clip;
+	white-space: nowrap;
+	font-size: 10.5px;
+	color: var(--tnc-muted);
+	display: flex;
+	align-items: center;
+	padding: 0 4px;
+}
+.tnc-tl-tier--major .tnc-tl-tick {
+	font-weight: 650;
+	color: var(--tnc-text);
+}
+.tnc-tl-tier--major .tnc-tl-tick > span {
+	position: sticky;
+	left: calc(var(--tnc-tl-label-w) + 4px);
+}
+.tnc-tl-tier--minor .tnc-tl-tick {
+	justify-content: center;
+	font-variant-numeric: tabular-nums;
+}
+.tnc-tl-tick.is-today > span {
+	background: var(--tnc-accent);
+	color: var(--tnc-accent-text);
+	border-radius: 4px;
+	padding: 0 3px;
+}
+.tnc-tl-tick.is-weekend {
+	background: var(--tnc-off);
+}
+.tnc-tl-rows {
+	position: relative;
+}
+.tnc-tl-row {
+	position: relative;
+	display: flex;
+	border-bottom: 1px solid var(--tnc-line);
+}
+.tnc-tl-row.is-group {
+	background: var(--tnc-surface-2);
+}
+.tnc-tl-label {
+	position: sticky;
+	left: 0;
+	z-index: 20;
+	flex: none;
+	width: var(--tnc-tl-label-w);
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding-right: 8px;
+	background: var(--tnc-surface);
+	border-right: 1px solid var(--tnc-line);
+	/* Cover the row's bottom border too, so lines and arrows never show through. */
+	margin-bottom: -1px;
+	border-bottom: 1px solid var(--tnc-line);
+	overflow: hidden;
+	white-space: nowrap;
+}
+.tnc-tl-row.is-group .tnc-tl-label {
+	background: var(--tnc-surface-2);
+	font-weight: 650;
+}
+.tnc-tl-label-text {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.tnc-tl-track {
+	position: relative;
+	flex: 1 1 auto;
+	background-image: repeating-linear-gradient(to right, var(--tnc-line) 0 1px, transparent 1px var(--tnc-tl-col-w));
+	background-size: auto;
+}
+.tnc-item--timeline {
+	top: 0;
+	height: var(--tnc-tl-row-h);
+	padding: 5px 0;
+	overflow: visible;
+	background: none;
+	border: 0;
+}
+.tnc-item--timeline > .tnc-item-main {
+	height: 100%;
+	align-items: center;
+	padding: 0 7px;
+	border-radius: 5px;
+	background: var(--tnc-bg, color-mix(in srgb, var(--c) 72%, var(--tnc-surface)));
+	border: 1px solid var(--tnc-border, var(--c));
+	color: var(--tnc-fg, #ffffff);
+	font-size: 10.5px;
+	white-space: nowrap;
+	overflow: hidden;
+	gap: 5px;
+}
+.tnc-item--timeline.is-all-day > .tnc-item-main {
+	background: var(--tnc-bg, color-mix(in srgb, var(--c) 24%, var(--tnc-surface)));
+	color: var(--tnc-fg, var(--tnc-text));
+}
+.tnc-item--timeline.is-milestone {
+	width: 0;
+	overflow: visible;
+}
+.tnc-item--timeline.is-milestone > .tnc-item-main {
+	position: absolute;
+	top: 50%;
+	left: 0;
+	width: 13px;
+	height: 13px;
+	padding: 0;
+	transform: translate(-50%, -50%) rotate(45deg);
+	border-radius: 2px;
+	font-size: 0;
+}
+.tnc-item--timeline.is-milestone .tnc-item-title,
+.tnc-item--timeline.is-milestone .tnc-item-time {
+	display: none;
+}
+.tnc-item--timeline.is-conflict {
+	box-shadow: none;
+}
+.tnc-item--timeline.is-conflict > .tnc-item-main {
+	box-shadow: 0 0 0 2px var(--tnc-warn);
+}
+.tnc-item--timeline .tnc-resize.is-h {
+	top: 5px;
+	bottom: 5px;
+	width: var(--tnc-grip, 8px);
+}
+.tnc-item--timeline .tnc-resize[tabindex]:focus-visible {
+	outline: 2px solid var(--tnc-accent);
+	outline-offset: 1px;
+	border-radius: 2px;
+}
+/* Short bars hide clipped titles; narrow ones drop their grips and get a wider hit area so they still move and tap. */
+.tnc-item--timeline.is-compact > .tnc-item-main {
+	padding: 0;
+}
+.tnc-item--timeline.is-compact .tnc-item-title,
+.tnc-item--timeline.is-compact .tnc-item-time {
+	display: none;
+}
+.tnc-item--timeline.is-narrow .tnc-resize {
+	display: none;
+}
+.tnc-item--timeline.is-narrow::after,
+.tnc-item--timeline.is-milestone::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 50%;
+	width: 20px;
+	margin-left: -10px;
+}
+.tnc-item--timeline.is-selected > .tnc-item-main {
+	outline: 2px solid var(--tnc-accent);
+	outline-offset: 1px;
+}
+/* Link handles: a visible dot inside an invisible, larger hit area outside the bar. */
+.tnc-port {
+	--tnc-port-hit: 16px;
+	--tnc-port-dot: 10px;
+	position: absolute;
+	top: 50%;
+	width: var(--tnc-port-hit);
+	height: var(--tnc-port-hit);
+	margin-top: calc(var(--tnc-port-hit) / -2);
+	cursor: crosshair;
+	opacity: 0;
+	z-index: 3;
+	touch-action: none;
+}
+.tnc-port::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: var(--tnc-port-dot);
+	height: var(--tnc-port-dot);
+	margin: calc(var(--tnc-port-dot) / -2) 0 0 calc(var(--tnc-port-dot) / -2);
+	border-radius: 50%;
+	border: 2px solid var(--c);
+	background: var(--tnc-surface);
+}
+.tnc-port-start {
+	left: calc(var(--tnc-port-hit) * -1);
+}
+.tnc-port-finish {
+	right: calc(var(--tnc-port-hit) * -1);
+}
+.tnc-item--timeline.is-milestone .tnc-port-finish {
+	right: auto;
+	left: 8px;
+}
+.tnc-port.is-target::after {
+	background: var(--c);
+	transform: scale(1.3);
+}
+.tnc-port.is-invalid::after {
+	border-color: var(--tnc-warn);
+	background: var(--tnc-warn);
+}
+.tnc-item--timeline.is-link-target > .tnc-item-main {
+	box-shadow: 0 0 0 2px var(--tnc-accent);
+}
+.tnc-item--timeline.is-link-invalid > .tnc-item-main {
+	box-shadow: 0 0 0 2px var(--tnc-warn);
+}
+.tnc-item--timeline:hover .tnc-port,
+.tnc-item--timeline.is-hover .tnc-port,
+.tnc-item--timeline.is-selected .tnc-port,
+.tnc-item--timeline:focus-visible .tnc-port,
+.tnc-tl.is-linking .tnc-item--timeline .tnc-port {
+	opacity: 1;
+}
+@media (pointer: coarse) {
+	.tnc-port {
+		--tnc-port-hit: 44px;
+		--tnc-port-dot: 14px;
+	}
+	.tnc-item--timeline.is-milestone .tnc-port-finish {
+		left: 8px;
+	}
+	.tnc-item--timeline.is-narrow::after,
+	.tnc-item--timeline.is-milestone::after {
+		width: 32px;
+		margin-left: -16px;
+	}
+}
+/* Without hover, handles show only on the selected bar (and on every bar while linking). */
+@media (hover: none) {
+	.tnc-item--timeline:not(.is-selected) .tnc-port {
+		visibility: hidden;
+	}
+	.tnc-tl.is-linking .tnc-item--timeline .tnc-port {
+		visibility: visible;
+	}
+}
+.tnc-tl-deps {
+	position: absolute;
+	top: 0;
+	pointer-events: none;
+	overflow: visible;
+	z-index: 10;
+	color: var(--tnc-muted);
+}
+.tnc-tl-deps path {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.5;
+}
+.tnc-tl-deps path.is-conflict {
+	stroke: var(--tnc-warn);
+	stroke-dasharray: 5 3;
+}
+.tnc-tl-deps path.is-linking {
+	stroke: var(--tnc-accent);
+	stroke-dasharray: 4 3;
+}
+.tnc-tl-deps path.is-linking.is-invalid {
+	stroke: var(--tnc-warn);
+}
+.tnc-tl-today-label {
+	position: absolute;
+	top: 1px;
+	z-index: 1;
+	transform: translateX(-50%);
+	padding: 0 4px;
+	border-radius: 3px;
+	background: var(--tnc-now);
+	color: var(--tnc-accent-text, #ffffff);
+	font-size: 10px;
+	font-weight: 650;
+	line-height: 14px;
+	white-space: nowrap;
+	pointer-events: none;
+}
+.tnc-tl-today {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	width: 2px;
+	margin-left: -1px;
+	background: var(--tnc-now);
+	z-index: 15;
+	pointer-events: none;
+}
+.tnc-tl-sel {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+.tnc-tl-sel .tnc-sel {
+	right: auto;
+}
+.tnc-tl-sel .tnc-sel.is-column {
+	border-left: 1.5px dashed var(--tnc-accent);
+	border-right: 1.5px dashed var(--tnc-accent);
+	border-radius: 0;
+}
+
+/* ---------------------------------------------------------------- popover */
+.tnc-popover {
+	position: absolute;
+	z-index: 100;
+	max-height: min(420px, calc(100% - 8px));
+	display: flex;
+	flex-direction: column;
+	background: var(--tnc-surface);
+	border: 1px solid var(--tnc-line-strong);
+	border-radius: 8px;
+	box-shadow: var(--tnc-shadow);
+	outline: none;
+}
+.tnc-popover-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 6px 6px 6px 10px;
+	border-bottom: 1px solid var(--tnc-line);
+	font-weight: 650;
+}
+.tnc-popover-close {
+	min-width: 28px;
+	min-height: 28px;
+	border: 0;
+	border-radius: 6px;
+	background: none;
+	cursor: pointer;
+	font-size: 16px;
+	line-height: 1;
+}
+.tnc-popover-close:hover {
+	background: var(--tnc-surface-3);
+}
+.tnc-popover-body {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 6px;
+	overflow: auto;
+}
+.tnc-popover-body .tnc-item {
+	position: relative;
+	flex: none;
+}
+
+/* Host: .tnc-cap i is listed because its own transition rule is (0,1,1). The raise animations above are (0,2,0) and stay on. */
+@media (prefers-reduced-motion: reduce) {
+	.tnc *,
+	.tnc .tnc-cap i {
+		transition: none;
+		animation: none;
+	}
+}
+
+/*
+ * Host: drag state, moved from the top of the file and without !important.
+ * Each selector is at least (0,2,0), the highest engine specificity, and wins
+ * ties by coming last; the resize and drop-denied rules keep upstream's order.
+ */
+.tnc.tnc-dragging,
+.tnc.tnc-dragging * {
+	user-select: none;
+	-webkit-user-select: none;
+}
+.tnc.tnc-dragging-move,
+.tnc.tnc-dragging-move * {
+	cursor: grabbing;
+}
+.tnc.tnc-dragging-resize-end .tnc-tg *,
+.tnc.tnc-dragging-resize-start .tnc-tg * {
+	cursor: ns-resize;
+}
+.tnc.tnc-drop-denied,
+.tnc.tnc-drop-denied *,
+.tnc.tnc-drop-denied .tnc-tg * {
+	cursor: not-allowed;
+}
+
+
 /* ===== ADVANCED-CALENDAR-VIEW.CSS ===== */
 /* Advanced Calendar View Styles */
 .advanced-calendar-view {
@@ -13911,41 +15741,6 @@ body.is-mobile .tasknotes-plugin .reminder-modal__action-btn svg {
 }
 
 /* ICS Event Styles */
-.fc-event[data-ics-event="true"] {
-    opacity: 0.9;
-    border-radius: 4px;
-}
-
-.fc-daygrid-event .fc-event-provider-icon,
-.fc-timegrid-event .fc-event-provider-icon {
-    position: absolute;
-    top: 2px;
-    right: 2px;
-    z-index: 1;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 12px;
-    height: 12px;
-    color: currentColor;
-    opacity: 0.7;
-    pointer-events: none;
-}
-
-.fc-daygrid-event .fc-event-provider-icon svg,
-.fc-timegrid-event .fc-event-provider-icon svg {
-    width: 10px;
-    height: 10px;
-}
-
-.fc-event[data-ics-event="true"]:hover {
-    opacity: 1;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-}
-
-.fc-event[data-ics-event="true"].has-related-note {
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-muted) 32%, transparent);
-}
 
 .ics-related-note-indicator,
 .tasknotes-plugin .ics-card__related-note-indicator {
@@ -13964,10 +15759,6 @@ body.is-mobile .tasknotes-plugin .reminder-modal__action-btn svg {
 .tasknotes-plugin .ics-card__related-note-indicator svg {
     width: 12px;
     height: 12px;
-}
-
-.fc-event .ics-related-note-indicator {
-    margin-left: 4px;
 }
 
 .tasknotes-plugin .ics-card__related-note-indicator {
@@ -14007,11 +15798,8 @@ body.is-mobile .tasknotes-plugin .reminder-modal__action-btn svg {
     border-inline-start-color: var(--color-accent);
 }
 
-/* Event Type Specific Styles */
-
 /* Timeblock Events */
-.fc-timeblock-event,
-.fc-event[data-event-type="timeblock"] {
+.fc-timeblock-event {
     opacity: 0.65;
     border-radius: 4px;
     border-width: 1px;
@@ -14019,43 +15807,9 @@ body.is-mobile .tasknotes-plugin .reminder-modal__action-btn svg {
     transition: opacity 0.2s ease, box-shadow 0.2s ease;
 }
 
-.fc-timeblock-event:hover,
-.fc-event[data-event-type="timeblock"]:hover {
+.fc-timeblock-event:hover {
     opacity: 0.90;
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
-}
-
-/* Time Entry Events - recorded time, intentionally quieter than actionable tasks */
-.fc-event[data-event-type="timeEntry"] {
-    opacity: 0.72;
-    border-radius: 4px;
-    border-width: 1px;
-    border-style: dashed;
-    background: color-mix(in srgb, var(--tn-color-time-entry) 8%, transparent);
-    border-color: color-mix(in srgb, var(--tn-color-time-entry) 60%, transparent);
-}
-
-.fc-event[data-event-type="timeEntry"] .fc-event-time,
-.fc-event[data-event-type="timeEntry"] .fc-event-title {
-    color: var(--tn-color-time-entry-text);
-    font-weight: 400;
-}
-
-.fc-event[data-event-type="timeEntry"]:hover {
-    opacity: 0.9;
-    background: color-mix(in srgb, var(--tn-color-time-entry) 12%, transparent);
-    box-shadow: 0 1px 3px color-mix(in srgb, var(--tn-color-time-entry) 18%, transparent);
-}
-
-/* Dark mode adjustments for time entries */
-.theme-dark .fc-event[data-event-type="timeEntry"] {
-    background: color-mix(in srgb, var(--tn-color-time-entry-dark) 12%, transparent);
-    border-color: color-mix(in srgb, var(--tn-color-time-entry-dark) 65%, transparent);
-}
-
-.theme-dark .fc-event[data-event-type="timeEntry"] .fc-event-time,
-.theme-dark .fc-event[data-event-type="timeEntry"] .fc-event-title {
-    color: var(--tn-color-time-entry-text-dark);
 }
 
 /* Task Events */
@@ -14065,19 +15819,6 @@ body.is-mobile .tasknotes-plugin .reminder-modal__action-btn svg {
 }
 
 .fc-task-event:hover {
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-}
-
-/* ICS Events - only in non-list views */
-.fc-daygrid-event.fc-ics-event,
-.fc-timegrid-event.fc-ics-event {
-    border-radius: 4px;
-    border-width: 2px;
-    border-style: solid;
-}
-
-.fc-daygrid-event.fc-ics-event:hover,
-.fc-timegrid-event.fc-ics-event:hover {
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
 }
 
@@ -14570,227 +16311,14 @@ body.is-mobile .timeblock-attachment-remove {
     min-height: 0;
 }
 
-/* FullCalendar overrides - Minimalist & Clean */
-.advanced-calendar-view .fc {
-    height: 100%;
-    width: 100%;
-    font-family: var(--font-interface);
-    --fc-today-bg-color: color-mix(in srgb, var(--interactive-accent) 8%, var(--background-primary));
-}
-
-.advanced-calendar-view.advanced-calendar-view--auto-height .fc {
-    height: auto;
-}
-
-/* Ensure calendar table expands to fill container width */
-.advanced-calendar-view .fc-view-harness {
-    width: 100%;
-}
-
-.advanced-calendar-view.advanced-calendar-view--auto-height .fc-view-harness,
-.advanced-calendar-view.advanced-calendar-view--auto-height .fc-scroller {
-    height: auto;
-}
-
-.advanced-calendar-view.advanced-calendar-view--auto-height .fc-scroller {
-    overflow: visible;
-}
-
-.advanced-calendar-view.advanced-calendar-view--hide-time-grid .fc-timegrid .fc-timegrid-divider {
-    display: none;
-}
-
-.advanced-calendar-view.advanced-calendar-view--hide-time-grid .fc-timegrid .fc-timegrid-body {
-    display: none;
-}
-
-.advanced-calendar-view .fc-scrollgrid {
-    width: 100%;
-}
-
-.advanced-calendar-view .fc-scrollgrid-sync-table {
-    width: 100%;
-}
-
-.advanced-calendar-view .fc-timegrid-cols table {
-    margin: 0;
-}
-
-.advanced-calendar-view .fc-timegrid-cols .fc-timegrid-col {
-    padding: 0;
-}
-
-/* Remove outer borders only */
-.advanced-calendar-view .fc-theme-standard .fc-scrollgrid {
-    border: none;
-}
-
-/* Light dividers for clean look */
-.advanced-calendar-view .fc-col-header-cell {
-    border-bottom: 1px solid var(--background-modifier-border);
-    border-top: 1px solid var(--background-modifier-border);
-    background: var(--background-primary);
-    color: var(--text-muted);
-    font-weight: 400;
-    font-size: 0.75rem;
-    /* text-transform: lowercase; */
-    letter-spacing: 0;
-    padding: 0.5rem 0.5rem;
-}
-
-.advanced-calendar-view .fc-daygrid-day {
-    border-right: 1px solid var(--background-modifier-border-hover);
-    border-bottom: 1px solid var(--background-modifier-border-hover);
-    background: var(--background-primary);
-    color: var(--text-normal);
-}
-
-.advanced-calendar-view .fc-timegrid-slot {
-    border-bottom: 1px solid var(--background-modifier-border-hover);
-    height: 3rem;
-}
-
-.advanced-calendar-view .fc-timegrid-col {
-    border-right: 1px solid var(--background-modifier-border-hover);
-}
-
-/* Header toolbar styling */
-.advanced-calendar-view .fc-header-toolbar {
-    flex-wrap: wrap;
-    gap: 0.25rem 0.5rem;
-    padding: 0;
-    border-bottom: 1px solid var(--background-modifier-border);
-    background: transparent;
-    max-width: 100%;
-}
-
-/* Calendar title styling - smaller and minimalist */
-.advanced-calendar-view .fc-toolbar-title {
-    font-size: 1rem;
-    font-weight: 400;
-    color: var(--text-muted);
-    margin: 0;
-    padding: 0.3rem 0.6rem;
-    line-height: 1.2;
-    overflow-wrap: normal;
-    white-space: nowrap;
-    word-break: keep-all;
-}
-
-.advanced-calendar-view .fc-toolbar-chunk {
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-    min-width: 0;
-}
-
-.advanced-calendar-view .fc-toolbar.fc-header-toolbar {
-    margin-bottom: 0;
-}
-
-/* Remove all borders from FullCalendar buttons */
-.advanced-calendar-view .fc-button,
-.advanced-calendar-view .fc-button-primary,
-.advanced-calendar-view .fc-button-secondary,
-.advanced-calendar-view .fc-prev-button,
-.advanced-calendar-view .fc-next-button,
-.advanced-calendar-view .fc-today-button,
-.advanced-calendar-view .fc-dayGridMonth-button,
-.advanced-calendar-view .fc-timeGridWeek-button,
-.advanced-calendar-view .fc-timeGridDay-button,
-.advanced-calendar-view .fc-listWeek-button {
-    border: none;
-    box-shadow: none;
-    background: transparent;
-    color: var(--text-muted);
-    font-size: 0.8rem;
-    font-weight: 400;
-    padding: 0.3rem 0.6rem;
-    border-radius: 4px;
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-/* Hover states for all FC buttons */
-.advanced-calendar-view .fc-button:hover:not(:disabled),
-.advanced-calendar-view .fc-button-primary:hover:not(:disabled),
-.advanced-calendar-view .fc-button-secondary:hover:not(:disabled),
-.advanced-calendar-view .fc-prev-button:hover:not(:disabled),
-.advanced-calendar-view .fc-next-button:hover:not(:disabled) {
-    background: var(--tn-interactive-hover);
-    color: var(--text-normal);
-    border: none;
-    box-shadow: none;
-}
-
-.advanced-calendar-view .fc-button-primary:disabled {
-    background: transparent;
-    color: var(--text-faint);
-    opacity: 0.5;
-}
-
-/* Active state for FC buttons (currently selected view) */
-.advanced-calendar-view .fc-button-active,
-.advanced-calendar-view .fc-button.fc-button-active {
-    background: var(--interactive-accent);
-    border: none;
-    box-shadow: none;
-    color: var(--text-on-accent);
-}
-
-/* Use consistent button system for today button */
-.advanced-calendar-view .fc-today-button {
-    background: var(--interactive-accent);
-    border: none;
-    box-shadow: none;
-    color: var(--text-on-accent);
-}
-
-.advanced-calendar-view .fc-today-button:hover:not(:disabled) {
-    background: var(--interactive-accent-hover);
-    box-shadow: none;
-}
-
 /* Agenda/list mode can live in narrow sidebars; respond to container width, not viewport width. */
 .advanced-calendar-view.advanced-calendar-view--list {
     overflow-x: hidden;
 }
 
-.advanced-calendar-view.advanced-calendar-view--list .fc,
-.advanced-calendar-view.advanced-calendar-view--list .fc-view-harness,
-.advanced-calendar-view.advanced-calendar-view--list .fc-list,
-.advanced-calendar-view.advanced-calendar-view--list .fc-list-table {
+.advanced-calendar-view.advanced-calendar-view--list .tnc {
     max-width: 100%;
     min-width: 0;
-}
-
-.advanced-calendar-view.advanced-calendar-view--list .fc-scroller {
-    overflow-x: hidden;
-}
-
-body.is-mobile .advanced-calendar-view.advanced-calendar-view--list .fc-scroller {
-    padding-bottom: calc(128px + env(safe-area-inset-bottom, 0px));
-    scroll-padding-bottom: calc(128px + env(safe-area-inset-bottom, 0px));
-}
-
-.advanced-calendar-view.advanced-calendar-view--list .fc-list-table {
-    table-layout: fixed;
-}
-
-.advanced-calendar-view.advanced-calendar-view--list .fc-list-card-content {
-    box-sizing: border-box;
-    padding: 4px 10px;
-    vertical-align: top;
-    width: 100%;
-}
-
-.advanced-calendar-view.advanced-calendar-view--list .fc-list-task-card > td:not(.fc-list-card-content) {
-    display: none;
-}
-
-.advanced-calendar-view.advanced-calendar-view--list .fc-list-event.fc-list-task-card:hover,
-.advanced-calendar-view.advanced-calendar-view--list .fc-list-event.fc-list-task-card:hover > .fc-list-card-content {
-    background: transparent;
-    background-color: transparent;
 }
 
 .advanced-calendar-view.advanced-calendar-view--list .task-card,
@@ -14815,261 +16343,6 @@ body.is-mobile .advanced-calendar-view.advanced-calendar-view--list .fc-scroller
 .advanced-calendar-view.advanced-calendar-view--list .task-card__blocking-toggle,
 .advanced-calendar-view.advanced-calendar-view--list .task-card__blocked-toggle {
     flex: 0 0 auto;
-}
-
-@container (max-width: 480px) {
-    .advanced-calendar-view.advanced-calendar-view--list .fc-header-toolbar {
-        align-items: center;
-        justify-content: center;
-        overflow-x: hidden;
-        padding-bottom: 0.25rem;
-    }
-
-    .advanced-calendar-view.advanced-calendar-view--list .fc-toolbar-chunk {
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .advanced-calendar-view.advanced-calendar-view--list .fc-toolbar-chunk:nth-child(2) {
-        order: -1;
-        flex: 0 0 100%;
-    }
-
-    .advanced-calendar-view.advanced-calendar-view--list .fc-toolbar-chunk:first-child,
-    .advanced-calendar-view.advanced-calendar-view--list .fc-toolbar-chunk:nth-child(3) {
-        flex: 1 1 100%;
-    }
-
-    .advanced-calendar-view.advanced-calendar-view--list .fc-toolbar-title {
-        padding-inline: 0;
-        text-align: center;
-        white-space: normal;
-    }
-
-    .advanced-calendar-view.advanced-calendar-view--list .fc-button {
-        min-width: 0;
-    }
-}
-
-/* Clean today styling */
-.advanced-calendar-view .fc-daygrid-day.fc-day-today {
-    background: color-mix(in srgb, var(--interactive-accent) 8%, var(--background-primary));
-    border: 2px solid var(--interactive-accent);
-    position: relative;
-}
-
-.advanced-calendar-view .fc-daygrid-day.fc-day-today .fc-daygrid-day-number {
-    font-weight: 600;
-    color: var(--interactive-accent);
-}
-
-/* Fix today styling specifically for multi-month (year) view */
-.advanced-calendar-view .fc-multimonth-daygrid .fc-daygrid-day.fc-day-today {
-    background: color-mix(in srgb, var(--interactive-accent) 8%, var(--background-primary));
-    border: 2px solid var(--interactive-accent);
-}
-
-.advanced-calendar-view .fc-multimonth-daygrid .fc-daygrid-day.fc-day-today .fc-daygrid-day-number {
-    font-weight: 600;
-    color: var(--interactive-accent);
-}
-
-.advanced-calendar-view .fc-daygrid-day.fc-day-today::before {
-    content: '';
-    position: absolute;
-    top: 2px;
-    right: 2px;
-    width: 6px;
-    height: 6px;
-    background: var(--interactive-accent);
-    border-radius: 50%;
-    z-index: 1;
-}
-
-/* Timegrid (week/day view) today column - use subtle accent instead of FullCalendar default yellow */
-/* Must match FullCalendar's specificity: .fc .fc-timegrid-col.fc-day-today */
-.advanced-calendar-view .fc .fc-timegrid-col.fc-day-today {
-    background-color: color-mix(in srgb, var(--interactive-accent) 8%, var(--background-primary));
-}
-
-/* Multi-month (year view) styling - minimalist */
-.internal-embed .advanced-calendar-view .fc-multimonth,
-.markdown-embed .advanced-calendar-view .fc-multimonth {
-    width: 100%;
-    max-width: 100%;
-}
-
-.internal-embed .advanced-calendar-view .fc-multimonth-month,
-.markdown-embed .advanced-calendar-view .fc-multimonth-month {
-    min-width: 0;
-}
-
-.advanced-calendar-view .fc-multimonth-daygrid .fc-daygrid-day {
-    background: var(--background-primary);
-    color: var(--text-normal);
-}
-
-/* Multi-month month headers */
-.advanced-calendar-view .fc-multimonth-header {
-    background: transparent;
-    color: var(--text-normal);
-    border-bottom: 1px solid var(--divider-color);
-}
-
-.advanced-calendar-view .fc-multimonth-title {
-    background: transparent;
-    color: var(--text-normal);
-    font-weight: 500;
-    padding: 0.5rem;
-}
-
-/* Multi-month day headers (Mon, Tue, etc.) */
-.advanced-calendar-view .fc-multimonth .fc-col-header-cell {
-    background: transparent;
-    color: var(--text-muted);
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-/* Day numbers */
-.advanced-calendar-view .fc-daygrid-day-number {
-    color: var(--text-normal);
-    font-weight: 400;
-    font-size: 0.9rem;
-    padding: 0.5rem;
-}
-
-/* List view day headers - minimalist */
-.advanced-calendar-view .fc-list-day-cushion {
-    background: transparent;
-    color: var(--text-normal);
-    font-weight: 500;
-    border-bottom: 1px solid var(--divider-color);
-    padding: 0.5rem 0.25rem;
-}
-
-.advanced-calendar-view .fc-list-day {
-    background: transparent;
-}
-
-/* Today highlight in list/agenda view */
-.advanced-calendar-view .fc-list-day.fc-day-today .fc-list-day-cushion {
-    color: var(--interactive-accent);
-    font-weight: 600;
-    border-bottom-color: var(--interactive-accent);
-}
-
-.hide-today-highlight .fc-list-day.fc-day-today .fc-list-day-cushion {
-    color: var(--text-normal);
-    font-weight: 500;
-    border-bottom-color: var(--divider-color);
-}
-
-.advanced-calendar-view .fc-list-table th {
-    background: var(--background-secondary-alt);
-}
-
-/* Clean event styling */
-.advanced-calendar-view .fc-event {
-    border-radius: 6px;
-    border: 1px solid;
-    font-size: 0.8rem;
-    font-weight: 500;
-    padding: 0.2rem 0.5rem;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
-    cursor: var(--cursor-link, pointer);
-}
-
-.advanced-calendar-view .fc-event:hover {
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-}
-
-.advanced-calendar-view .fc-event.fc-task-event--hover-source,
-.advanced-calendar-view .fc-event.fc-task-event--related-hover {
-    box-shadow: inset 0 0 0 1px var(--interactive-accent), 0 2px 8px rgba(0, 0, 0, 0.14);
-}
-
-.advanced-calendar-view .fc-event.fc-task-event--hover-source {
-    box-shadow: inset 0 0 0 1px var(--interactive-accent), 0 2px 8px rgba(0, 0, 0, 0.16);
-}
-
-.advanced-calendar-view .fc-event.fc-task-event--related-hover {
-    filter: saturate(1.08);
-}
-
-.advanced-calendar-view .fc-daygrid-event,
-.advanced-calendar-view .fc-timegrid-event {
-    white-space: normal;
-}
-
-.advanced-calendar-view .fc-event-title {
-    font-weight: 500;
-    line-height: 1.3;
-    overflow: visible;
-    overflow-wrap: anywhere;
-    text-decoration: inherit;
-    white-space: normal;
-}
-
-.advanced-calendar-view .fc-timegrid-slot-label {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-    padding: 0;
-    text-align: right;
-    width: 4rem;
-}
-
-.advanced-calendar-view .fc-timegrid-slot-label-frame {
-    box-sizing: border-box;
-    inline-size: 100%;
-    padding: 0.5rem 0.375rem 0.5rem 0.25rem;
-    text-align: right;
-}
-
-.advanced-calendar-view .fc-timegrid-slot-label-cushion {
-    padding: 0;
-}
-
-.advanced-calendar-view .fc-timegrid-axis {
-    width: 4rem;
-}
-
-
-/* More events link */
-.advanced-calendar-view .fc-more-link {
-    color: var(--interactive-accent);
-    font-size: 0.75rem;
-    font-weight: 500;
-}
-
-.advanced-calendar-view .fc-more-link:hover {
-    color: var(--interactive-accent-hover);
-}
-
-.theme-dark .advanced-calendar-view .fc-more-link {
-    color: var(--text-normal);
-    background: var(--background-secondary);
-    border: 1px solid var(--background-modifier-border);
-    border-radius: 4px;
-    padding: 2px 6px;
-    text-decoration: none;
-}
-
-.theme-dark .advanced-calendar-view .fc-more-link:hover {
-    color: var(--text-normal);
-    background: var(--background-modifier-hover);
-}
-
-/* Current time indicator (red line) */
-.advanced-calendar-view .fc-timegrid-now-indicator-line {
-    border-color: var(--tn-color-error);
-    border-width: 1px;
-}
-
-.advanced-calendar-view .fc-timegrid-now-indicator-arrow {
-    border-color: var(--tn-color-error);
 }
 
 /* Mobile collapse toggle - hidden by default */
@@ -15146,7 +16419,6 @@ body.is-mobile .advanced-calendar-view.advanced-calendar-view--list .fc-scroller
     }
 
     body.is-mobile .advanced-calendar-view .tn-calendar-event-touch-target {
-        touch-action: manipulation;
         -webkit-touch-callout: none;
         user-select: none;
     }
@@ -15154,317 +16426,6 @@ body.is-mobile .advanced-calendar-view.advanced-calendar-view--list .fc-scroller
     body.is-mobile .advanced-calendar-view .tn-calendar-event-touch-target .task-card {
         -webkit-touch-callout: none;
         user-select: none;
-    }
-
-    .advanced-calendar-view .fc-timegrid-event {
-        border-radius: 3px;
-        font-size: 0.68rem;
-        line-height: 1.1;
-        padding: 1px 3px;
-    }
-
-    .advanced-calendar-view .fc-timegrid-event .fc-event-main {
-        min-width: 0;
-        padding: 0 2px;
-    }
-
-    .advanced-calendar-view .fc-timegrid-event .fc-event-main-frame {
-        gap: 1px;
-        min-width: 0;
-    }
-
-    .advanced-calendar-view .fc-timegrid-event .fc-event-time,
-    .advanced-calendar-view .fc-timegrid-event .fc-event-title {
-        overflow: hidden;
-        text-overflow: clip;
-        white-space: nowrap;
-    }
-
-    .advanced-calendar-view .fc-timegrid-event.fc-timegrid-event-short .fc-event-time {
-        display: none;
-    }
-
-    .advanced-calendar-view .fc-timegrid-event.fc-task-event,
-    .advanced-calendar-view .fc-timegrid-event.fc-ics-event,
-    .advanced-calendar-view .fc-timegrid-event[data-event-type="property-based"] {
-        background-color: var(--fc-event-border-color);
-    }
-
-    .advanced-calendar-view .fc-timegrid-event.fc-task-event .fc-event-main,
-    .advanced-calendar-view .fc-timegrid-event.fc-ics-event .fc-event-main,
-    .advanced-calendar-view .fc-timegrid-event[data-event-type="property-based"] .fc-event-main {
-        color: var(--text-on-accent);
-    }
-}
-
-/* Today highlighting disabled */
-.hide-today-highlight .fc-unthemed td.fc-today {
-    background: inherit;
-}
-
-.hide-today-highlight .fc-daygrid-day.fc-day-today {
-    background: inherit;
-    border: none;
-}
-
-.hide-today-highlight .fc-daygrid-day.fc-day-today .fc-daygrid-day-number {
-    font-weight: 400;
-    color: var(--text-normal);
-}
-
-.hide-today-highlight .fc-daygrid-day.fc-day-today::before {
-    display: none;
-}
-
-.hide-today-highlight .fc .fc-timegrid-col.fc-day-today {
-    background: inherit;
-    border: none;
-}
-
-/* ICS Refresh Button - Match exact styling of other FullCalendar buttons */
-.advanced-calendar-view .fc-refreshICS-button {
-    background: transparent;
-    border: none;
-    box-shadow: none;
-    color: var(--text-muted);
-    font-size: 0.8rem;
-    font-weight: 400;
-    padding: 0.3rem 0.6rem;
-    border-radius: 4px;
-    transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.advanced-calendar-view .fc-refreshICS-button .fc-icon,
-.advanced-calendar-view .fc-refreshICS-button .fc-button-label {
-    color: var(--text-muted);
-    font-size: 0.8rem;
-    font-weight: 400;
-    line-height: 1.2;
-    display: inline;
-    visibility: visible;
-}
-
-/* Hover state - match other buttons exactly */
-.advanced-calendar-view .fc-refreshICS-button:hover:not(:disabled) {
-    background: var(--tn-interactive-hover);
-    color: var(--text-normal);
-    border: none;
-    box-shadow: none;
-}
-
-.advanced-calendar-view .fc-refreshICS-button:hover:not(:disabled) .fc-icon,
-.advanced-calendar-view .fc-refreshICS-button:hover:not(:disabled) .fc-button-label {
-    color: var(--text-normal);
-}
-
-/* Active/Focus state - match other buttons */
-.advanced-calendar-view .fc-refreshICS-button:active,
-.advanced-calendar-view .fc-refreshICS-button:focus {
-    background: var(--tn-interactive-hover);
-    border: none;
-    box-shadow: none;
-    outline: none;
-    color: var(--text-normal);
-}
-
-/* Disabled state - match other buttons */
-.advanced-calendar-view .fc-refreshICS-button:disabled {
-    background: transparent;
-    color: var(--text-faint);
-    opacity: 0.5;
-    border: none;
-    box-shadow: none;
-}
-
-/* ===== CLEAN LIST VIEW STYLING - NO INHERITANCE ===== */
-
-/* Base styling for ALL list events - completely independent from calendar views */
-.fc-list-event {
-    /* Reset any inherited styling from calendar views */
-    opacity: 1;
-    border: none;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-}
-
-/* Consistent light hover background for ALL list events */
-.fc-list-event:hover {
-    background-color: var(--background-modifier-hover);
-}
-
-/* Fix time element color on hover in list view */
-.fc-list-event:hover .fc-list-event-time {
-    color: inherit;
-    background-color: transparent;
-}
-
-.fc-list-event .fc-list-event-time {
-    /* Consistent time styling for all events */
-    font-size: inherit;
-    color: inherit;
-    font-weight: inherit;
-    vertical-align: top;
-}
-
-.fc-list-event .fc-list-event-title {
-    /* Base title styling - clean and consistent */
-    padding: 8px 12px;
-    border: none;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-    font-size: inherit;
-    font-weight: inherit;
-    color: inherit;
-    display: table-cell;
-    vertical-align: top;
-}
-
-
-.fc-list-event .fc-list-event-dot {
-    /* Standard dot styling for all events */
-    border: inherit;
-    background: inherit;
-}
-
-/* ===== TASK-SPECIFIC ENHANCEMENTS ===== */
-
-/* Task events get ONLY functional enhancements - NO visual styling differences */
-.fc-list-event.fc-list-task-card .fc-list-event-title {
-    /* Keep base styling identical to ICS events - no background, borders, or shadows */
-    background-color: transparent;
-    border-radius: 0;
-    box-shadow: none;
-}
-
-/* Remove task-specific hover - now handled by base .fc-list-event:hover */
-
-/* Hide default FullCalendar dot for tasks since we have custom indicators */
-.fc-list-event.fc-list-task-card .fc-list-event-dot {
-    display: none;
-}
-
-/* Style the status dot in graphic column */
-.fc-list-event-status-dot {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: auto;
-}
-
-/* Prevent graphic column from getting hover background */
-.fc-list-event:hover .fc-list-event-graphic {
-    background-color: transparent;
-}
-
-/* Task title row with indicators on same line */
-.fc-list-task-title-row {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    width: 100%;
-    margin-bottom: 4px;
-}
-
-/* Metadata spacing without separators */
-.fc-list-task-metadata > span {
-    display: block;
-    margin: 2px 0;
-    background-color: var(--background-secondary);
-    padding: 2px 6px;
-    border-radius: 3px;
-    font-size: 11px;
-}
-
-/* Status and priority dots */
-.fc-list-task-status-dot,
-.fc-list-task-priority-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    border: 2px solid currentColor;
-    background-color: transparent;
-    flex-shrink: 0;
-}
-
-.fc-list-task-priority-dot {
-    cursor: var(--cursor-link, pointer);
-    background-color: var(--priority-color, currentColor);
-}
-
-/* Recurring indicator styling */
-.fc-list-task-recurring-indicator {
-    width: 12px;
-    height: 12px;
-    flex-shrink: 0;
-    opacity: 0.8;
-    cursor: var(--cursor-link, pointer);
-    font-size: 12px;
-}
-
-.fc-list-task-recurring-indicator:hover {
-    opacity: 1;
-}
-
-.fc-list-task-status-dot {
-    border-color: var(--current-status-color, var(--text-muted));
-}
-
-/* Task title */
-.fc-list-task-title {
-    font-weight: 500;
-    color: var(--text-normal);
-    font-size: 14px;
-    flex-grow: 1;
-}
-
-/* Task metadata */
-.fc-list-task-metadata {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-    font-size: 12px;
-    color: var(--text-muted);
-    margin-top: 2px;
-}
-
-.fc-list-task-projects {
-    background-color: rgba(var(--color-blue-rgb, 13 110 253), 0.1);
-    color: var(--color-blue);
-}
-
-.fc-list-task-contexts {
-    background-color: rgba(var(--color-green-rgb, 25 135 84), 0.1);
-    color: var(--color-green);
-}
-
-.fc-list-task-tags {
-    background-color: rgba(var(--color-purple-rgb, 102 16 242), 0.1);
-    color: var(--color-purple);
-}
-
-.fc-list-task-time-estimate {
-    background-color: rgba(var(--color-orange-rgb, 255 159 67), 0.1);
-    color: var(--color-orange);
-}
-
-.fc-list-task-metadata-separator {
-    color: var(--text-faint);
-    font-weight: 300;
-}
-
-/* Responsive design for smaller screens */
-@media (max-width: 768px) {
-    .fc-list-task-metadata {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 4px;
-    }
-
-    .fc-list-task-title-row {
-        gap: 4px;
     }
 }
 
@@ -15480,68 +16441,123 @@ body.is-mobile .advanced-calendar-view.advanced-calendar-view--list .fc-scroller
     }
 }
 
-.fc-list-event.fc-list-task-card[data-newly-added] {
-    animation: slideInUp 0.3s ease-out;
+
+/* ===== BASES-CALENDAR.CSS ===== */
+/* Bases calendar view on @tasknotes/calendar: Obsidian theme mapping and TaskNotes event styles.
+   The calendar's own stylesheet (scoped to .tnc) is bundled before this file. */
+
+#bases-calendar {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
 }
 
-/* Dark mode fixes for FullCalendar popover ("+more" popup) */
-.theme-dark .advanced-calendar-view .fc-popover {
-    background: var(--background-primary);
-    border: 1px solid var(--background-modifier-border);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+.advanced-calendar-view .tnc {
+    --tnc-theme-bg: var(--background-primary);
+    --tnc-theme-bg-2: var(--background-secondary);
+    --tnc-theme-bg-3: var(--background-modifier-hover);
+    --tnc-theme-line: var(--background-modifier-border);
+    --tnc-theme-line-strong: var(--background-modifier-border-hover);
+    --tnc-theme-text: var(--text-normal);
+    --tnc-theme-muted: var(--text-muted);
+    --tnc-theme-faint: var(--text-faint);
+    --tnc-theme-accent: var(--interactive-accent);
+    --tnc-theme-accent-text: var(--text-on-accent);
+    --tnc-theme-now: var(--color-red);
+    --tnc-theme-warn: var(--color-pink);
+    --tnc-theme-ok: var(--color-green);
+    --tnc-theme-amber: var(--color-orange);
+    --tnc-radius: var(--radius-s);
+    --tnc-shadow: var(--shadow-s);
+    font-family: var(--font-interface);
+    flex: 1 1 auto;
+    min-height: 0;
 }
 
-.theme-dark .advanced-calendar-view .fc-popover-header {
-    background: var(--background-secondary);
-    border-bottom: 1px solid var(--background-modifier-border);
+.advanced-calendar-view.advanced-calendar-view--auto-height .tnc {
+    flex: 0 0 auto;
 }
 
-.theme-dark .advanced-calendar-view .fc-popover-title {
-    color: var(--text-normal);
+/* Month week numbers take the first column; offset the event layer past it (set by CalendarView). */
+.advanced-calendar-view__calendar--week-numbers .tnc-dg-layer {
+    left: var(--tnc-weeknum-w);
 }
 
-.theme-dark .advanced-calendar-view .fc-popover-close {
-    color: var(--text-muted);
+/* Obsidian styles every button; let the calendar's toolbar and links draw their own. */
+.advanced-calendar-view .tnc button:not(.clickable-icon) {
+    box-shadow: none;
+    height: auto;
 }
 
-.theme-dark .advanced-calendar-view .fc-popover-close:hover {
-    color: var(--text-normal);
-    background: var(--background-modifier-hover);
+/* Timeblocks: planned focus time, quieter than tasks. */
+.advanced-calendar-view .tnc-item[data-event-type="timeblock"] {
+    opacity: 0.65;
+    transition: opacity 0.2s ease;
 }
 
-.theme-dark .advanced-calendar-view .fc-popover-body {
-    background: var(--background-primary);
-    color: var(--text-normal);
+.advanced-calendar-view .tnc-item[data-event-type="timeblock"]:hover {
+    opacity: 0.9;
 }
 
-/* Dark mode fixes for timeGrid more link (eventMaxStack) */
-.advanced-calendar-view .fc-timegrid-more-link {
-    color: var(--text-normal);
-    background: var(--background-secondary);
-    border: 1px solid var(--background-modifier-border);
-    border-radius: 4px;
-    padding: 2px 6px;
-    font-size: 0.75rem;
-    font-weight: 500;
-    text-decoration: none;
-    display: inline-block;
-    margin-top: 2px;
+@media (prefers-reduced-motion: reduce) {
+    .advanced-calendar-view .tnc-item[data-event-type="timeblock"] {
+        transition: none;
+    }
 }
 
-.advanced-calendar-view .fc-timegrid-more-link:hover {
-    background: var(--background-modifier-hover);
-    color: var(--text-normal);
+/* External calendar events */
+.advanced-calendar-view .tnc-item[data-ics-event="true"] {
+    opacity: 0.9;
 }
 
-.theme-dark .advanced-calendar-view .fc-timegrid-more-link {
-    background: var(--background-secondary);
-    color: var(--text-normal);
-    border-color: var(--background-modifier-border);
+.advanced-calendar-view .tnc-item[data-ics-event="true"]:hover {
+    opacity: 1;
 }
 
-.theme-dark .advanced-calendar-view .fc-timegrid-more-link:hover {
-    background: var(--background-modifier-hover);
-    color: var(--text-normal);
+.advanced-calendar-view .tnc-item[data-ics-event="true"].has-related-note {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-muted) 32%, transparent);
+}
+
+.advanced-calendar-view .tnc-item .fc-event-provider-icon {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    z-index: 1;
+    display: inline-flex;
+    width: 12px;
+    height: 12px;
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.advanced-calendar-view .tnc-item .fc-event-provider-icon svg {
+    width: 12px;
+    height: 12px;
+}
+
+.advanced-calendar-view .tnc-item .ics-related-note-indicator {
+    margin-left: 4px;
+}
+
+/* Hovering one of a task's events (scheduled, due, span) highlights the others. */
+.advanced-calendar-view .tnc-item.fc-task-event--hover-source,
+.advanced-calendar-view .tnc-item.fc-task-event--related-hover {
+    box-shadow: inset 0 0 0 1px var(--interactive-accent), var(--shadow-s);
+}
+
+.advanced-calendar-view .tnc-item.fc-task-event--related-hover {
+    filter: saturate(1.08);
+}
+
+/* List view rows are task cards. */
+.advanced-calendar-view .tnc-item--list.tn-calendar-list-card {
+    padding: 0;
+    background: none;
+}
+
+.advanced-calendar-view .tnc-item--list .task-card {
+    width: 100%;
+    min-width: 0;
 }
 
 
@@ -15837,10 +16853,10 @@ body.is-mobile .advanced-calendar-view.advanced-calendar-view--list .fc-scroller
     box-shadow: var(--tn-shadow-medium);
 }
 
-@media (pointer: coarse) {
-    .tasknotes-plugin .kanban-view__column-header--dragging {
-        pointer-events: none;
-    }
+/* Only active long-press touch drags opt out of hit-testing.
+   Shared --dragging classes must stay visual-only for native mouse dragging. */
+.tasknotes-plugin .kanban-view__touch-drag-source {
+    pointer-events: none;
 }
 
 /* Drag Handle */
@@ -15990,18 +17006,6 @@ body.is-mobile .advanced-calendar-view.advanced-calendar-view--list .fc-scroller
     font-size: var(--tn-font-size-sm);
     line-height: 1.2;
     text-align: center;
-}
-
-.tasknotes-plugin .kanban-view__empty-cell-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0.7;
-}
-
-.tasknotes-plugin .kanban-view__empty-cell-icon svg {
-    width: 14px;
-    height: 14px;
 }
 
 /* Virtualized columns need bounded height and relative positioning. */
@@ -16245,15 +17249,35 @@ body.is-mobile .tasknotes-plugin .kanban-view__swimlane-column {
     transform: translateY(var(--tn-drag-gap, 60px));
 }
 
+.tasknotes-plugin .kanban-view__card-wrapper--drop-marker::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: calc(-1 * var(--tn-drag-gap, 60px) + var(--tn-spacing-xs));
+    height: max(32px, calc(var(--tn-drag-gap, 60px) - (var(--tn-spacing-xs) * 2)));
+    box-sizing: border-box;
+    border: 2px dashed var(--tn-interactive-accent);
+    border-radius: var(--tn-radius-md);
+    background: color-mix(in srgb, var(--tn-interactive-accent) 12%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tn-interactive-accent) 20%, transparent);
+    pointer-events: none;
+}
+
+.tasknotes-plugin .kanban-view__cards--drop-marker-end::after,
+.tasknotes-plugin .kanban-view__tasks-container.kanban-view__cards--drop-marker-end::after {
+    content: "";
+    display: block;
+    height: max(32px, calc(var(--tn-drag-gap, 60px) - (var(--tn-spacing-xs) * 2)));
+    box-sizing: border-box;
+    border: 2px dashed var(--tn-interactive-accent);
+    border-radius: var(--tn-radius-md);
+    background: color-mix(in srgb, var(--tn-interactive-accent) 12%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tn-interactive-accent) 20%, transparent);
+}
+
 @media (prefers-reduced-motion: reduce) {
     .tasknotes-plugin .kanban-view__card-wrapper--drag-shift {
         transition: none;
-    }
-}
-
-@media (pointer: coarse) {
-    .tasknotes-plugin .kanban-view__card--dragging {
-        pointer-events: none;
     }
 }
 
@@ -16905,7 +17929,7 @@ body.is-mobile .tasknotes-plugin .kanban-view__swimlane-column {
 
 /* Progress Circle Elements */
 .tasknotes-plugin .pomodoro-view__progress-circle {
-    transition: stroke-dashoffset 0.5s ease;
+    /* A discrete second tick avoids continuous SVG repainting. */
     stroke: var(--tn-interactive-accent);
     stroke-width: 6;
     fill: none;
@@ -16948,13 +17972,14 @@ body.is-mobile .tasknotes-plugin .kanban-view__swimlane-column {
 
 /* Timer Display */
 .tasknotes-plugin .pomodoro-view__timer-display {
-    font-size: 3.5rem;
+    pointer-events: auto;
+    font-size: max(1.5rem, calc(var(--pomodoro-font-size, 3.5rem) * var(--pomodoro-scale, 1)));
     color: var(--tn-text-normal);
     text-align: center;
     font-family: var(--tn-font-mono);
     letter-spacing: 0.05em;
     transition: color var(--tn-transition-fast);
-    font-weight: var(--tn-font-weight-bold);
+    font-weight: var(--pomodoro-font-weight, var(--tn-font-weight-bold));
     margin-bottom: var(--tn-spacing-md);
 }
 
@@ -16972,14 +17997,15 @@ body.is-mobile .tasknotes-plugin .kanban-view__swimlane-column {
 }
 
 .tasknotes-plugin .pomodoro-view__timer-input {
+    pointer-events: auto;
     width: 5.5em;
     border: none;
     border-radius: var(--tn-radius-sm);
     background: var(--background-secondary);
     color: var(--tn-text-normal);
     font-family: var(--tn-font-mono);
-    font-size: 3.5rem;
-    font-weight: var(--tn-font-weight-bold);
+    font-size: max(1.5rem, calc(var(--pomodoro-font-size, 3.5rem) * var(--pomodoro-scale, 1)));
+    font-weight: var(--pomodoro-font-weight, var(--tn-font-weight-bold));
     line-height: 1.1;
     text-align: center;
     margin-bottom: var(--tn-spacing-md);
@@ -16998,6 +18024,11 @@ body.is-mobile .tasknotes-plugin .kanban-view__swimlane-column {
 .tasknotes-plugin .pomodoro-view__timer-display--warning {
     color: var(--tn-color-error);
     animation: tn-timer-pulse 2s infinite;
+}
+
+.tasknotes-plugin.pomodoro-view--rendering-paused .pomodoro-view__timer-display--warning,
+.tasknotes-plugin.pomodoro-view--rendering-paused .pomodoro-view__progress-circle--warning {
+    animation: none;
 }
 
 @keyframes tn-timer-pulse {
@@ -17478,27 +18509,26 @@ body.is-mobile .tasknotes-plugin .kanban-view__swimlane-column {
 
 /* Extra responsive breakpoints for very granular control */
 .tasknotes-plugin.pomodoro-view--tiny {
+    --pomodoro-font-size: 2rem;
+    --pomodoro-font-weight: 700;
+
     padding: var(--tn-spacing-sm);
     gap: var(--tn-spacing-sm);
 }
 
-.tasknotes-plugin.pomodoro-view.pomodoro-view--tiny .pomodoro-view__timer-overlay .pomodoro-view__timer-display {
-    font-size: 2rem;
-    font-weight: 700;
-}
-
 .tasknotes-plugin.pomodoro-view--extra-narrow {
+    --pomodoro-font-size: 2.2rem;
+    --pomodoro-font-weight: 650;
+
     padding: var(--tn-spacing-md);
     gap: var(--tn-spacing-sm);
 }
 
-.tasknotes-plugin.pomodoro-view.pomodoro-view--extra-narrow .pomodoro-view__timer-overlay .pomodoro-view__timer-display {
-    font-size: 2.2rem;
-    font-weight: 650;
-}
-
 /* Very narrow view (≤ 300px) - Minimal layout */
 .tasknotes-plugin.pomodoro-view--very-narrow {
+    --pomodoro-font-size: 2.5rem;
+    --pomodoro-font-weight: 600;
+
     padding: var(--tn-spacing-md);
     gap: var(--tn-spacing-md);
 }
@@ -17510,16 +18540,6 @@ body.is-mobile .tasknotes-plugin .kanban-view__swimlane-column {
 
 .tasknotes-plugin.pomodoro-view--very-narrow .pomodoro-view__timer-section {
     padding: var(--tn-spacing-sm) 0;
-}
-
-.tasknotes-plugin.pomodoro-view.pomodoro-view--very-narrow .pomodoro-view__timer-overlay .pomodoro-view__timer-display {
-    font-size: 2.5rem;
-    font-weight: 600;
-}
-
-.tasknotes-plugin.pomodoro-view.pomodoro-view--very-narrow .pomodoro-view__timer-overlay .pomodoro-view__timer-input {
-    font-size: 2.5rem;
-    font-weight: 600;
 }
 
 .tasknotes-plugin.pomodoro-view--very-narrow .pomodoro-view__time-controls {
@@ -17572,18 +18592,11 @@ body.is-mobile .tasknotes-plugin .kanban-view__swimlane-column {
 
 /* Narrow view (≤ 400px) - Compact layout */
 .tasknotes-plugin.pomodoro-view--narrow {
+    --pomodoro-font-size: 3rem;
+    --pomodoro-font-weight: 600;
+
     padding: var(--tn-spacing-lg);
     gap: var(--tn-spacing-lg);
-}
-
-.tasknotes-plugin.pomodoro-view.pomodoro-view--narrow .pomodoro-view__timer-overlay .pomodoro-view__timer-display {
-    font-size: 3rem;
-    font-weight: 600;
-}
-
-.tasknotes-plugin.pomodoro-view.pomodoro-view--narrow .pomodoro-view__timer-overlay .pomodoro-view__timer-input {
-    font-size: 3rem;
-    font-weight: 600;
 }
 
 .tasknotes-plugin.pomodoro-view--narrow .pomodoro-view__time-controls {
@@ -17613,13 +18626,11 @@ body.is-mobile .tasknotes-plugin .kanban-view__swimlane-column {
 
 /* Small view (≤ 400px) - Enhanced compact layout */
 .tasknotes-plugin.pomodoro-view--small {
+    --pomodoro-font-size: 3.2rem;
+    --pomodoro-font-weight: 550;
+
     padding: var(--tn-spacing-lg);
     gap: var(--tn-spacing-md);
-}
-
-.tasknotes-plugin.pomodoro-view.pomodoro-view--small .pomodoro-view__timer-overlay .pomodoro-view__timer-display {
-    font-size: 3.2rem;
-    font-weight: 550;
 }
 
 .tasknotes-plugin.pomodoro-view--small .pomodoro-view__primary-controls {
@@ -17628,24 +18639,20 @@ body.is-mobile .tasknotes-plugin .kanban-view__swimlane-column {
 
 /* Medium-small view (≤ 500px) - Transitional layout */
 .tasknotes-plugin.pomodoro-view--medium-small {
+    --pomodoro-font-size: 3.6rem;
+    --pomodoro-font-weight: 500;
+
     padding: var(--tn-spacing-lg);
     gap: var(--tn-spacing-lg);
 }
 
-.tasknotes-plugin.pomodoro-view.pomodoro-view--medium-small .pomodoro-view__timer-overlay .pomodoro-view__timer-display {
-    font-size: 3.6rem;
-    font-weight: 500;
-}
-
 /* Medium view (≤ 600px) - Standard responsive adjustments */
 .tasknotes-plugin.pomodoro-view--medium {
+    --pomodoro-font-size: 4rem;
+    --pomodoro-font-weight: 500;
+
     padding: var(--tn-spacing-xl);
     gap: var(--tn-spacing-xl);
-}
-
-.tasknotes-plugin.pomodoro-view.pomodoro-view--medium .pomodoro-view__timer-overlay .pomodoro-view__timer-display {
-    font-size: 4rem;
-    font-weight: 500;
 }
 
 .tasknotes-plugin.pomodoro-view--medium .pomodoro-view__task-buttons {
@@ -17654,13 +18661,11 @@ body.is-mobile .tasknotes-plugin .kanban-view__swimlane-column {
 
 /* Wide view (> 600px) - Enhanced layout */
 .tasknotes-plugin.pomodoro-view--wide {
+    --pomodoro-font-size: 4.5rem;
+    --pomodoro-font-weight: 400;
+
     padding: var(--tn-spacing-xl);
     gap: var(--tn-spacing-xl);
-}
-
-.tasknotes-plugin.pomodoro-view.pomodoro-view--wide .pomodoro-view__timer-overlay .pomodoro-view__timer-display {
-    font-size: 4.5rem;
-    font-weight: 400;
 }
 
 /* Task card responsiveness */
@@ -19070,10 +20075,27 @@ body.is-mobile .tasknotes-plugin .kanban-view__swimlane-column {
 
 
 /* ===== RELEASE-NOTES-VIEW.CSS ===== */
+.tasknotes-release-notes-view .release-notes-announcement,
 .tasknotes-release-notes-view .release-notes-version-content {
     font-family: var(--font-text);
     font-size: var(--font-text-size);
     line-height: var(--line-height-normal);
+}
+
+.tasknotes-release-notes-view .release-notes-announcement {
+    margin-bottom: var(--size-4-5);
+    padding: var(--size-4-4);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: var(--radius-m);
+    background: var(--background-secondary);
+}
+
+.tasknotes-release-notes-view .release-notes-announcement > :first-child {
+    margin-top: 0;
+}
+
+.tasknotes-release-notes-view .release-notes-announcement > :last-child {
+    margin-bottom: 0;
 }
 
 
@@ -19082,15 +20104,39 @@ body.is-mobile .tasknotes-plugin .kanban-view__swimlane-column {
    SETTINGS VIEW - MINIMAL CLEAN STRUCTURE
    ================================================ */
 
+/* Obsidian 1.13+ gives plugin setting-tab roots the `setting-item` class. Its
+   flex layout would place TaskNotes' toolbar and tab content side by side, so
+   restore the vertical document flow used by this settings view. */
+.modal.mod-settings .tasknotes-settings {
+    box-sizing: border-box;
+    display: block;
+}
+
+body:not(.is-mobile) .modal.mod-settings .tasknotes-settings {
+    padding-inline: var(--size-4-8);
+}
+
+body:not(.is-mobile) .modal.mod-settings .tasknotes-settings .settings-view__tab-content > .setting-group {
+    margin-inline: 0;
+}
+
+/* Native setting rows use flex, so explicitly honor the validation row's hidden state. */
+.tasknotes-plugin .settings-view__identification-warning[hidden] {
+    display: none;
+}
+
 /* ================================================
    SETTINGS HEADER
    ================================================ */
 
+/* Wrap instead of clipping: at constrained pane widths the horizontal
+   overflow used to hide the final tab (Integrations) entirely (#2222). */
 .tasknotes-plugin .settings-view__toolbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--tn-spacing-md);
+    flex-wrap: wrap;
+    gap: var(--tn-spacing-xs) var(--tn-spacing-md);
     margin-bottom: var(--tn-spacing-md);
 }
 
@@ -19098,6 +20144,7 @@ body.is-mobile .tasknotes-plugin .kanban-view__swimlane-column {
     display: flex;
     flex-shrink: 0;
     justify-content: flex-end;
+    margin-inline-start: auto;
 }
 
 .tasknotes-plugin .settings-header-link {
@@ -19133,15 +20180,18 @@ body.is-mobile .tasknotes-plugin .kanban-view__swimlane-column {
 .tasknotes-plugin .settings-view__tab-nav {
     display: flex;
     align-items: center;
+    flex: 1 1 36rem;
+    flex-wrap: wrap;
     gap: var(--tn-spacing-xs);
-    width: fit-content;
+    min-width: 0;
+    width: auto;
     max-width: 100%;
     margin-bottom: 0;
     padding: 0;
     border: 0;
     background: transparent;
-    overflow-x: auto;
-    white-space: nowrap;
+    overflow: visible;
+    white-space: normal;
     scrollbar-width: thin;
 }
 
@@ -19774,45 +20824,6 @@ body.is-mobile .tasknotes-plugin .tasknotes-settings__card-action-btn {
     padding: var(--tn-spacing-lg);
 }
 
-.tasknotes-webhook-modal-header {
-    display: flex;
-    align-items: center;
-    gap: var(--tn-spacing-md);
-    margin-bottom: var(--tn-spacing-lg);
-    padding-bottom: var(--tn-spacing-md);
-    border-bottom: 1px solid var(--background-modifier-border);
-}
-
-.tasknotes-webhook-modal-icon {
-    color: var(--interactive-accent);
-    font-size: 1.5rem;
-}
-
-.tasknotes-webhook-modal-title {
-    margin: 0;
-    color: var(--text-normal);
-    font-size: 1.25rem;
-    font-weight: 600;
-}
-
-.tasknotes-webhook-modal-section {
-    margin-bottom: var(--tn-spacing-xl);
-}
-
-.tasknotes-webhook-modal-subsection-header {
-    display: flex;
-    align-items: center;
-    gap: var(--tn-spacing-sm);
-    margin-bottom: var(--tn-spacing-md);
-}
-
-.tasknotes-webhook-modal-subsection-header h3 {
-    margin: 0;
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--text-normal);
-}
-
 .tasknotes-webhook-events-list .setting-item {
     padding: var(--tn-spacing-sm) 0;
     border-bottom: 1px solid var(--background-modifier-border);
@@ -19822,132 +20833,11 @@ body.is-mobile .tasknotes-plugin .tasknotes-settings__card-action-btn {
     border-bottom: none;
 }
 
-.tasknotes-webhook-transform-help {
-    margin-top: var(--tn-spacing-md);
-    padding: var(--tn-spacing-md);
-    background: var(--background-secondary);
-    border-radius: var(--tn-radius-sm);
-    border: 1px solid var(--background-modifier-border);
-    border-inline-start-color: var(--interactive-accent);
-}
-
-.tasknotes-webhook-help-header {
-    display: flex;
-    align-items: center;
-    gap: var(--tn-spacing-xs);
-    margin-bottom: var(--tn-spacing-sm);
-    font-weight: 500;
-    color: var(--text-normal);
-}
-
-.tasknotes-webhook-help-list {
-    margin: var(--tn-spacing-sm) 0;
-    padding-left: var(--tn-spacing-lg);
-    color: var(--text-muted);
-    font-size: var(--tn-font-size-sm);
-}
-
-.tasknotes-webhook-help-list li {
-    margin-bottom: var(--tn-spacing-xs);
-}
-
-.tasknotes-webhook-help-example {
-    margin-top: var(--tn-spacing-sm);
-    font-size: var(--tn-font-size-sm);
-    color: var(--text-muted);
-}
-
-.tasknotes-webhook-modal-buttons {
-    display: flex;
-    gap: var(--tn-spacing-sm);
-    justify-content: flex-end;
-    margin-top: var(--tn-spacing-xl);
-    padding-top: var(--tn-spacing-md);
-    border-top: 1px solid var(--background-modifier-border);
-}
-
-.tasknotes-webhook-modal-btn {
-    display: flex;
-    align-items: center;
-    gap: var(--tn-spacing-xs);
-    padding: var(--tn-spacing-sm) var(--tn-spacing-lg);
-    border: 1px solid var(--background-modifier-border);
-    border-radius: var(--tn-radius-sm);
-    background: var(--background-primary);
-    color: var(--text-normal);
-    font-size: var(--tn-font-size-sm);
-    font-weight: 500;
-    cursor: var(--cursor-link, pointer);
-    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-.tasknotes-webhook-modal-btn:hover {
-    background: var(--background-modifier-hover);
-    border-color: var(--interactive-accent);
-}
-
-.tasknotes-webhook-modal-btn.save {
-    background: var(--interactive-accent);
-    color: var(--text-on-accent);
-    border-color: var(--interactive-accent);
-}
-
-.tasknotes-webhook-modal-btn.save:hover {
-    background: var(--interactive-accent-hover);
-    border-color: var(--interactive-accent-hover);
-}
-
-.tasknotes-webhook-modal-btn.cancel {
-    background: transparent;
-}
-
-.tasknotes-webhook-modal-btn.cancel:hover {
-    background: var(--background-modifier-hover);
-}
-
-.tasknotes-webhook-modal-btn-icon {
-    font-size: 0.9rem;
-    line-height: 1;
-}
-
 /* Webhook Secret Notice */
-.tasknotes-webhook-secret-notice {
-    text-align: center;
-    padding: var(--tn-spacing-xl);
-}
-
-.tasknotes-webhook-secret-title {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--tn-spacing-sm);
-    margin-bottom: var(--tn-spacing-lg);
-    font-size: 1.125rem;
-    font-weight: 600;
-    color: var(--interactive-accent);
-}
-
-.tasknotes-webhook-secret-content {
-    margin-bottom: var(--tn-spacing-lg);
-}
 
 .tasknotes-webhook-secret-content p {
     margin-bottom: var(--tn-spacing-md);
     color: var(--text-normal);
-}
-
-.tasknotes-webhook-secret-code {
-    display: block;
-    background: var(--background-modifier-form-field);
-    padding: var(--tn-spacing-md);
-    border-radius: var(--tn-radius-sm);
-    font-family: var(--font-monospace);
-    font-size: var(--tn-font-size-sm);
-    word-break: break-all;
-    user-select: all;
-    border: 1px solid var(--background-modifier-border);
-    margin: var(--tn-spacing-md) 0;
-    cursor: var(--cursor-link, pointer);
 }
 
 .tasknotes-webhook-secret-code:hover {
@@ -20480,6 +21370,80 @@ body.is-mobile .tasknotes-plugin .tasknotes-settings__card-action-btn {
 }
 
 
+/* ===== FIELD-MANAGER.CSS ===== */
+.tasknotes-plugin .field-manager {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+.tasknotes-plugin .field-manager__tabs {
+	display: flex;
+	gap: 0.5rem;
+	padding-bottom: 0.5rem;
+	border-bottom: 2px solid var(--background-modifier-border);
+}
+
+.tasknotes-plugin .field-manager__tab {
+	padding: 0.5rem 1rem;
+	cursor: pointer;
+	border-radius: 4px;
+	transition: background-color 0.2s;
+}
+
+.tasknotes-plugin .field-manager__tab:hover {
+	background-color: var(--background-modifier-hover);
+}
+
+.tasknotes-plugin .field-manager__tab--active {
+	color: var(--text-on-accent);
+	background-color: var(--interactive-accent);
+}
+
+.tasknotes-plugin .field-manager__content {
+	padding: 1rem 0;
+}
+
+.tasknotes-plugin .field-manager__cards {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+}
+
+.tasknotes-plugin .field-manager__empty {
+	padding: 2rem;
+	color: var(--text-muted);
+	text-align: center;
+}
+
+.tasknotes-plugin .field-card__type {
+	padding: 0.125rem 0.5rem;
+	font-size: 0.75rem;
+	background: var(--background-modifier-border);
+	border-radius: 3px;
+}
+
+.tasknotes-plugin .field-card__type--core {
+	color: var(--text-on-accent);
+	background: var(--interactive-accent);
+}
+
+.tasknotes-plugin .field-card__type--user {
+	color: var(--text-on-accent);
+	background: var(--color-purple);
+}
+
+.tasknotes-plugin .field-card__type--dependency {
+	color: var(--text-on-accent);
+	background: var(--color-orange);
+}
+
+.tasknotes-plugin .field-card__type--organization {
+	color: var(--text-on-accent);
+	background: var(--color-green);
+}
+
+
 /* ===== WEBHOOK-SETTINGS.CSS ===== */
 /* 
  * Webhook Settings UI Styles
@@ -20812,6 +21776,7 @@ body.is-mobile .tasknotes-plugin .tasknotes-settings__card-action-btn {
 }
 
 .tasknotes-webhook-modal-icon {
+  font-size: 1.5rem;
   display: flex;
   align-items: center;
   color: var(--interactive-accent);
@@ -20880,6 +21845,7 @@ body.is-mobile .tasknotes-plugin .tasknotes-settings__card-action-btn {
 }
 
 .tasknotes-webhook-help-header {
+  color: var(--text-normal);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -20888,6 +21854,8 @@ body.is-mobile .tasknotes-plugin .tasknotes-settings__card-action-btn {
 }
 
 .tasknotes-webhook-help-list {
+  color: var(--text-muted);
+  font-size: var(--tn-font-size-sm);
   margin: 0.75rem 0;
   padding-left: 1.25rem;
 }
@@ -20900,6 +21868,7 @@ body.is-mobile .tasknotes-plugin .tasknotes-settings__card-action-btn {
 }
 
 .tasknotes-webhook-help-example {
+  color: var(--text-muted);
   margin-top: 0.75rem;
   padding-top: 0.75rem;
   border-top: 1px solid var(--background-modifier-border);
@@ -20966,16 +21935,21 @@ body.is-mobile .tasknotes-plugin .tasknotes-settings__card-action-btn {
 }
 
 .tasknotes-webhook-modal-btn-icon {
+  font-size: 0.9rem;
+  line-height: 1;
   display: flex;
   align-items: center;
 }
 
 /* Secret Notice */
 .tasknotes-webhook-secret-notice {
+  text-align: center;
   padding: 1rem;
 }
 
 .tasknotes-webhook-secret-title {
+  justify-content: center;
+  font-size: 1.125rem;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -20985,11 +21959,16 @@ body.is-mobile .tasknotes-plugin .tasknotes-settings__card-action-btn {
 }
 
 .tasknotes-webhook-secret-content {
+  margin-bottom: var(--tn-spacing-lg);
   font-size: 0.9rem;
   line-height: 1.4;
 }
 
 .tasknotes-webhook-secret-code {
+  display: block;
+  word-break: break-all;
+  user-select: all;
+  cursor: var(--cursor-link, pointer);
   background: var(--background-modifier-form-field);
   border: 1px solid var(--background-modifier-border);
   border-radius: 3px;
@@ -21091,6 +22070,35 @@ body.is-mobile .tasknotes-plugin .tasknotes-settings__card-action-btn {
 
 .tasknotes-pomodoro-status .tasknotes-status-text {
     max-width: 160px;
+}
+
+.tasknotes-status-bar .tasknotes-status-stop {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    padding: 4px;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    color: var(--text-muted);
+}
+
+.tasknotes-status-bar .tasknotes-status-stop:hover:not(:disabled) {
+    background: var(--background-modifier-hover);
+    color: var(--text-normal);
+}
+
+.tasknotes-status-bar .tasknotes-status-stop:focus-visible {
+    outline: 2px solid var(--interactive-accent);
+    outline-offset: 2px;
+}
+
+.tasknotes-status-bar .tasknotes-status-stop:disabled {
+    opacity: 0.5;
+    cursor: default;
 }
 
 /* Responsive behavior for smaller screens */
@@ -21318,6 +22326,18 @@ body.is-mobile .tn-bases-tasknotes-list {
     scroll-padding-bottom: calc(128px + env(safe-area-inset-bottom, 0px));
 }
 
+body.is-mobile .internal-embed .tn-tasknotesTaskList .tn-bases-items-container,
+body.is-mobile .markdown-embed .tn-tasknotesTaskList .tn-bases-items-container {
+    padding-bottom: 0;
+    scroll-padding-bottom: 0;
+}
+
+body.is-mobile .internal-embed .tn-bases-tasknotes-list,
+body.is-mobile .markdown-embed .tn-bases-tasknotes-list {
+    padding-bottom: var(--tn-spacing-sm);
+    scroll-padding-bottom: 0;
+}
+
 /* Sidebar and popout note embeds already have a constrained note scroller. Let
    that parent own vertical scrolling so Task List embeds do not reserve empty
    viewport-height space inside the note. */
@@ -21424,80 +22444,6 @@ body.is-popout-window .markdown-embed .tn-tasknotesTaskList .tn-bases-items-cont
     background: var(--tn-interactive-hover);
     border: 2px dashed var(--tn-interactive-accent);
     border-radius: var(--tn-radius-sm);
-}
-
-/* Bases Calendar List View - minimalist styling */
-.fc-event-default-list {
-    padding: var(--tn-spacing-xs) var(--tn-spacing-sm);
-    margin: var(--tn-spacing-xs) 0;
-    background: transparent;
-    border: none;
-    border-radius: var(--tn-radius-sm);
-}
-
-#bases-calendar .fc-refreshCalendars-button.tasknotes-calendar-refresh-button--icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 32px;
-}
-
-#bases-calendar .fc-refreshCalendars-button.tasknotes-calendar-refresh-button--icon .svg-icon {
-    width: 16px;
-    height: 16px;
-}
-
-/* Style FullCalendar list view structure */
-#bases-calendar .fc-list {
-    background: transparent;
-}
-
-#bases-calendar .fc-list-table {
-    background: transparent;
-}
-
-#bases-calendar .fc-list-event {
-    background: transparent;
-    border: none;
-}
-
-#bases-calendar .fc-list-event:hover {
-    background: var(--tn-interactive-hover);
-}
-
-#bases-calendar .fc-list-event.fc-list-task-card:hover,
-#bases-calendar .fc-list-event.fc-list-task-card:hover > td {
-    background: transparent;
-    background-color: transparent;
-}
-
-#bases-calendar .fc-list-day-cushion {
-    background: transparent;
-    padding: var(--tn-spacing-sm) var(--tn-spacing-xs);
-    border-bottom: 1px solid var(--tn-divider-color);
-    font-weight: var(--tn-font-weight-medium);
-}
-
-#bases-calendar .fc-list-day {
-    background: transparent;
-}
-
-/* Today highlight in list/agenda view */
-#bases-calendar .fc-list-day.fc-day-today .fc-list-day-cushion {
-    color: var(--interactive-accent);
-    font-weight: 600;
-    border-bottom-color: var(--interactive-accent);
-}
-
-.hide-today-highlight #bases-calendar .fc-list-day.fc-day-today .fc-list-day-cushion {
-    color: var(--text-normal);
-    font-weight: var(--tn-font-weight-medium);
-    border-bottom-color: var(--tn-divider-color);
-}
-
-/* Override FullCalendar's bright white border color in dark mode */
-.theme-dark #bases-calendar.fc-theme-standard {
-    --fc-border-color: var(--background-modifier-border);
 }
 
 /* Responsive design for Bases views */
