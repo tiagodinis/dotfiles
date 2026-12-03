@@ -21,6 +21,7 @@ hl.unbind("SUPER + SHIFT + F")   -- file manager         -> removed
 hl.unbind("SUPER + SHIFT + M")   -- Music                -> VS Code shift+meta+m (maximize aux bar)
 hl.unbind("SUPER + SHIFT + N")   -- editor launcher      -> Obsidian new note to the right
 hl.unbind("SUPER + SHIFT + O")   -- Obsidian launcher    -> VS Code shift+meta+o
+hl.unbind("SUPER + SHIFT + S")   -- Google Maps          -> Obsidian open file in VS Code
 hl.unbind("SUPER + SHIFT + X")   -- X webapp             -> VS Code shift+meta+x (extensions)
 hl.unbind("SUPER + BACKSPACE")   -- window transparency  -> Obsidian delete file
 hl.unbind("SUPER + comma")       -- dismiss notification -> Obsidian toggle left sidebar

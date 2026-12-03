@@ -4,11 +4,28 @@
     "type": "split",
     "children": [
       {
-        "id": "27770448e6142488",
+        "id": "035b646e1c1faeab",
         "type": "tabs",
         "children": [
           {
-            "id": "0e14993eba8d43b7",
+            "id": "6958c151f00ad1aa",
+            "type": "leaf",
+            "pinned": true,
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Shototsu.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": false
+              },
+              "pinned": true,
+              "icon": "lucide-file",
+              "title": "Shototsu"
+            }
+          },
+          {
+            "id": "ac0d3b965ecb1908",
             "type": "leaf",
             "pinned": true,
             "state": {
@@ -25,37 +42,22 @@
             }
           },
           {
-            "id": "d3761edb51470c29",
+            "id": "d82c0705fd585569",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Mono-apps/Easy login conversation.md",
+                "file": "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-12-03 · Thu · W49.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "Easy login conversation"
-            }
-          },
-          {
-            "id": "39c16cf643d15aca",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-11-01 · Sun · W44.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": false
-              },
-              "icon": "lucide-file",
-              "title": "👁️ 2026-11-01 · Sun · W44"
+              "title": "👁️ 2026-12-03 · Thu · W49"
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -113,12 +115,11 @@
               "title": "Bookmarks"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "horizontal",
-    "width": 222.42677307128906,
+    "width": 238.7467498779297,
     "collapsed": true
   },
   "right": {
@@ -238,7 +239,7 @@
             "state": {
               "type": "localgraph",
               "state": {
-                "file": "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-11-01 · Sun · W44.md",
+                "file": "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-12-03 · Thu · W49.md",
                 "options": {
                   "collapse-filter": true,
                   "search": "",
@@ -286,51 +287,50 @@
       "workspaces:Manage workspace layouts": false,
       "templater-obsidian:Templater": false,
       "meld-encrypt:New encrypted note": false,
-      "meld-encrypt:Lock and Close all open encrypted notes": false,
-      "meld-encrypt:Convert to or from an Encrypted note": false,
-      "meld-encrypt:Encrypt Selection": false,
       "meld-encrypt:Decrypt at Cursor": false,
       "obsidian-kanban:Create new board": false,
       "janitor:Janitor: scan vault": false,
       "obsidian-git:Open Git source control": false,
-      "periodic-notes:Open today": false,
       "meld-encrypt:Lock and close all open encrypted notes": false,
       "meld-encrypt:Convert to or from an encrypted note": false,
       "meld-encrypt:Encrypt selection": false,
-      "open-in-vscode:Open the current file in VS Code": false
+      "open-in-vscode:Open the current file in VS Code": false,
+      "periodic-notes:Open today": false
     }
   },
-  "active": "d3761edb51470c29",
+  "active": "d82c0705fd585569",
   "lastOpenFiles": [
-    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-11-01 · Sun · W44.md",
+    "Sometime when I have time.md",
     "Session 1 - Cockpit.md",
-    "Mono-apps/Easy login conversation.md",
-    "OLD NOTES TO MOVE/Clippings/11 prompting tips for building UIs that don’t suck.md",
-    "03 ⚗️ R2S/01 🗳️ Inbox/💡 Spinning wheels game.md",
-    "Session 2 - Fibery.md",
-    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-10-31 · Sat · W44.md",
-    "Mono-apps/Mono-app meeting.md",
-    "Mono-apps/Overview.md",
-    "Mono-apps/1.a Wells.md",
-    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-11-02 · Mon · W45.md",
-    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-10-30 · Fri · W44.md",
+    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-12-03 · Thu · W49.md",
+    "Shototsu.md",
+    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-12-02 · Wed · W49.md",
+    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-12-01 · Tue · W49.md",
+    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-11-29 · Sun · W48.md",
+    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-11-28 · Sat · W48.md",
+    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-11-27 · Fri · W48.md",
+    "02 ⚜️ Domains/02 🚹 Body/🗃️ Outputs/🥗 Nutrition/Recipes/🧀🍝 Mac & Cheese.md",
+    "03 ⚗️ R2S/01 🗳️ Inbox/High Agency in 30 Minutes 1.md",
+    "01 ♟️ Moves/04 🏹 Tasks/🏹 Some AI skill to split pursuit into achievements (and maybe tasks).md",
+    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-11-26 · Thu · W48.md",
     "01 ♟️ Moves/05 📥 Inputs/03 🎮 Videogames.md",
-    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-10-29 · Thu · W44.md",
-    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-10-28 · Wed · W44.md",
-    "02 ⚜️ Domains/05 👥 People/🗃️ Outputs/🎉 Birthdays.md",
+    "01 ♟️ Moves/05 📥 Inputs/02 🍿 Watchables.md",
+    "Weights.md",
+    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-11-25 · Wed · W48.md",
+    "03 ⚗️ R2S/01 🗳️ Inbox/Back to Basics.md",
+    "React grid.md",
+    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-11-23 · Mon · W48.md",
+    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-11-24 · Tue · W48.md",
+    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-11-22 · Sun · W47.md",
+    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-11-21 · Sat · W47.md",
+    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-11-22 · Sun · W48.md",
+    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-11-20 · Fri · W47.md",
+    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-11-19 · Thu · W47.md",
+    "04 🗄️ Archive/02 📎 Attachments/Pasted image 20261115213757.png",
+    "01 ♟️ Moves/03 🚀 Projects/📋 Fibery updates",
     "04 🗄️ Archive/02 📎 Attachments/well_components 1.jpeg",
     "04 🗄️ Archive/02 📎 Attachments/well_components.jpeg",
-    "Mono-apps/Water quality.md",
-    "Mono-apps/Observability - Wells.md",
-    "Mono-apps/Agronomics.md",
-    "Mono-apps/Hydraulic telemetry.md",
-    "Mono-apps/Observability - Main pipe.md",
-    "Mono-apps/Observability - Tanks and Balsas.md",
-    "Mono-apps/Hydrants.md",
     "Mono-apps",
-    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-10-27 · Tue · W44.md",
-    "01 ♟️ Moves/05 📥 Inputs/02 🍿 Watchables.md",
-    "file:/home/tiagoddinis/Downloads/Uphold/security-actions-2026-10-25.md",
     "02 ⚜️ Domains/07 💼 Work/🗃️ Outputs/MIWA/documents/work_contract_signed.pdf",
     "Nexo Review",
     "02 ⚜️ Domains/07 💼 Work/🗃️ Outputs/MIWA/documents/onboarding_company_and_product_es.pdf",
@@ -344,11 +344,9 @@
     "01 ♟️ Moves/01 🧭 Priorities/NEW 💼 Work.base",
     "02 ⚜️ Domains/07 💼 Work/🧰 Resources/Untitled.base",
     "04 🗄️ Archive/02 📎 Attachments/fertility_tests_redacted.pdf",
-    "04 🗄️ Archive/02 📎 Attachments",
     "04 🗄️ Archive/02 🖼️ Media/Change in expected future prices and demand.png",
     "04 🗄️ Archive/02 🖼️ Media/Capture (1).png",
     "04 🗄️ Archive/02 🖼️ Media/6_principles_of_design.jpg",
-    "04 🗄️ Archive/02 🖼️ Media/Capture.png",
     "01 ♟️ Moves/03 🚀 Projects/Starky/Starky.canvas",
     "♟️ Moves/Tracks.canvas",
     "wee.canvas",

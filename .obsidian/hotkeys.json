@@ -387,7 +387,7 @@
       "key": "F"
     }
   ],
-  "open-in-vscode:open-in-vscode": [
+  "open-in-vscode:open-current-file": [
     {
       "modifiers": [
         "Mod",
