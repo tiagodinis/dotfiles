@@ -4,17 +4,17 @@
     "type": "split",
     "children": [
       {
-        "id": "035b646e1c1faeab",
+        "id": "efe410813d4fab55",
         "type": "tabs",
         "children": [
           {
-            "id": "6958c151f00ad1aa",
+            "id": "edca5b3554ade908",
             "type": "leaf",
             "pinned": true,
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Shototsu.md",
+                "file": "Shototsu/Shototsu.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
@@ -23,41 +23,8 @@
               "icon": "lucide-file",
               "title": "Shototsu"
             }
-          },
-          {
-            "id": "ac0d3b965ecb1908",
-            "type": "leaf",
-            "pinned": true,
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Session 1 - Cockpit.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": false
-              },
-              "pinned": true,
-              "icon": "lucide-file",
-              "title": "Session 1 - Cockpit"
-            }
-          },
-          {
-            "id": "d82c0705fd585569",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-12-03 · Thu · W49.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": false
-              },
-              "icon": "lucide-file",
-              "title": "👁️ 2026-12-03 · Thu · W49"
-            }
           }
-        ],
-        "currentTab": 2
+        ]
       }
     ],
     "direction": "vertical"
@@ -119,8 +86,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 238.7467498779297,
-    "collapsed": true
+    "width": 238.7467498779297
   },
   "right": {
     "id": "39b140f9e85dc4f9",
@@ -239,7 +205,7 @@
             "state": {
               "type": "localgraph",
               "state": {
-                "file": "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-12-03 · Thu · W49.md",
+                "file": "Shototsu/Shototsu.md",
                 "options": {
                   "collapse-filter": true,
                   "search": "",
@@ -274,8 +240,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 323.5,
-    "collapsed": true
+    "width": 323.5
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -298,34 +263,38 @@
       "periodic-notes:Open today": false
     }
   },
-  "active": "d82c0705fd585569",
+  "active": "edca5b3554ade908",
   "lastOpenFiles": [
-    "Sometime when I have time.md",
+    "Shototsu/Cards.md",
+    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-12-20 · Sun · W51.md",
+    "Shototsu/Shototsu.md",
+    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026 · W52.md",
+    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026 · W51.md",
+    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-12-21 · Mon · W52.md",
+    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-12-19 · Sat · W51.md",
+    "03 ⚗️ R2S/01 🗳️ Inbox/Seam carving, resize pixel art to any shape without cropping or squashing.md",
+    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-12-17 · Thu · W51.md",
+    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-12-18 · Fri · W51.md",
     "Session 1 - Cockpit.md",
-    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-12-03 · Thu · W49.md",
-    "Shototsu.md",
-    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-12-02 · Wed · W49.md",
-    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-12-01 · Tue · W49.md",
-    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-11-29 · Sun · W48.md",
-    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-11-28 · Sat · W48.md",
-    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-11-27 · Fri · W48.md",
-    "02 ⚜️ Domains/02 🚹 Body/🗃️ Outputs/🥗 Nutrition/Recipes/🧀🍝 Mac & Cheese.md",
-    "03 ⚗️ R2S/01 🗳️ Inbox/High Agency in 30 Minutes 1.md",
+    "Sometime when I have time.md",
     "01 ♟️ Moves/04 🏹 Tasks/🏹 Some AI skill to split pursuit into achievements (and maybe tasks).md",
-    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-11-26 · Thu · W48.md",
-    "01 ♟️ Moves/05 📥 Inputs/03 🎮 Videogames.md",
-    "01 ♟️ Moves/05 📥 Inputs/02 🍿 Watchables.md",
-    "Weights.md",
-    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-11-25 · Wed · W48.md",
-    "03 ⚗️ R2S/01 🗳️ Inbox/Back to Basics.md",
+    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-12-16 · Wed · W51.md",
+    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-12-15 · Tue · W51.md",
+    "Soundboard planning.md",
+    "Shave.md",
     "React grid.md",
-    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-11-23 · Mon · W48.md",
-    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-11-24 · Tue · W48.md",
-    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-11-22 · Sun · W47.md",
-    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-11-21 · Sat · W47.md",
-    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-11-22 · Sun · W48.md",
-    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-11-20 · Fri · W47.md",
-    "04 🗄️ Archive/01 🔳 Dashboards/👁️ 2026-11-19 · Thu · W47.md",
+    "Product Manager pillars.md",
+    "Poteto mode skills.md",
+    "Postgresql resources.md",
+    "New applications requirements collection.md",
+    "Learning German.md",
+    "Instagram tag list pre-wipe.md",
+    "Comparisons with Nexo.md",
+    "Session 2 - Fibery.md",
+    "04 🗄️ Archive/02 📎 Attachments/Tobirama_creating_Shadow_Clones.webp",
+    "04 🗄️ Archive/02 📎 Attachments/1647ba51-7bcf-47d9-b8d1-cb0be6515c65-1657657231577.png",
+    "Use cases.csv",
+    "Shototsu",
     "04 🗄️ Archive/02 📎 Attachments/Pasted image 20261115213757.png",
     "01 ♟️ Moves/03 🚀 Projects/📋 Fibery updates",
     "04 🗄️ Archive/02 📎 Attachments/well_components 1.jpeg",
@@ -342,11 +311,7 @@
     "OLD NOTES TO MOVE/Product Management/Product People/TED.pdf",
     "02 ⚜️ Domains/07 💼 Work/🧰 Resources/Work context.canvas",
     "01 ♟️ Moves/01 🧭 Priorities/NEW 💼 Work.base",
-    "02 ⚜️ Domains/07 💼 Work/🧰 Resources/Untitled.base",
-    "04 🗄️ Archive/02 📎 Attachments/fertility_tests_redacted.pdf",
     "04 🗄️ Archive/02 🖼️ Media/Change in expected future prices and demand.png",
-    "04 🗄️ Archive/02 🖼️ Media/Capture (1).png",
-    "04 🗄️ Archive/02 🖼️ Media/6_principles_of_design.jpg",
     "01 ♟️ Moves/03 🚀 Projects/Starky/Starky.canvas",
     "♟️ Moves/Tracks.canvas",
     "wee.canvas",
