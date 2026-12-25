@@ -1,16 +1,14 @@
 #!/usr/bin/env bash
 # Omarchy (Linux/Arch + Hyprland) lane — per-target save/restore for:
-#   hypr    ~/.config/hypr/{hyprland,envs,bindings,input,monitors}.lua + handy-ptt.sh
+#   hypr    ~/.config/hypr/{hyprland,envs,bindings,input,monitors}.lua
 #   fcitx5  ~/.config/fcitx5/conf/quickphrase.conf
 #   keyd    /etc/keyd/{default,magic}.conf (restore needs sudo)
-#   handy   Handy app settings — only the keys listed in omarchy/handy/settings.json
-#           (that file is hand-maintained, so save_handy is a no-op)
 #   shell   ~/.config/omarchy/{shell.json,plugins,bin} — bar layout, user plugins, bin wrappers
 #   voxtype prune-only: remove the unwanted Voxtype dictation leftovers
 # Prune removes unwanted stock/optional software — see omarchy/README.md.
 # A full restore also prunes it.
 #
-# Usage: bash scripts/omarchy.sh save|restore|prune [hypr|fcitx5|keyd|handy|shell|voxtype|all]
+# Usage: bash scripts/omarchy.sh save|restore|prune [hypr|fcitx5|keyd|shell|voxtype|all]
 # Called by scripts/dotfiles.sh; safe to run directly too.
 set -euo pipefail
 
@@ -26,14 +24,22 @@ fi
 HYPR_SRC="$HOME/.config/hypr"
 SHELL_SRC="$HOME/.config/omarchy"
 FCITX_SRC="$HOME/.config/fcitx5/conf"
-HANDY_DIR="$HOME/.local/share/com.pais.handy"
-HANDY_STORE="$HANDY_DIR/settings_store.json"
-HANDY_DESIRED="$REPO_DIR/omarchy/handy/settings.json"
+
+# True when sudo is available now: cached/passwordless, or granted on the spot
+# via /dev/tty. Lets root steps run without bailing out to manual instructions.
+ensure_sudo() {
+  if sudo -n true 2>/dev/null; then
+    return 0
+  fi
+  [ -r /dev/tty ] || return 1
+  sudo -v < /dev/tty 2>/dev/null || return 1
+  sudo -n true 2>/dev/null
+}
 
 # ---- save ------------------------------------------------------------------
 save_hypr() {
   mkdir -p "$REPO_DIR/omarchy/hypr"
-  for f in hyprland.lua envs.lua bindings.lua input.lua monitors.lua handy-ptt.sh; do
+  for f in hyprland.lua envs.lua bindings.lua input.lua monitors.lua; do
     if [ -f "$HYPR_SRC/$f" ]; then
       cp "$HYPR_SRC/$f" "$REPO_DIR/omarchy/hypr/$f"
     fi
@@ -74,10 +80,6 @@ save_keyd() {
   done
 }
 
-save_handy() {
-  echo "ℹ️  handy: keys are hand-maintained in omarchy/handy/settings.json — nothing to save."
-}
-
 # Remove Voxtype (dictation) and every leftover it leaves behind: the custom
 # autostart unit, the post-update install-nag hook, user config/models, the
 # package itself, and the system config. Idempotent — safe to run repeatedly.
@@ -90,7 +92,7 @@ remove_voxtype() {
   rm -rf "$HOME/.config/voxtype" "$HOME/.local/share/voxtype" "$HOME/.cache/voxtype"
 
   if pacman -Qq voxtype-bin >/dev/null 2>&1; then
-    if sudo -n true 2>/dev/null; then
+    if ensure_sudo; then
       sudo pacman -Rns --noconfirm voxtype-bin
       sudo rm -rf /etc/voxtype
       echo "🧹 Voxtype removed."
@@ -102,58 +104,14 @@ remove_voxtype() {
   fi
 }
 
-# Handy keeps its settings in a tauri store that caches them in memory, so the
-# values must be written while the app is stopped (and the app restarted after).
-# A fresh install otherwise comes up with paste_method=direct, which drops
-# keystrokes inside VS Code — see omarchy/handy/settings.json and omarchy/README.md.
-restore_handy() {
-  [ -f "$HANDY_DESIRED" ] || return 0
-  if ! command -v handy >/dev/null 2>&1; then
-    echo "ℹ️  handy not installed — skipping its settings."
-    return 0
-  fi
-
-  if [ ! -f "$HANDY_STORE" ]; then
-    mkdir -p "$HANDY_DIR"
-    printf '{\n    "settings": {}\n}\n' > "$HANDY_STORE"
-    echo "   created $HANDY_STORE (Handy had not run yet)"
-  fi
-
-  local was_running=""
-  if pgrep -x handy >/dev/null 2>&1; then
-    was_running="yes"
-    pkill -x handy && sleep 1
-  fi
-
-  cp "$HANDY_STORE" "$HANDY_STORE.bak-$(date +%s)"
-  # keep only the 3 newest backups
-  ls -1t "$HANDY_STORE".bak-* 2>/dev/null | tail -n +4 | while read -r old; do
-    rm -f "$old"
-  done || true
-
-  if python3 "$REPO_DIR/omarchy/handy/apply-settings.py" "$HANDY_STORE" "$HANDY_DESIRED"; then
-    echo "   Handy settings applied."
-  else
-    echo "⚠️  could not apply Handy settings — previous file kept as $HANDY_STORE.bak-*"
-  fi
-
-  if [ -n "$was_running" ]; then
-    setsid handy >/dev/null 2>&1 &
-    echo "   Handy restarted."
-  fi
-}
-
 # ---- restore ---------------------------------------------------------------
 restore_hypr() {
   mkdir -p "$HYPR_SRC"
-  for f in hyprland.lua envs.lua bindings.lua input.lua monitors.lua handy-ptt.sh; do
+  for f in hyprland.lua envs.lua bindings.lua input.lua monitors.lua; do
     if [ -f "$REPO_DIR/omarchy/hypr/$f" ]; then
       cp "$REPO_DIR/omarchy/hypr/$f" "$HYPR_SRC/$f"
     fi
   done
-  if [ -f "$HYPR_SRC/handy-ptt.sh" ]; then
-    chmod +x "$HYPR_SRC/handy-ptt.sh"
-  fi
   if command -v hyprctl >/dev/null 2>&1; then
     hyprctl reload >/dev/null 2>&1 || true
   fi
@@ -194,26 +152,33 @@ restore_keyd() {
     echo "ℹ️  keyd: no saved configs in omarchy/etc/keyd — skipped."
     return 0
   fi
-  if sudo -n true 2>/dev/null; then
-    for f in "$REPO_DIR"/omarchy/etc/keyd/*.conf; do
-      sudo install -m 644 "$f" /etc/keyd/"$(basename "$f")"
-    done
-    sudo systemctl restart keyd 2>/dev/null || true
-    echo "   keyd configs restored."
-  else
+  if ! ensure_sudo; then
     echo "⚠️  keyd restore needs sudo — run:"
+    echo "    sudo pacman -S --noconfirm keyd"
     for f in "$REPO_DIR"/omarchy/etc/keyd/*.conf; do
-      echo "    sudo install -m 644 $f /etc/keyd/$(basename "$f")"
+      echo "    sudo install -Dm644 $f /etc/keyd/$(basename "$f")"
     done
-    echo "    sudo systemctl restart keyd"
+    echo "    sudo systemctl enable --now keyd"
+    return 0
   fi
+  if ! command -v keyd >/dev/null 2>&1; then
+    echo "   keyd not installed — installing package…"
+    sudo pacman -S --noconfirm keyd
+  fi
+  sudo mkdir -p /etc/keyd
+  for f in "$REPO_DIR"/omarchy/etc/keyd/*.conf; do
+    sudo install -m 644 "$f" /etc/keyd/"$(basename "$f")"
+  done
+  sudo systemctl enable keyd >/dev/null 2>&1 || true
+  sudo systemctl restart keyd >/dev/null 2>&1 || true
+  echo "   keyd configs restored."
 }
 
 case "$ACTION" in
   save)
     case "$TARGET" in
-      all) for t in hypr shell fcitx5 keyd handy; do "save_$t"; done ;;
-      hypr|shell|fcitx5|keyd|handy) "save_$TARGET" ;;
+      all) for t in hypr shell fcitx5 keyd; do "save_$t"; done ;;
+      hypr|shell|fcitx5|keyd) "save_$TARGET" ;;
       *) echo "❌ omarchy: cannot save '$TARGET'" >&2; exit 1 ;;
     esac
     echo "💾 omarchy config saved ($TARGET)."
@@ -221,10 +186,10 @@ case "$ACTION" in
   restore)
     case "$TARGET" in
       all)
-        for t in hypr shell fcitx5 keyd handy; do "restore_$t"; done
+        for t in hypr shell fcitx5 keyd; do "restore_$t"; done
         remove_voxtype
         ;;
-      hypr|shell|fcitx5|keyd|handy) "restore_$TARGET" ;;
+      hypr|shell|fcitx5|keyd) "restore_$TARGET" ;;
       *) echo "❌ omarchy: cannot restore '$TARGET'" >&2; exit 1 ;;
     esac
     echo "🔄 omarchy config restored ($TARGET)."
@@ -237,7 +202,7 @@ case "$ACTION" in
     echo "🧹 Pruned unwanted Omarchy software."
     ;;
   *)
-    echo "usage: bash scripts/omarchy.sh save|restore|prune [hypr|shell|fcitx5|keyd|handy|voxtype|all]" >&2
+    echo "usage: bash scripts/omarchy.sh save|restore|prune [hypr|shell|fcitx5|keyd|voxtype|all]" >&2
     exit 1
     ;;
 esac

@@ -13,24 +13,21 @@ omarchy/
 │   ├── envs.lua       # session PATH override (prepends ~/.config/omarchy/bin)
 │   ├── bindings.lua   # keybindings (unbind defaults, ALT scheme)
 │   ├── input.lua      # pointer/touchpad (keyboard mapping is keyd's job)
-│   ├── monitors.lua   # eDP-1 + HDMI-A-1 layout and workspace rules
-│   └── handy-ptt.sh   # Handy hold-to-talk bridge
-├── handy/             # settings.json (keys restore applies) + apply-settings.py
+│   └── monitors.lua   # eDP-1 + HDMI-A-1 layout and workspace rules
 ├── shell/             # → ~/.config/omarchy
 │   ├── shell.json     # bar layout, idle/lock, clock format
 │   ├── plugins/       # user-cloned shell widgets (workspaces, keyboard-layout)
 │   └── bin/           # user bin wrappers on PATH (ttfx pins the screensaver effect)
 ├── fcitx5/conf/       # quickphrase.conf — Quick Phrase trigger disabled
-└── etc/keyd/          # default.conf (HP keyboard) + magic.conf (Magic Keyboard)
+└── etc/keyd/          # default.conf (Dell keyboard) + magic.conf (Magic Keyboard)
 ```
 
 ## Usage
 
 - `npm run save omarchy` / `npm run restore omarchy` — repo ↔ live.
-- One target: `npm run restore omarchy hypr` (`hypr`, `shell`, `fcitx5`, `keyd`,
-  `handy`). `hypr` also reloads Hyprland; `shell` copies the bar config + user
-  plugins and restarts the shell; `keyd` needs sudo; `handy` stops/merges/restarts
-  the app (its store caches settings in memory).
+- One target: `npm run restore omarchy hypr` (`hypr`, `shell`, `fcitx5`, `keyd`).
+  `hypr` also reloads Hyprland; `shell` copies the bar config + user plugins and
+  restarts the shell; `keyd` needs sudo.
 - Prune (drops unwanted software) is not a command — `scripts/linux/bootstrap.sh`
   runs it after a prompt, and a full restore also removes Voxtype.
 
@@ -49,7 +46,7 @@ Three layers, each owning only what it can see:
 
 Rules — binds live in `bindings.lua`, physical remaps in the keyd confs:
 
-- **keyd does all remapping** (not xkb, not `wtype`); the HP keyboard swaps
+- **keyd does all remapping** (not xkb, not `wtype`); the Dell keyboard swaps
   Alt/Super, the Magic Keyboard doesn't. Never re-add an xkb swap in `input.lua`.
 - **Free a combo before an app can use it** — hence the `hl.unbind()` + `o.bind()`
   pairs. Window actions moved to ALT, keeping SUPER free for "⌘" shortcuts.
@@ -59,8 +56,9 @@ Rules — binds live in `bindings.lua`, physical remaps in the keyd confs:
   are off so Alt reaches the WM/editor.
 - **Obsidian can't persist SUPER** → `mod-as-super` replays the `Mod` command; a
   combo only works via SUPER if `hotkeys.json` has a `Mod` row.
-- **Handy dictation is WM-driven** hold-to-talk on `ALT+Q`; its own X11 shortcut
-  can't register under Hyprland. The first press after login only launches it.
+- **Dictation is hold-to-talk on `ALT+SPACE`** — `bindings.lua` replaces Omarchy's
+  toggle with press-to-start / release-to-stop; releasing pastes into the focused
+  window. Right Alt remains Omarchy's built-in hold key.
 
 Gotchas:
 
@@ -83,13 +81,15 @@ Everything below is *explicitly installed*, so it's safe to drop. Base set:
 | Moonlight | `moonlight-qt` | window rule |
 | OBS Studio | `obs-studio` | window rule |
 | Xournal++ | `xournalpp` | shipped config |
-| Voxtype | `voxtype-bin` (AUR) | replaced by Handy |
+| Voxtype | `voxtype-bin` (AUR) | removed — dictation no longer used |
 
 | Install | Package | Source |
 |---|---|---|
-| Handy (speech-to-text) | `handy-bin` | AUR |
 | Google Chrome | `google-chrome` | AUR |
 | Firefox | `firefox` | extra |
+| keyd | `keyd` | extra |
+| MegaSync | `megasync-bin` | AUR |
+| VS Code | `visual-studio-code-bin` | Omarchy repo (`omarchy install editor vscode`) |
 
 ```bash
 # Remove
@@ -100,12 +100,22 @@ rm -rf ~/.config/xournalpp
 # scripted prune: `npm run restore omarchy` or scripts/linux/bootstrap.sh.
 
 # Install
-omarchy pkg aur add handy-bin google-chrome
-omarchy pkg add firefox
+omarchy pkg aur add google-chrome megasync-bin
+omarchy pkg add firefox keyd
+omarchy install editor vscode   # VS Code + ~/.vscode/argv.json; run before restore
 ```
 
 `bootstrap.sh` / `scripts/linux/bootstrap.sh` run all of this (`--dry-run` to
-preview, `--yes` to skip the prompt), then restore the lane.
+preview, `--yes` to skip the prompt), then restore the lane. The VS Code
+installer is skipped if `code` is already installed (it would overwrite
+settings and launch the app); the restore then writes the dotfiles settings and
+installs `VSCode/extensions.txt`.
+
+**Mega / Obsidian:** MegaSync needs a one-time graphical sign-in (MFA) on each
+new machine. The bootstrap installs `megasync-bin`, restores `.obsidian` into
+`~/MEGAsync/zettelkasten`, and opens MegaSync at the end. Sign in and sync the
+Mega folder `zettelkasten` to `~/MEGAsync/zettelkasten`; the vault path is set
+in `scripts/linux/paths.sh`.
 
 Package notes:
 
@@ -120,8 +130,6 @@ Package notes:
 - Leftovers pacman won't clean: keybindings, `~/.config/omarchy/hooks/*.d/`,
   `~/.config/autostart/`, `~/.config/<app>`, `~/.local/share/<app>`.
 - Don't remove system deps (bluez, cups, docker, fcitx5, hyprland, quickshell, …).
-- **Handy after install:** download a model and pick a microphone on first run,
-  and note `handy-bin` ≠ `libhandy` (a GTK system lib — leave it).
 
 ## Applying / validating
 

@@ -14,7 +14,6 @@ cask "megasync"
 cask "audacity"
 cask "obsidian"
 cask "visual-studio-code"
-cask "handy"
 cask "rectangle"
 cask "whatsapp"
 

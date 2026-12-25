@@ -27,6 +27,8 @@ hl.unbind("SUPER + BACKSPACE")   -- window transparency  -> Obsidian delete file
 hl.unbind("SUPER + comma")       -- dismiss notification -> Obsidian toggle left sidebar
 hl.unbind("SUPER + SLASH")       -- monitor scale up     -> VS Code meta+/ (toggle comment)
 hl.unbind("SUPER + ALT + SLASH") -- monitor scale down   -> VS Code meta+/
+hl.unbind("SUPER + I")           -- input method cycle      -> layout switch is CTRL+SPACE
+hl.unbind("SUPER + SHIFT + I")   -- input method cycle back -> layout switch is CTRL+SPACE
 hl.unbind("SUPER + CTRL + L")    -- system lock          -> VS Code ctrl+k ctrl+meta+l
 hl.unbind("SUPER + CTRL + R")    -- set reminder         -> keyd SUPER+R -> Ctrl+R swallows it
 
@@ -49,6 +51,15 @@ o.bind("SUPER + CTRL + SPACE", "Emojis", "omarchy-shell shell toggle omarchy.emo
 -- free for this by disabling VS Code's Trigger Suggest in VSCode/keybindings.json.
 o.bind("CTRL + SPACE", "Switch keyboard layout", "hyprctl switchxkblayout all next")
 
+-- ── Dictation ───────────────────────────────────────────────────────────────
+-- Hold ALT+SPACE to talk instead of Omarchy's default toggle; releasing stops
+-- and Superwhisper pastes into the focused window. Right Alt stays as
+-- Omarchy's built-in hold-to-talk key.
+hl.unbind("ALT + SPACE")
+o.bind_hold("ALT + SPACE",
+  "Start dictation (push-to-talk)", "omarchy-dictation start",
+  "Stop dictation (push-to-talk)", "omarchy-dictation stop")
+
 -- ── Windows (moved SUPER -> ALT) ────────────────────────────────────────────
 hl.unbind("SUPER + F")
 o.bind("ALT + F", "Full screen", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
@@ -68,15 +79,6 @@ hl.unbind("SUPER + SHIFT + code:20")
 o.bind("ALT + SHIFT + code:20", "Shrink window up", hl.dsp.window.resize({ x = 0, y = -100, relative = true }))
 hl.unbind("SUPER + SHIFT + code:21")
 o.bind("ALT + SHIFT + code:21", "Expand window down", hl.dsp.window.resize({ x = 0, y = 100, relative = true }))
-
--- ── Dictation: Handy hold-to-talk ───────────────────────────────────────────
--- Handy's X11 global shortcut can't register under Hyprland, so drive it from
--- the WM: ALT+Q press starts, the first release stops. ALT = the physical Meta
--- key (keyd). All paths go through handy-ptt.sh, whose flag file makes them
--- idempotent and turns a missed release into a press-again stop.
-o.bind("ALT + Q", "Dictation (Handy) hold to talk", "~/.config/hypr/handy-ptt.sh start")
-o.bind("ALT + Q", nil, "~/.config/hypr/handy-ptt.sh stop", { release = true })
-o.bind("ALT + ALT_L", nil, "~/.config/hypr/handy-ptt.sh stop", { release = true, ignore_mods = true })
 
 -- ── Focus & swap (moved SUPER -> ALT) ───────────────────────────────────────
 hl.unbind("SUPER + LEFT")
@@ -104,4 +106,3 @@ hl.unbind("ALT + TAB")
 hl.unbind("ALT + SHIFT + TAB")
 o.bind("ALT + TAB", "Cycle next window", hl.dsp.window.cycle_next())
 o.bind("ALT + SHIFT + TAB", "Previous workspace", hl.dsp.focus({ workspace = "e-1" }))
-

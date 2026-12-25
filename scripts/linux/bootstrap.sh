@@ -62,6 +62,16 @@ else
   SKIP_REMOVALS=1
 fi
 
+# Ask for sudo once up front so root steps (package removal, keyd, orphans)
+# don't stop mid-run to ask again.
+if [ "${DRY_RUN:-0}" != 1 ] && ! sudo -n true 2>/dev/null; then
+  if [ -r /dev/tty ]; then
+    echo
+    echo "🔐 Bootstrap needs sudo for package/keyd changes — asking once."
+    sudo -v < /dev/tty || true
+  fi
+fi
+
 if [ "${SKIP_REMOVALS:-0}" != 1 ]; then
   if [ "$have_omarchy" = 1 ]; then
     run omarchy-webapp-remove-all
@@ -82,16 +92,28 @@ fi
 
 # ---- 2. Install what Omarchy doesn't ship ----------------------------------
 echo
-echo "📦 Installs: handy-bin + google-chrome (AUR), firefox (extra)."
+echo "📦 Installs: google-chrome (AUR), firefox (extra), keyd (extra),"
+echo "   megasync-bin (AUR), visual-studio-code-bin (Omarchy editor installer)."
 if [ "$have_omarchy" = 1 ]; then
-  run omarchy pkg aur add handy-bin google-chrome
-  run omarchy pkg add firefox
+  run omarchy pkg aur add google-chrome megasync-bin
+  run omarchy pkg add firefox keyd
+  # Omarchy's own VS Code installer (the menu's Install → Editor → VS Code):
+  # installs the package, writes ~/.vscode/argv.json (gnome-libsecret) and
+  # launches VS Code once. Skip when already installed; dotfiles restore below
+  # then overwrites its settings/keybindings and installs extensions.txt.
+  if ! command -v code >/dev/null 2>&1; then
+    run omarchy install editor vscode
+  fi
 elif command -v yay >/dev/null 2>&1; then
-  run yay -S --noconfirm handy-bin google-chrome
-  run sudo pacman -S --noconfirm firefox
+  run yay -S --noconfirm --needed google-chrome megasync-bin
+  run sudo pacman -S --noconfirm --needed firefox keyd
+  if ! command -v code >/dev/null 2>&1; then
+    run yay -S --noconfirm --needed visual-studio-code-bin
+  fi
 else
   echo "⚠️  neither 'omarchy' nor 'yay' is available — install manually:"
-  echo "    yay -S handy-bin google-chrome && sudo pacman -S firefox"
+  echo "    yay -S google-chrome megasync-bin visual-studio-code-bin"
+  echo "    sudo pacman -S firefox keyd"
 fi
 
 # ---- 3. Configs ------------------------------------------------------------
@@ -99,12 +121,25 @@ echo
 echo "🔄 Restoring the omarchy lane (repo → live; overwrites the files it manages)…"
 run bash "$REPO_DIR/scripts/dotfiles.sh" restore omarchy
 
+# MegaSync needs a one-time interactive sign-in (and MFA) on every new machine.
+# Open it once so the login / sync wizard is ready after the script finishes.
+if command -v megasync >/dev/null 2>&1 || [ "${DRY_RUN:-0}" = 1 ]; then
+  if [ "${DRY_RUN:-0}" = 1 ]; then
+    echo "   [dry-run] open MegaSync for the one-time sign-in / sync setup"
+  elif [ -n "${WAYLAND_DISPLAY:-}${DISPLAY:-}" ] && ! { command -v pgrep >/dev/null 2>&1 && pgrep -x megasync >/dev/null 2>&1; }; then
+    echo "🚀 Opening MegaSync for the one-time sign-in / sync setup…"
+    setsid megasync >/dev/null 2>&1 &
+  fi
+fi
+
 cat <<'EOF'
 
 ✨ Omarchy bootstrap complete. Manual steps left:
-   1. Handy: launch it once, download a model and pick your microphone.
-   2. keyd: check the [ids] blocks in omarchy/etc/keyd/*.conf match this
+   1. keyd: check the [ids] blocks in omarchy/etc/keyd/*.conf match this
       hardware (sudo keyd monitor), then: hyprctl reload && hyprctl configerrors
+   2. MegaSync: log in once (MFA) and sync your `zettelkasten` Mega folder to
+      ~/MEGAsync/zettelkasten. Obsidian's config is already restored there;
+      open Obsidian after the sync finishes.
 
 The webapp keybindings are already unbound by omarchy/hypr/bindings.lua, which
 the restore above installed — no manual hl.unbind() edits needed.
