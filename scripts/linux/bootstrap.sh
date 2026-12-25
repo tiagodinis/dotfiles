@@ -93,10 +93,13 @@ fi
 # ---- 2. Install what Omarchy doesn't ship ----------------------------------
 echo
 echo "📦 Installs: google-chrome (AUR), firefox (extra), keyd (extra),"
-echo "   megasync-bin (AUR), visual-studio-code-bin (Omarchy editor installer)."
+echo "   bitwarden (extra), megasync-bin (AUR), visual-studio-code-bin (Omarchy editor installer)."
 if [ "$have_omarchy" = 1 ]; then
   run omarchy pkg aur add google-chrome megasync-bin
-  run omarchy pkg add firefox keyd
+  # Bitwarden desktop only — the Omarchy menu's entry also installs
+  # bitwarden-cli, whose nodejs-lts-jod dependency conflicts with nodejs
+  # (required by yt-dlp and playwright-cli).
+  run omarchy pkg add firefox keyd bitwarden
   # Omarchy's own VS Code installer (the menu's Install → Editor → VS Code):
   # installs the package, writes ~/.vscode/argv.json (gnome-libsecret) and
   # launches VS Code once. Skip when already installed; dotfiles restore below
@@ -106,14 +109,14 @@ if [ "$have_omarchy" = 1 ]; then
   fi
 elif command -v yay >/dev/null 2>&1; then
   run yay -S --noconfirm --needed google-chrome megasync-bin
-  run sudo pacman -S --noconfirm --needed firefox keyd
+  run sudo pacman -S --noconfirm --needed firefox keyd bitwarden
   if ! command -v code >/dev/null 2>&1; then
     run yay -S --noconfirm --needed visual-studio-code-bin
   fi
 else
   echo "⚠️  neither 'omarchy' nor 'yay' is available — install manually:"
   echo "    yay -S google-chrome megasync-bin visual-studio-code-bin"
-  echo "    sudo pacman -S firefox keyd"
+  echo "    sudo pacman -S firefox keyd bitwarden"
 fi
 
 # ---- 3. Configs ------------------------------------------------------------

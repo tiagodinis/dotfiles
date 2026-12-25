@@ -87,6 +87,7 @@ Everything below is *explicitly installed*, so it's safe to drop. Base set:
 |---|---|---|
 | Google Chrome | `google-chrome` | AUR |
 | Firefox | `firefox` | extra |
+| Bitwarden (desktop only) | `bitwarden` | extra |
 | keyd | `keyd` | extra |
 | MegaSync | `megasync-bin` | AUR |
 | VS Code | `visual-studio-code-bin` | Omarchy repo (`omarchy install editor vscode`) |
@@ -101,9 +102,14 @@ rm -rf ~/.config/xournalpp
 
 # Install
 omarchy pkg aur add google-chrome megasync-bin
-omarchy pkg add firefox keyd
+omarchy pkg add firefox keyd bitwarden
 omarchy install editor vscode   # VS Code + ~/.vscode/argv.json; run before restore
 ```
+
+> **Bitwarden:** install only `bitwarden` (the desktop app), *not*
+> `bitwarden-cli`. The CLI depends on `nodejs-lts-jod`, which conflicts with
+> `nodejs` (needed by `yt-dlp` and `playwright-cli`). The Omarchy menu's
+> Bitwarden entry installs both, so use this command instead of the menu.
 
 `bootstrap.sh` / `scripts/linux/bootstrap.sh` run all of this (`--dry-run` to
 preview, `--yes` to skip the prompt), then restore the lane. The VS Code
