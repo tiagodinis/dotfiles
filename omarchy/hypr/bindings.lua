@@ -52,11 +52,13 @@ o.bind("SUPER + CTRL + SPACE", "Emojis", "omarchy-shell shell toggle omarchy.emo
 o.bind("CTRL + SPACE", "Switch keyboard layout", "hyprctl switchxkblayout all next")
 
 -- ── Dictation ───────────────────────────────────────────────────────────────
--- Hold ALT+SPACE to talk instead of Omarchy's default toggle; releasing stops
--- and Superwhisper pastes into the focused window. Right Alt stays as
--- Omarchy's built-in hold-to-talk key.
+-- Hold SUPER+Q to talk; releasing stops and Superwhisper pastes into the
+-- focused window. Drop Omarchy's ALT+SPACE dictation toggle and take SUPER+Q
+-- from close window (ALT+W still closes). Right Alt stays as Omarchy's
+-- built-in hold-to-talk key.
 hl.unbind("ALT + SPACE")
-o.bind_hold("ALT + SPACE",
+hl.unbind("SUPER + Q")
+o.bind_hold("SUPER + Q",
   "Start dictation (push-to-talk)", "omarchy-dictation start",
   "Stop dictation (push-to-talk)", "omarchy-dictation stop")
 

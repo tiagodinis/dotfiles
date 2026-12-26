@@ -65,9 +65,10 @@ Rules — binds live in `bindings.lua`, physical remaps in the keyd confs:
   are off so Alt reaches the WM/editor.
 - **Obsidian can't persist SUPER** → `mod-as-super` replays the `Mod` command; a
   combo only works via SUPER if `hotkeys.json` has a `Mod` row.
-- **Dictation is hold-to-talk on `ALT+SPACE`** — `bindings.lua` replaces Omarchy's
-  toggle with press-to-start / release-to-stop; releasing pastes into the focused
-  window. Right Alt remains Omarchy's built-in hold key.
+- **Dictation is hold-to-talk on `SUPER+Q`** — `bindings.lua` replaces Omarchy's
+  `ALT+SPACE` toggle with press-to-start / release-to-stop; releasing pastes
+  into the focused window. Right Alt remains Omarchy's built-in hold key, and
+  `ALT+W` still closes windows.
 - **Workspaces are global, not per-monitor blocks** — `hypr/workspaces.lua`
   replaces `default.hypr.monitor-workspaces`: docked, 1-4 live on the biggest
   external monitor and 5-8 on the laptop panel; laptop alone, 1-8 stay on it.
