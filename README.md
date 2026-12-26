@@ -71,7 +71,7 @@ from the platform, then hands off to `scripts/<mac|linux>/bootstrap.sh`:
   Chrome cache fix → nvm + LTS Node → `restore mac`.
 - **linux** → the Omarchy lane from [`omarchy/README.md`](./omarchy/README.md):
   drops the unwanted defaults and Voxtype (after a prompt), installs
-  `google-chrome`, `firefox`, `keyd`, `bitwarden`, `megasync-bin`, `fuse2`, and VS Code via Omarchy's
+  `google-chrome`, `firefox`, `github-cli`, `keyd`, `bitwarden`, `megasync-bin`, `fuse2`, and VS Code via Omarchy's
   editor installer, downloads the latest Pine AppImage with its `.desktop`
   launcher, prunes orphaned deps → `restore omarchy`. MegaSync opens
   once at the end for the unavoidable one-time Mega sign-in (MFA) and sync

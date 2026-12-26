@@ -87,6 +87,7 @@ Everything below is *explicitly installed*, so it's safe to drop. Base set:
 |---|---|---|
 | Google Chrome | `google-chrome` | AUR |
 | Firefox | `firefox` | extra |
+| GitHub CLI | `github-cli` | extra |
 | Bitwarden (desktop only) | `bitwarden` | extra |
 | keyd | `keyd` | extra |
 | MegaSync | `megasync-bin` | AUR |
@@ -103,7 +104,7 @@ rm -rf ~/.config/xournalpp
 
 # Install
 omarchy pkg aur add google-chrome megasync-bin
-omarchy pkg add firefox keyd bitwarden fuse2
+omarchy pkg add firefox github-cli keyd bitwarden fuse2
 omarchy install editor vscode   # VS Code + ~/.vscode/argv.json; run before restore
 bash scripts/linux/install-pine.sh   # latest Pine AppImage + .desktop launcher
 ```
