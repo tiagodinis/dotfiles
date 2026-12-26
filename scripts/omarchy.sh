@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Omarchy (Linux/Arch + Hyprland) lane — per-target save/restore for:
-#   hypr    ~/.config/hypr/{hyprland,envs,bindings,input,monitors}.lua
+#   hypr    ~/.config/hypr/{hyprland,envs,bindings,input,monitors,workspaces}.lua
 #   fcitx5  ~/.config/fcitx5/conf/quickphrase.conf
 #   keyd    /etc/keyd/{default,magic}.conf (restore needs sudo)
-#   shell   ~/.config/omarchy/{shell.json,plugins,bin} — bar layout, user plugins, bin wrappers
+#   shell   ~/.config/omarchy/{shell.json,plugins,bin,fonts} — bar layout, user plugins, bin wrappers, screensaver font
 #   voxtype prune-only: remove the unwanted Voxtype dictation leftovers
 # Prune removes unwanted stock/optional software — see omarchy/README.md.
 # A full restore also prunes it.
@@ -39,7 +39,7 @@ ensure_sudo() {
 # ---- save ------------------------------------------------------------------
 save_hypr() {
   mkdir -p "$REPO_DIR/omarchy/hypr"
-  for f in hyprland.lua envs.lua bindings.lua input.lua monitors.lua; do
+  for f in hyprland.lua envs.lua bindings.lua input.lua monitors.lua workspaces.lua; do
     if [ -f "$HYPR_SRC/$f" ]; then
       cp "$HYPR_SRC/$f" "$REPO_DIR/omarchy/hypr/$f"
     fi
@@ -60,6 +60,11 @@ save_shell() {
   if [ -d "$SHELL_SRC/bin" ]; then
     rm -rf "$REPO_DIR/omarchy/shell/bin"
     cp -r "$SHELL_SRC/bin" "$REPO_DIR/omarchy/shell/bin"
+  fi
+  # Screensaver patched JetBrains Mono font (+ OFL notices) swapped in by the wrapper.
+  if [ -d "$SHELL_SRC/fonts" ]; then
+    rm -rf "$REPO_DIR/omarchy/shell/fonts"
+    cp -r "$SHELL_SRC/fonts" "$REPO_DIR/omarchy/shell/fonts"
   fi
 }
 
@@ -107,7 +112,7 @@ remove_voxtype() {
 # ---- restore ---------------------------------------------------------------
 restore_hypr() {
   mkdir -p "$HYPR_SRC"
-  for f in hyprland.lua envs.lua bindings.lua input.lua monitors.lua; do
+  for f in hyprland.lua envs.lua bindings.lua input.lua monitors.lua workspaces.lua; do
     if [ -f "$REPO_DIR/omarchy/hypr/$f" ]; then
       cp "$REPO_DIR/omarchy/hypr/$f" "$HYPR_SRC/$f"
     fi
@@ -130,6 +135,10 @@ restore_shell() {
     rm -rf "$SHELL_SRC/bin"
     cp -r "$REPO_DIR/omarchy/shell/bin" "$SHELL_SRC/bin"
     chmod +x "$SHELL_SRC"/bin/* 2>/dev/null || true
+  fi
+  if [ -d "$REPO_DIR/omarchy/shell/fonts" ]; then
+    rm -rf "$SHELL_SRC/fonts"
+    cp -r "$REPO_DIR/omarchy/shell/fonts" "$SHELL_SRC/fonts"
   fi
   if command -v omarchy >/dev/null 2>&1; then
     omarchy restart shell >/dev/null 2>&1 || true

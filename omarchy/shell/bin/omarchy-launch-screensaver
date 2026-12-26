@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# Pin the Omarchy screensaver to the matrix effect, with a font that has the
+# half-width katakana the effect draws.
+#
+# The screensaver (Rust + Wayland + ttfx) renders effects itself and picks a
+# random one unless --effect is passed, so the old ttfx wrapper no longer
+# reaches it. This shadows omarchy-launch-screensaver on PATH (see
+# hypr/envs.lua) and adds --effect matrix to every launch.
+#
+# omarchy-screensaver 1.3.1 loads only JetBrains Mono Nerd Font, which has no
+# U+FF66-FF9C half-width katakana (upstream #7 / #20), so matrix rain falls
+# back to .notdef boxes. Run it under bubblewrap with that same font patched to
+# carry the missing half-width katakana glyphs from Noto Sans JP (Latin, digits,
+# symbols and metrics untouched), bind-mounted over the font path it hardcodes;
+# nothing outside the screensaver process sees the swap.
+set -euo pipefail
+
+real=/usr/share/omarchy/bin/omarchy-launch-screensaver
+font="${XDG_CONFIG_HOME:-$HOME/.config}/omarchy/fonts/JetBrainsMonoNerdFont-Matrix.ttf"
+system_font=/usr/share/fonts/TTF/JetBrainsMonoNerdFont-Regular.ttf
+args=()
+have_effect=0
+
+for arg in "$@"; do
+  case "$arg" in
+    -h|--help)
+      exec "$real" "$@"
+      ;;
+    --effect|--effect=*)
+      have_effect=1
+      args+=("$arg")
+      ;;
+    -R|--random-effect)
+      # Matrix only: ignore explicit random-effect requests.
+      ;;
+    *)
+      args+=("$arg")
+      ;;
+  esac
+done
+
+if [ "$have_effect" -eq 0 ]; then
+  args+=(--effect matrix)
+fi
+
+if command -v bwrap >/dev/null 2>&1 && [ -f "$font" ] && [ -f "$system_font" ]; then
+  exec bwrap --die-with-parent --dev-bind / / \
+    --bind "$font" "$system_font" \
+    "$real" "${args[@]}"
+fi
+
+exec "$real" "${args[@]}"

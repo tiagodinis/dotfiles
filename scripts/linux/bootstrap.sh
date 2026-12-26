@@ -93,14 +93,14 @@ fi
 # ---- 2. Install what Omarchy doesn't ship ----------------------------------
 echo
 echo "📦 Installs: google-chrome (AUR), firefox (extra), github-cli (extra),"
-echo "   keyd (extra), bitwarden (extra), fuse2 (extra), megasync-bin (AUR),"
+echo "   keyd (extra), bubblewrap (extra), bitwarden (extra), fuse2 (extra), megasync-bin (AUR),"
 echo "   visual-studio-code-bin (Omarchy editor installer)."
 if [ "$have_omarchy" = 1 ]; then
   run omarchy pkg aur add google-chrome megasync-bin
   # Bitwarden desktop only — the Omarchy menu's entry also installs
   # bitwarden-cli, whose nodejs-lts-jod dependency conflicts with nodejs
   # (required by yt-dlp and playwright-cli). fuse2 runs the Pine AppImage.
-  run omarchy pkg add firefox github-cli keyd bitwarden fuse2
+  run omarchy pkg add firefox github-cli keyd bubblewrap bitwarden fuse2
   # Omarchy's own VS Code installer (the menu's Install → Editor → VS Code):
   # installs the package, writes ~/.vscode/argv.json (gnome-libsecret) and
   # launches VS Code once. Skip when already installed; dotfiles restore below
@@ -110,14 +110,14 @@ if [ "$have_omarchy" = 1 ]; then
   fi
 elif command -v yay >/dev/null 2>&1; then
   run yay -S --noconfirm --needed google-chrome megasync-bin
-  run sudo pacman -S --noconfirm --needed firefox github-cli keyd bitwarden fuse2
+  run sudo pacman -S --noconfirm --needed firefox github-cli keyd bubblewrap bitwarden fuse2
   if ! command -v code >/dev/null 2>&1; then
     run yay -S --noconfirm --needed visual-studio-code-bin
   fi
 else
   echo "⚠️  neither 'omarchy' nor 'yay' is available — install manually:"
   echo "    yay -S google-chrome megasync-bin visual-studio-code-bin"
-  echo "    sudo pacman -S firefox github-cli keyd bitwarden fuse2"
+  echo "    sudo pacman -S firefox github-cli keyd bubblewrap bitwarden fuse2"
 fi
 
 # ---- 3. Pine desktop app ---------------------------------------------------

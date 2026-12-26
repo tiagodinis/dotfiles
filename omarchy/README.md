@@ -13,11 +13,13 @@ omarchy/
 │   ├── envs.lua       # session PATH override (prepends ~/.config/omarchy/bin)
 │   ├── bindings.lua   # keybindings (unbind defaults, ALT scheme)
 │   ├── input.lua      # pointer/touchpad (keyboard mapping is keyd's job)
-│   └── monitors.lua   # eDP-1 + HDMI-A-1 layout and workspace rules
+│   ├── monitors.lua   # monitor mode/position/scale
+│   └── workspaces.lua # global workspaces: docked 1-4 external / 5-8 laptop, alone 1-8
 ├── shell/             # → ~/.config/omarchy
-│   ├── shell.json     # bar layout, idle/lock, clock format
+│   ├── shell.json     # bar layout, dock (off), idle/lock, clock format
 │   ├── plugins/       # user-cloned shell widgets (workspaces, keyboard-layout)
-│   └── bin/           # user bin wrappers on PATH (ttfx pins the screensaver effect)
+│   ├── bin/           # user bin wrappers on PATH (omarchy-launch-screensaver/ttfx pin matrix)
+│   └── fonts/         # JetBrains Mono + Noto Sans JP katakana glyphs (+ OFL) — matrix screensaver
 ├── fcitx5/conf/       # quickphrase.conf — Quick Phrase trigger disabled
 └── etc/keyd/          # default.conf (Dell keyboard) + magic.conf (Magic Keyboard)
 ```
@@ -26,8 +28,8 @@ omarchy/
 
 - `npm run save omarchy` / `npm run restore omarchy` — repo ↔ live.
 - One target: `npm run restore omarchy hypr` (`hypr`, `shell`, `fcitx5`, `keyd`).
-  `hypr` also reloads Hyprland; `shell` copies the bar config + user plugins and
-  restarts the shell; `keyd` needs sudo.
+  `hypr` also reloads Hyprland; `shell` copies the bar config, user plugins,
+  wrappers and screensaver font, then restarts the shell; `keyd` needs sudo.
 - Prune (drops unwanted software) is not a command — `scripts/linux/bootstrap.sh`
   runs it after a prompt, and a full restore also removes Voxtype.
 
@@ -59,8 +61,34 @@ Rules — binds live in `bindings.lua`, physical remaps in the keyd confs:
 - **Dictation is hold-to-talk on `ALT+SPACE`** — `bindings.lua` replaces Omarchy's
   toggle with press-to-start / release-to-stop; releasing pastes into the focused
   window. Right Alt remains Omarchy's built-in hold key.
+- **Workspaces are global, not per-monitor blocks** — `hypr/workspaces.lua`
+  replaces `default.hypr.monitor-workspaces`: docked, 1-4 live on the biggest
+  external monitor and 5-8 on the laptop panel; laptop alone, 1-8 stay on it.
+  Monitors are matched by role (eDP/LVDS/DSI vs anything else), so swapping
+  external monitors or ports keeps the same mapping.
 
 Gotchas:
+
+- **keyd yields mac-style chords (`SUPER+Z` → `Ctrl+Z`, `SUPER+W` → `Ctrl+W`)** —
+  if undo/close-tab stops working, or Super/Alt look back to Windows order, check
+  `systemctl status keyd` / `ps -o pcpu -C keyd`. keyd 2.6.0 crashes with
+  `write: No such device` and can spin at 100% CPU when the Magic Keyboard
+  reconnects (`rvaiya/keyd#1317`): `magic.conf` therefore lists only the
+  keyboard-interface ID `05ac:029f:80eee9ec`, never the sibling 69c6413c
+  interface. A spinning keyd grabs the Magic Keyboard and starves the internal
+  one, so neither works; restore with `sudo systemctl restart keyd`.
+- **Matrix-only screensaver is the `omarchy-launch-screensaver` wrapper in
+  `shell/bin`** — the new Rust screensaver doesn't call `ttfx` anymore, so it
+  injects `--effect matrix`; the `ttfx` wrapper only affects manual `ttfx` runs.
+  omarchy-screensaver 1.3.1 also hardcodes one font (JetBrains Mono Nerd Font,
+  which lacks half-width katakana/kanji), so its matrix rain drew `.notdef`
+  boxes; `shell/fonts/JetBrainsMonoNerdFont-Matrix.ttf` is that same font with
+  the missing half-width katakana glyphs from Noto Sans JP (wght 600) merged in
+  — original Latin/digits/metrics untouched — and the wrapper runs the launcher
+  under `bwrap` with it bind-mounted over
+  `/usr/share/fonts/TTF/JetBrainsMonoNerdFont-Regular.ttf` (the first path the
+  binary tries). Needs `bubblewrap`; without bwrap/font it falls back to stock.
+  Upstream: omacom/omarchy-screensaver#7.
 
 - A mod-only release bind that needs the mod never fires — use
   `ignore_mods = true`, or hook a non-mod key release.
@@ -90,6 +118,7 @@ Everything below is *explicitly installed*, so it's safe to drop. Base set:
 | GitHub CLI | `github-cli` | extra |
 | Bitwarden (desktop only) | `bitwarden` | extra |
 | keyd | `keyd` | extra |
+| Bubblewrap | `bubblewrap` | extra (screensaver font isolation) |
 | MegaSync | `megasync-bin` | AUR |
 | Pine | `fuse2` + AppImage | extra + GitHub release (`scripts/linux/install-pine.sh`) |
 | VS Code | `visual-studio-code-bin` | Omarchy repo (`omarchy install editor vscode`) |
@@ -104,7 +133,7 @@ rm -rf ~/.config/xournalpp
 
 # Install
 omarchy pkg aur add google-chrome megasync-bin
-omarchy pkg add firefox github-cli keyd bitwarden fuse2
+omarchy pkg add firefox github-cli keyd bubblewrap bitwarden fuse2
 omarchy install editor vscode   # VS Code + ~/.vscode/argv.json; run before restore
 bash scripts/linux/install-pine.sh   # latest Pine AppImage + .desktop launcher
 ```
