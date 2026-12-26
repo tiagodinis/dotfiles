@@ -33,5 +33,7 @@ x-scheme-handler/about=google-chrome.desktop
 x-scheme-handler/unknown=google-chrome.desktop
 x-scheme-handler/superwhisper=superwhisper-url.desktop
 x-scheme-handler/pine=pine-desktop.desktop
+text/markdown=omarchy-launch-editor.desktop
+text/x-markdown=omarchy-launch-editor.desktop
 
 [Added Associations]
