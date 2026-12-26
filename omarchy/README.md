@@ -120,7 +120,7 @@ Everything below is *explicitly installed*, so it's safe to drop. Base set:
 | keyd | `keyd` | extra |
 | Bubblewrap | `bubblewrap` | extra (screensaver font isolation) |
 | MegaSync | `megasync-bin` | AUR |
-| Pine | `fuse2` + AppImage | extra + GitHub release (`scripts/linux/install-pine.sh`) |
+| Pine | AppImage (uses `fuse3`) | GitHub release (`scripts/linux/install-pine.sh`) |
 | VS Code | `visual-studio-code-bin` | Omarchy repo (`omarchy install editor vscode`) |
 
 ```bash
@@ -133,7 +133,7 @@ rm -rf ~/.config/xournalpp
 
 # Install
 omarchy pkg aur add google-chrome megasync-bin
-omarchy pkg add firefox github-cli keyd bubblewrap bitwarden fuse2
+omarchy pkg add firefox github-cli keyd bubblewrap bitwarden
 omarchy install editor vscode   # VS Code + ~/.vscode/argv.json; run before restore
 bash scripts/linux/install-pine.sh   # latest Pine AppImage + .desktop launcher
 ```
@@ -147,8 +147,9 @@ bash scripts/linux/install-pine.sh   # latest Pine AppImage + .desktop launcher
 > latest GitHub release, downloads `Pine-<version>-<arch>.AppImage` into
 > `~/.local/share/pine/Pine.AppImage`, verifies its SHA-256, extracts its icon
 > into `~/.local/share/icons/hicolor`, and writes
-> `~/.local/share/applications/pine.desktop`. `fuse2` runs the AppImage;
-> re-run the script to update without touching `~/.pine`.
+> `~/.local/share/applications/pine.desktop`. It runs on the existing `fuse3`
+> mount helper (`fusermount3`); re-run the script to update without touching
+> `~/.pine`.
 
 `bootstrap.sh` / `scripts/linux/bootstrap.sh` run all of this (`--dry-run` to
 preview, `--yes` to skip the prompt), then restore the lane. The VS Code

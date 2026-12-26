@@ -2,8 +2,8 @@
 # Install or update the Pine desktop app from its latest GitHub Release
 # AppImage. Installs the AppImage under ~/.local/share/pine, its icon under
 # ~/.local/share/icons/hicolor, and a launcher at
-# ~/.local/share/applications/pine.desktop. Needs fuse2 to run the AppImage
-# (scripts/linux/bootstrap.sh installs it).
+# ~/.local/share/applications/pine.desktop. Uses the system FUSE mount
+# helper (fuse3/fusermount3 on Omarchy; fuse2 also works).
 #
 # Usage: bash scripts/linux/install-pine.sh [--dry-run]
 set -euo pipefail
@@ -37,9 +37,9 @@ case "$(uname -m)" in
   *) echo "❌ Unsupported architecture: $(uname -m)" >&2; exit 1 ;;
 esac
 
-if ! command -v pacman >/dev/null 2>&1 || ! pacman -Qq fuse2 >/dev/null 2>&1; then
-  echo "⚠️  fuse2 is not installed — the Pine AppImage needs it to run."
-  echo "    sudo pacman -S --needed fuse2"
+if ! command -v fusermount3 >/dev/null 2>&1 && ! command -v fusermount >/dev/null 2>&1; then
+  echo "⚠️  no FUSE mount helper found — the Pine AppImage needs fuse3 or fuse2 to run."
+  echo "    sudo pacman -S --needed fuse3"
 fi
 
 if [ "${DRY_RUN:-0}" = 1 ]; then
