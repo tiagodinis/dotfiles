@@ -4,8 +4,8 @@ local scale = 1
 
 hl.env("GDK_SCALE", tostring(scale))
 hl.monitor({ output = "HDMI-A-1", mode = "1920x1080@60", position = "0x0", scale = scale })
--- Custom ICC lifts shadows on the internal panel to better match the external
--- monitor: gamma 2.30, lift 0.030, 6500K, neutral tint.
+-- Custom ICC for the internal panel to better match the external monitor:
+-- gamma 3.00, lift 0.050, gain 1.000, 6500K, neutral tint.
 hl.monitor({
   output = "eDP-1",
   mode = "preferred",
