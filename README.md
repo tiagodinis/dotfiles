@@ -34,7 +34,8 @@ bash scripts/dotfiles.sh list    # the target registry
 - `bootstrap.sh` — fresh-machine entry point: clones the repo, picks the platform,
   then runs `scripts/<mac|linux>/bootstrap.sh`
 - `scripts/mac/bootstrap.sh` — macOS lane setup (Homebrew, Brewfile, nvm, then restore)
-- `scripts/linux/bootstrap.sh` — Omarchy lane setup (package delta, then restore)
+- `scripts/linux/bootstrap.sh` — Omarchy lane setup (package delta, Pine AppImage, then restore)
+- `scripts/linux/install-pine.sh` — latest Pine AppImage from GitHub Releases + icon and `.desktop`
 - `scripts/dotfiles.sh` — dispatcher (lanes, targets, ordering)
 - `scripts/lib.sh` — shared apps (VS Code, Obsidian, Copilot) + per-OS paths
 - `scripts/mac.sh` — mac lane targets
@@ -70,8 +71,9 @@ from the platform, then hands off to `scripts/<mac|linux>/bootstrap.sh`:
   Chrome cache fix → nvm + LTS Node → `restore mac`.
 - **linux** → the Omarchy lane from [`omarchy/README.md`](./omarchy/README.md):
   drops the unwanted defaults and Voxtype (after a prompt), installs
-  `google-chrome`, `firefox`, `keyd`, `bitwarden`, `megasync-bin`, and VS Code via Omarchy's
-  editor installer, prunes orphaned deps → `restore omarchy`. MegaSync opens
+  `google-chrome`, `firefox`, `keyd`, `bitwarden`, `megasync-bin`, `fuse2`, and VS Code via Omarchy's
+  editor installer, downloads the latest Pine AppImage with its `.desktop`
+  launcher, prunes orphaned deps → `restore omarchy`. MegaSync opens
   once at the end for the unavoidable one-time Mega sign-in (MFA) and sync
   setup; Obsidian is preconfigured to use `~/MEGAsync/zettelkasten`.
 

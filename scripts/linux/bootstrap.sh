@@ -93,13 +93,14 @@ fi
 # ---- 2. Install what Omarchy doesn't ship ----------------------------------
 echo
 echo "📦 Installs: google-chrome (AUR), firefox (extra), keyd (extra),"
-echo "   bitwarden (extra), megasync-bin (AUR), visual-studio-code-bin (Omarchy editor installer)."
+echo "   bitwarden (extra), fuse2 (extra), megasync-bin (AUR),"
+echo "   visual-studio-code-bin (Omarchy editor installer)."
 if [ "$have_omarchy" = 1 ]; then
   run omarchy pkg aur add google-chrome megasync-bin
   # Bitwarden desktop only — the Omarchy menu's entry also installs
   # bitwarden-cli, whose nodejs-lts-jod dependency conflicts with nodejs
-  # (required by yt-dlp and playwright-cli).
-  run omarchy pkg add firefox keyd bitwarden
+  # (required by yt-dlp and playwright-cli). fuse2 runs the Pine AppImage.
+  run omarchy pkg add firefox keyd bitwarden fuse2
   # Omarchy's own VS Code installer (the menu's Install → Editor → VS Code):
   # installs the package, writes ~/.vscode/argv.json (gnome-libsecret) and
   # launches VS Code once. Skip when already installed; dotfiles restore below
@@ -109,17 +110,26 @@ if [ "$have_omarchy" = 1 ]; then
   fi
 elif command -v yay >/dev/null 2>&1; then
   run yay -S --noconfirm --needed google-chrome megasync-bin
-  run sudo pacman -S --noconfirm --needed firefox keyd bitwarden
+  run sudo pacman -S --noconfirm --needed firefox keyd bitwarden fuse2
   if ! command -v code >/dev/null 2>&1; then
     run yay -S --noconfirm --needed visual-studio-code-bin
   fi
 else
   echo "⚠️  neither 'omarchy' nor 'yay' is available — install manually:"
   echo "    yay -S google-chrome megasync-bin visual-studio-code-bin"
-  echo "    sudo pacman -S firefox keyd bitwarden"
+  echo "    sudo pacman -S firefox keyd bitwarden fuse2"
 fi
 
-# ---- 3. Configs ------------------------------------------------------------
+# ---- 3. Pine desktop app ---------------------------------------------------
+echo
+echo "🌲 Pine: latest GitHub Release AppImage + desktop launcher."
+if [ "${DRY_RUN:-0}" = 1 ]; then
+  bash "$REPO_DIR/scripts/linux/install-pine.sh" --dry-run
+else
+  bash "$REPO_DIR/scripts/linux/install-pine.sh"
+fi
+
+# ---- 4. Configs ------------------------------------------------------------
 echo
 echo "🔄 Restoring the omarchy lane (repo → live; overwrites the files it manages)…"
 run bash "$REPO_DIR/scripts/dotfiles.sh" restore omarchy
@@ -143,6 +153,8 @@ cat <<'EOF'
    2. MegaSync: log in once (MFA) and sync your `zettelkasten` Mega folder to
       ~/MEGAsync/zettelkasten. Obsidian's config is already restored there;
       open Obsidian after the sync finishes.
+   3. Pine: launch it from the app menu and finish the first-run onboarding
+      (model login/setup; it runs `pine init` and downloads its browser).
 
 The webapp keybindings are already unbound by omarchy/hypr/bindings.lua, which
 the restore above installed — no manual hl.unbind() edits needed.
