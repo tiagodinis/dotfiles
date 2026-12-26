@@ -135,6 +135,48 @@ echo
 echo "🔄 Restoring the omarchy lane (repo → live; overwrites the files it manages)…"
 run bash "$REPO_DIR/scripts/dotfiles.sh" restore omarchy
 
+# ---- 5. Post-restore validation --------------------------------------------
+# Read-only checks; warnings only so a headless run doesn't fail the bootstrap.
+echo
+echo "🔎 Validating restored keyd + Hyprland configs…"
+if [ "${DRY_RUN:-0}" = 1 ]; then
+  echo "   [dry-run] keyd check"
+  echo "   [dry-run] systemctl is-active keyd"
+  echo "   [dry-run] hyprctl configerrors"
+else
+  if command -v keyd >/dev/null 2>&1; then
+    if keyd_output="$(keyd check 2>&1)"; then
+      echo "   ✅ keyd config: OK"
+    else
+      echo "   ⚠️  keyd config check failed:" >&2
+      printf '%s\n' "$keyd_output" >&2
+    fi
+    if systemctl is-active --quiet keyd; then
+      echo "   ✅ keyd service: active"
+    else
+      echo "   ⚠️  keyd service is not active — check: systemctl status keyd" >&2
+    fi
+  else
+    echo "   ⚠️  keyd is not installed — keyboard remaps are inactive." >&2
+  fi
+
+  if command -v hyprctl >/dev/null 2>&1; then
+    if hypr_output="$(hyprctl configerrors 2>&1)"; then
+      if [ -n "$hypr_output" ]; then
+        echo "   ⚠️  Hyprland config errors:" >&2
+        printf '%s\n' "$hypr_output" >&2
+      else
+        echo "   ✅ Hyprland config: OK"
+      fi
+    else
+      echo "   ⚠️  Could not query Hyprland config errors (is Hyprland running?):" >&2
+      printf '%s\n' "$hypr_output" >&2
+    fi
+  else
+    echo "   ⚠️  hyprctl not found — skipped Hyprland configerrors." >&2
+  fi
+fi
+
 # MegaSync needs a one-time interactive sign-in (and MFA) on every new machine.
 # Open it once so the login / sync wizard is ready after the script finishes.
 if command -v megasync >/dev/null 2>&1 || [ "${DRY_RUN:-0}" = 1 ]; then
@@ -150,7 +192,8 @@ cat <<'EOF'
 
 ✨ Omarchy bootstrap complete. Manual steps left:
    1. keyd: check the [ids] blocks in omarchy/etc/keyd/*.conf match this
-      hardware (sudo keyd monitor), then: hyprctl reload && hyprctl configerrors
+      hardware (sudo keyd monitor); the bootstrap already checked config
+      syntax, the keyd service, and Hyprland config errors.
    2. MegaSync: log in once (MFA) and sync your `zettelkasten` Mega folder to
       ~/MEGAsync/zettelkasten. Obsidian's config is already restored there;
       open Obsidian after the sync finishes.

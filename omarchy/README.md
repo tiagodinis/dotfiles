@@ -186,5 +186,9 @@ npm run restore omarchy    # live <- repo (sudo for /etc/keyd)
 
 - **Hyprland**: `hyprctl reload` + `hyprctl configerrors` (restore already reloads).
 - **keyd**: `keyd check <file>`, then `sudo systemctl restart keyd`.
+- **Bootstrap validation**: `scripts/linux/bootstrap.sh` ends with read-only
+  checks — `keyd check`, `systemctl is-active keyd`, and
+  `hyprctl configerrors` (warnings only). Hardware `[ids]` matching still
+  needs `sudo keyd monitor` + a keypress.
 - **Obsidian**: copy changed files into the live vault, then restart the app so
   `mod-as-super` reloads.
