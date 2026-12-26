@@ -49,6 +49,10 @@ save_hypr() {
       cp "$HYPR_SRC/$f" "$REPO_DIR/omarchy/hypr/$f"
     fi
   done
+  if [ -d "$HYPR_SRC/icc" ]; then
+    rm -rf "$REPO_DIR/omarchy/hypr/icc"
+    cp -r "$HYPR_SRC/icc" "$REPO_DIR/omarchy/hypr/icc"
+  fi
 }
 
 save_shell() {
@@ -139,6 +143,10 @@ restore_hypr() {
       cp "$REPO_DIR/omarchy/hypr/$f" "$HYPR_SRC/$f"
     fi
   done
+  if [ -d "$REPO_DIR/omarchy/hypr/icc" ]; then
+    mkdir -p "$HYPR_SRC/icc"
+    cp -r "$REPO_DIR/omarchy/hypr/icc/." "$HYPR_SRC/icc/"
+  fi
   if command -v hyprctl >/dev/null 2>&1; then
     hyprctl reload >/dev/null 2>&1 || true
   fi

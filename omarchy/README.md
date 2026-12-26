@@ -13,7 +13,8 @@ omarchy/
 │   ├── envs.lua       # session PATH override (prepends ~/.config/omarchy/bin)
 │   ├── bindings.lua   # keybindings (unbind defaults, ALT scheme)
 │   ├── input.lua      # pointer/touchpad (keyboard mapping is keyd's job)
-│   ├── monitors.lua   # monitor mode/position/scale
+│   ├── monitors.lua   # monitor mode/position/scale + internal panel ICC
+│   ├── icc/           # custom display ICC profiles (latitude-5420-edp1.icc)
 │   └── workspaces.lua # global workspaces: docked 1-4 external / 5-8 laptop, alone 1-8
 ├── shell/             # → ~/.config/omarchy
 │   ├── shell.json     # bar layout, dock (off), idle/lock, clock format
