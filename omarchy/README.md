@@ -21,6 +21,9 @@ omarchy/
 │   ├── bin/           # user bin wrappers on PATH (omarchy-launch-screensaver/ttfx pin matrix)
 │   ├── fonts/         # JetBrains Mono + Noto Sans JP katakana glyphs (+ OFL) — matrix screensaver
 │   └── defaults/agent # default coding agent — ALT+C (`omarchy-agent`) launches opencode
+├── defaults/          # → ~/.config/mimeapps.list + ~/.local/state/omarchy/defaults/editor
+│   ├── mimeapps.list  # MIME defaults — text/code → omarchy-launch-editor (VS Code)
+│   └── editor         # default editor — `code`, chosen with `omarchy default editor code`
 ├── fcitx5/conf/       # quickphrase.conf — Quick Phrase trigger disabled
 └── etc/keyd/          # default.conf (Dell keyboard) + magic.conf (Magic Keyboard)
 ```
@@ -28,9 +31,11 @@ omarchy/
 ## Usage
 
 - `npm run save omarchy` / `npm run restore omarchy` — repo ↔ live.
-- One target: `npm run restore omarchy hypr` (`hypr`, `shell`, `fcitx5`, `keyd`).
-  `hypr` also reloads Hyprland; `shell` copies the bar config, user plugins,
-  wrappers and screensaver font, then restarts the shell; `keyd` needs sudo.
+- One target: `npm run restore omarchy hypr` (`hypr`, `shell`, `fcitx5`, `keyd`,
+  `defaults`). `hypr` also reloads Hyprland; `shell` copies the bar config, user
+  plugins, wrappers and screensaver font, then restarts the shell; `keyd` needs
+  sudo; `defaults` restores `~/.config/mimeapps.list` and the default editor
+  (`code`, so txt/code files open in VS Code).
 - Prune (drops unwanted software) is not a command — `scripts/linux/bootstrap.sh`
   runs it after a prompt, and a full restore also removes Voxtype.
 

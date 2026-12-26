@@ -17,7 +17,7 @@
 # part of the Omarchy bootstrap, see scripts/linux/bootstrap.sh.
 #
 # mac lane:      brew git zsh iterm rectangle macos vscode obsidian copilot
-# omarchy lane:  git zsh vscode obsidian copilot hypr shell fcitx5 keyd
+# omarchy lane:  git zsh vscode obsidian copilot hypr shell fcitx5 keyd defaults
 # (vscode/obsidian/copilot are shared, so they appear in both lanes.)
 set -euo pipefail
 
@@ -26,9 +26,9 @@ REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 . "$REPO_DIR/scripts/mac.sh"   # mac lane targets
 
 # Ordered registry per lane: shared apps first, then lane-specific targets.
-TARGETS_ALL="git zsh vscode obsidian copilot brew iterm rectangle macos hypr shell fcitx5 keyd"
+TARGETS_ALL="git zsh vscode obsidian copilot brew iterm rectangle macos hypr shell fcitx5 keyd defaults"
 TARGETS_MAC="git zsh vscode obsidian copilot brew iterm rectangle macos"
-TARGETS_OMARCHY="git zsh vscode obsidian copilot hypr shell fcitx5 keyd"
+TARGETS_OMARCHY="git zsh vscode obsidian copilot hypr shell fcitx5 keyd defaults"
 
 usage() {
   cat <<'EOF'
@@ -39,7 +39,7 @@ Usage: npm run <save|restore> [lane] [target...]
   target  a single item from the lane (omit it for the whole lane)
 
   mac lane:      brew git zsh iterm rectangle macos vscode obsidian copilot
-  omarchy lane:  git zsh vscode obsidian copilot hypr shell fcitx5 keyd
+  omarchy lane:  git zsh vscode obsidian copilot hypr shell fcitx5 keyd defaults
 
 Examples:
   npm run save                    save every applicable target on this machine
@@ -82,7 +82,7 @@ run_target() {
   # Functions are named "<target>_<action>" (git_save, iterm_restore, …).
   local fn="${target}_${action}"
   case "$target" in
-    hypr|shell|fcitx5|keyd)
+    hypr|shell|fcitx5|keyd|defaults)
       bash "$REPO_DIR/scripts/omarchy.sh" "$action" "$target" ;;
     *)
       if declare -F "$fn" >/dev/null; then

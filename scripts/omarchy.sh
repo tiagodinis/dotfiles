@@ -5,11 +5,13 @@
 #   keyd    /etc/keyd/{default,magic}.conf (restore needs sudo)
 #   shell   ~/.config/omarchy/{shell.json,plugins,bin,fonts,defaults/agent} — bar layout,
 #           user plugins, bin wrappers, screensaver font, default coding agent
+#   defaults ~/.config/mimeapps.list + ~/.local/state/omarchy/defaults/editor —
+#           file-type defaults (text/code → VS Code) and default editor
 #   voxtype prune-only: remove the unwanted Voxtype dictation leftovers
 # Prune removes unwanted stock/optional software — see omarchy/README.md.
 # A full restore also prunes it.
 #
-# Usage: bash scripts/omarchy.sh save|restore|prune [hypr|fcitx5|keyd|shell|voxtype|all]
+# Usage: bash scripts/omarchy.sh save|restore|prune [hypr|fcitx5|keyd|shell|defaults|voxtype|all]
 # Called by scripts/dotfiles.sh; safe to run directly too.
 set -euo pipefail
 
@@ -25,6 +27,8 @@ fi
 HYPR_SRC="$HOME/.config/hypr"
 SHELL_SRC="$HOME/.config/omarchy"
 FCITX_SRC="$HOME/.config/fcitx5/conf"
+MIMEAPPS_SRC="$HOME/.config/mimeapps.list"
+EDITOR_DEFAULT_SRC="$HOME/.local/state/omarchy/defaults/editor"
 
 # True when sudo is available now: cached/passwordless, or granted on the spot
 # via /dev/tty. Lets root steps run without bailing out to manual instructions.
@@ -78,6 +82,18 @@ save_fcitx5() {
   mkdir -p "$REPO_DIR/omarchy/fcitx5/conf"
   if [ -f "$FCITX_SRC/quickphrase.conf" ]; then
     cp "$FCITX_SRC/quickphrase.conf" "$REPO_DIR/omarchy/fcitx5/conf/quickphrase.conf"
+  fi
+}
+
+save_defaults() {
+  mkdir -p "$REPO_DIR/omarchy/defaults"
+  # MIME associations edited by `omarchy default editor …` and `xdg-mime default …`.
+  if [ -f "$MIMEAPPS_SRC" ]; then
+    cp "$MIMEAPPS_SRC" "$REPO_DIR/omarchy/defaults/mimeapps.list"
+  fi
+  # `omarchy default editor` records the editor in state, not config.
+  if [ -f "$EDITOR_DEFAULT_SRC" ]; then
+    cp "$EDITOR_DEFAULT_SRC" "$REPO_DIR/omarchy/defaults/editor"
   fi
 }
 
@@ -165,6 +181,17 @@ restore_fcitx5() {
   fi
 }
 
+restore_defaults() {
+  if [ -f "$REPO_DIR/omarchy/defaults/editor" ]; then
+    mkdir -p "$(dirname "$EDITOR_DEFAULT_SRC")"
+    cp "$REPO_DIR/omarchy/defaults/editor" "$EDITOR_DEFAULT_SRC"
+  fi
+  if [ -f "$REPO_DIR/omarchy/defaults/mimeapps.list" ]; then
+    mkdir -p "$(dirname "$MIMEAPPS_SRC")"
+    cp "$REPO_DIR/omarchy/defaults/mimeapps.list" "$MIMEAPPS_SRC"
+  fi
+}
+
 restore_keyd() {
   # keyd configs live in /etc (root) — needs sudo (or passwordless sudo).
   if ! ls "$REPO_DIR"/omarchy/etc/keyd/*.conf >/dev/null 2>&1; then
@@ -196,8 +223,8 @@ restore_keyd() {
 case "$ACTION" in
   save)
     case "$TARGET" in
-      all) for t in hypr shell fcitx5 keyd; do "save_$t"; done ;;
-      hypr|shell|fcitx5|keyd) "save_$TARGET" ;;
+      all) for t in hypr shell fcitx5 keyd defaults; do "save_$t"; done ;;
+      hypr|shell|fcitx5|keyd|defaults) "save_$TARGET" ;;
       *) echo "❌ omarchy: cannot save '$TARGET'" >&2; exit 1 ;;
     esac
     echo "💾 omarchy config saved ($TARGET)."
@@ -205,10 +232,10 @@ case "$ACTION" in
   restore)
     case "$TARGET" in
       all)
-        for t in hypr shell fcitx5 keyd; do "restore_$t"; done
+        for t in hypr shell fcitx5 keyd defaults; do "restore_$t"; done
         remove_voxtype
         ;;
-      hypr|shell|fcitx5|keyd) "restore_$TARGET" ;;
+      hypr|shell|fcitx5|keyd|defaults) "restore_$TARGET" ;;
       *) echo "❌ omarchy: cannot restore '$TARGET'" >&2; exit 1 ;;
     esac
     echo "🔄 omarchy config restored ($TARGET)."
@@ -221,7 +248,7 @@ case "$ACTION" in
     echo "🧹 Pruned unwanted Omarchy software."
     ;;
   *)
-    echo "usage: bash scripts/omarchy.sh save|restore|prune [hypr|shell|fcitx5|keyd|voxtype|all]" >&2
+    echo "usage: bash scripts/omarchy.sh save|restore|prune [hypr|shell|fcitx5|keyd|defaults|voxtype|all]" >&2
     exit 1
     ;;
 esac
