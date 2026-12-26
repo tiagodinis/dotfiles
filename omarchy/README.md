@@ -19,7 +19,8 @@ omarchy/
 │   ├── shell.json     # bar layout, dock (off), idle/lock, clock format
 │   ├── plugins/       # user-cloned shell widgets (workspaces, keyboard-layout)
 │   ├── bin/           # user bin wrappers on PATH (omarchy-launch-screensaver/ttfx pin matrix)
-│   └── fonts/         # JetBrains Mono + Noto Sans JP katakana glyphs (+ OFL) — matrix screensaver
+│   ├── fonts/         # JetBrains Mono + Noto Sans JP katakana glyphs (+ OFL) — matrix screensaver
+│   └── defaults/agent # default coding agent — ALT+C (`omarchy-agent`) launches opencode
 ├── fcitx5/conf/       # quickphrase.conf — Quick Phrase trigger disabled
 └── etc/keyd/          # default.conf (Dell keyboard) + magic.conf (Magic Keyboard)
 ```

@@ -3,7 +3,8 @@
 #   hypr    ~/.config/hypr/{hyprland,envs,bindings,input,monitors,workspaces}.lua
 #   fcitx5  ~/.config/fcitx5/conf/quickphrase.conf
 #   keyd    /etc/keyd/{default,magic}.conf (restore needs sudo)
-#   shell   ~/.config/omarchy/{shell.json,plugins,bin,fonts} — bar layout, user plugins, bin wrappers, screensaver font
+#   shell   ~/.config/omarchy/{shell.json,plugins,bin,fonts,defaults/agent} — bar layout,
+#           user plugins, bin wrappers, screensaver font, default coding agent
 #   voxtype prune-only: remove the unwanted Voxtype dictation leftovers
 # Prune removes unwanted stock/optional software — see omarchy/README.md.
 # A full restore also prunes it.
@@ -65,6 +66,11 @@ save_shell() {
   if [ -d "$SHELL_SRC/fonts" ]; then
     rm -rf "$REPO_DIR/omarchy/shell/fonts"
     cp -r "$SHELL_SRC/fonts" "$REPO_DIR/omarchy/shell/fonts"
+  fi
+  # Default coding agent — ALT+C runs omarchy-agent, which launches this one.
+  if [ -f "$SHELL_SRC/defaults/agent" ]; then
+    mkdir -p "$REPO_DIR/omarchy/shell/defaults"
+    cp "$SHELL_SRC/defaults/agent" "$REPO_DIR/omarchy/shell/defaults/agent"
   fi
 }
 
@@ -139,6 +145,10 @@ restore_shell() {
   if [ -d "$REPO_DIR/omarchy/shell/fonts" ]; then
     rm -rf "$SHELL_SRC/fonts"
     cp -r "$REPO_DIR/omarchy/shell/fonts" "$SHELL_SRC/fonts"
+  fi
+  if [ -f "$REPO_DIR/omarchy/shell/defaults/agent" ]; then
+    mkdir -p "$SHELL_SRC/defaults"
+    cp "$REPO_DIR/omarchy/shell/defaults/agent" "$SHELL_SRC/defaults/agent"
   fi
   if command -v omarchy >/dev/null 2>&1; then
     omarchy restart shell >/dev/null 2>&1 || true
