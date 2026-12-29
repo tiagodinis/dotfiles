@@ -39,6 +39,27 @@ hl.unbind("SUPER + SHIFT + RETURN")
 o.bind("ALT + SHIFT + RETURN", "Browser", { omarchy = "browser" })
 o.bind("ALT + C", "Agent (opencode)", "omarchy-agent")
 
+-- ── Pine queue shortcut ─────────────────────────────────────────────────────
+-- Pine's desktop app always queues on ALT+RETURN (not rebindable). While Pine
+-- is focused, ALT+Q sends ALT+RETURN instead; elsewhere ALT+Q passes through.
+local function send_key_once(mods, key)
+  hl.dispatch(hl.dsp.send_key_state({ mods = mods, key = key, state = "down" }))
+  hl.timer(function()
+    hl.dispatch(hl.dsp.send_key_state({ mods = mods, key = key, state = "up" }))
+  end, { timeout = 50, type = "oneshot" })
+end
+
+local function pine_queue()
+  local window = hl.get_active_window()
+  if window and window.class == "pine-desktop" then
+    send_key_once("ALT", "RETURN")
+  else
+    send_key_once("ALT", "Q")
+  end
+end
+
+o.bind("ALT + Q", "Queue message (Pine)", pine_queue)
+
 -- ── Emoji picker ────────────────────────────────────────────────────────────
 hl.unbind("SUPER + CTRL + E")
 hl.unbind("SUPER + CTRL + SPACE")
