@@ -62,7 +62,7 @@ Rules — binds live in `bindings.lua`, physical remaps in the keyd confs:
 - **Pine queues with `ALT+Q`** — Pine's desktop app hardcodes `ALT+RETURN` for
   queueing, so `bindings.lua` intercepts `ALT+Q` while `pine-desktop` is focused
   and forwards `ALT+RETURN` to it; everywhere else `ALT+Q` passes through.
-  `SUPER+RETURN` stays Terminal, and `ALT+RETURN` stays free for apps.
+  `ALT+RETURN` opens Terminal (`SUPER+RETURN` is unbound).
 - **Copy/paste/cut are keyd chords, not Hyprland injection** — injecting while
   SUPER is held resets the compositor's held-modifier state.
 - **VS Code uses `meta`, never `super`** (Linux ignores `super`); menu mnemonics

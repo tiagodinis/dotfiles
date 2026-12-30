@@ -32,9 +32,9 @@ hl.unbind("SUPER + SHIFT + I")   -- input method cycle back -> layout switch is 
 hl.unbind("SUPER + CTRL + L")    -- system lock          -> VS Code ctrl+k ctrl+meta+l
 hl.unbind("SUPER + CTRL + R")    -- set reminder         -> keyd SUPER+R -> Ctrl+R swallows it
 
--- ── Launchers (SUPER+RETURN stays Terminal so ALT+RETURN reaches Pine) ──────
+-- ── Launchers (moved SUPER -> ALT; Pine queues on ALT+Q) ───────────────────
 hl.unbind("SUPER + RETURN")
-o.bind("SUPER + RETURN", "Terminal", { omarchy = "terminal" })
+o.bind("ALT + RETURN", "Terminal", { omarchy = "terminal" })
 hl.unbind("SUPER + SHIFT + RETURN")
 o.bind("ALT + SHIFT + RETURN", "Browser", { omarchy = "browser" })
 o.bind("ALT + C", "Agent (opencode)", "omarchy-agent")
